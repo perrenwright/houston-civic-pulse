@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+ingest/cache/civic_cache.sqlite
+ingest/cache/*.sqlite
+ingest/cache/*.db
+.DS_Store

@@ -1,0 +1,375 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Landmark, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { houstonAdapter } from './adapters/houston';
+import { EmailDraftPanel } from './components/EmailDraftPanel';
+import { FilterBar } from './components/FilterBar';
+import { ItemCard } from './components/ItemCard';
+import { ItemDetail } from './components/ItemDetail';
+import { RepLookup } from './components/RepLookup';
+import {
+  filterPulseItems,
+  formatTimestamp,
+  formatUsd,
+  type PulseFilterState,
+} from './lib/data';
+import {
+  resolveSamplePreset,
+  type RepresentativeLookupResult,
+} from './lib/representatives';
+import type { Official, PulseItem, PulseSnapshot, RosterFile } from './types/civic';
+
+const ACTIVE_ADAPTER = houstonAdapter;
+
+function pickBestOfficialForItem(item: PulseItem, officials: Official[]): Official | null {
+  if (officials.length === 0) return null;
+  const targetLevel: Official['level'] =
+    item.jurisdiction === 'houston'
+      ? 'city'
+      : item.jurisdiction === 'harris-county'
+      ? 'county'
+      : item.jurisdiction === 'texas'
+      ? 'state'
+      : 'federal';
+
+  // Prefer district representative over citywide/countywide when matching level
+  const exactLevel = officials.filter((o) => o.level === targetLevel);
+  const districtSpecific = exactLevel.find(
+    (o) => !['citywide', 'countywide'].includes(o.district.toLowerCase())
+  );
+  return districtSpecific ?? exactLevel[0] ?? officials[0] ?? null;
+}
+
+function getSystemIsDark(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function getCurrentRenderedScheme(): 'light' | 'dark' {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const content = meta?.content;
+  if (content === 'light' || content === 'dark') return content;
+  return getSystemIsDark() ? 'dark' : 'light';
+}
+
+export function App() {
+  const [snapshot, setSnapshot] = useState<PulseSnapshot | null>(null);
+  const [roster, setRoster] = useState<RosterFile | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const [filter, setFilter] = useState<PulseFilterState>({
+    category: 'all',
+    jurisdiction: 'all',
+    query: '',
+  });
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+
+  const [activePresetId, setActivePresetId] = useState<string | null>(null);
+  const [lookupResult, setLookupResult] = useState<RepresentativeLookupResult | null>(null);
+  const [selectedOfficialId, setSelectedOfficialId] = useState<string | null>(null);
+
+  const [renderedScheme, setRenderedScheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined' ? getCurrentRenderedScheme() : 'light'
+  );
+
+  // Sync theme with system preference changes & cross-tab storage updates
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncScheme = () => setRenderedScheme(getCurrentRenderedScheme());
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'color-scheme') {
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+        if (meta) {
+          meta.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+        }
+        syncScheme();
+      }
+    };
+    mq.addEventListener('change', syncScheme);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      mq.removeEventListener('change', syncScheme);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
+
+  // Two-state color-scheme toggle: overrides to opposite of current view, or clears back to system
+  const handleToggleColorScheme = () => {
+    const current = getCurrentRenderedScheme();
+    const target: 'light' | 'dark' = current === 'dark' ? 'light' : 'dark';
+    const systemPref: 'light' | 'dark' = getSystemIsDark() ? 'dark' : 'light';
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+
+    try {
+      if (target === systemPref) {
+        localStorage.removeItem('color-scheme');
+        if (meta) meta.content = 'light dark';
+      } else {
+        localStorage.setItem('color-scheme', target);
+        if (meta) meta.content = target;
+      }
+    } catch {
+      if (meta) meta.content = target;
+    }
+    setRenderedScheme(target);
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([ACTIVE_ADAPTER.loadSnapshot(), ACTIVE_ADAPTER.loadRoster()])
+      .then(([snap, rost]) => {
+        if (cancelled) return;
+        setSnapshot(snap);
+        setRoster(rost);
+        if (snap.items[0]) {
+          setSelectedItemId(snap.items[0].id);
+        }
+        const defaultPreset = rost.sampleAddresses[0];
+        if (defaultPreset) {
+          setActivePresetId(defaultPreset.id);
+          const initialLookup = resolveSamplePreset(defaultPreset, rost, ACTIVE_ADAPTER);
+          setLookupResult(initialLookup);
+          if (snap.items[0]) {
+            const best = pickBestOfficialForItem(snap.items[0], initialLookup.officials);
+            setSelectedOfficialId(best?.id ?? null);
+          }
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setLoadError(err instanceof Error ? err.message : 'Unable to load civic data.');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const filteredItems = useMemo(() => {
+    if (!snapshot) return [];
+    return filterPulseItems(snapshot.items, filter);
+  }, [snapshot, filter]);
+
+  const selectedItem = useMemo(() => {
+    if (filteredItems.length === 0) return null;
+    return filteredItems.find((i) => i.id === selectedItemId) ?? filteredItems[0] ?? null;
+  }, [filteredItems, selectedItemId]);
+
+  const selectedOfficial = useMemo(() => {
+    if (!lookupResult || lookupResult.officials.length === 0) return null;
+    return (
+      lookupResult.officials.find((o) => o.id === selectedOfficialId) ??
+      (selectedItem ? pickBestOfficialForItem(selectedItem, lookupResult.officials) : null) ??
+      lookupResult.officials[0] ??
+      null
+    );
+  }, [lookupResult, selectedOfficialId, selectedItem]);
+
+  const totalVisibleDollars = useMemo(() => {
+    const sum = filteredItems.reduce((acc, item) => acc + (item.dollarAmount ?? 0), 0);
+    return sum > 0 ? formatUsd(sum) : '$0';
+  }, [filteredItems]);
+
+  const handleSelectItem = (item: PulseItem) => {
+    setSelectedItemId(item.id);
+    if (lookupResult) {
+      const best = pickBestOfficialForItem(item, lookupResult.officials);
+      if (best) setSelectedOfficialId(best.id);
+    }
+  };
+
+  const handleLookupChange = (result: RepresentativeLookupResult, presetId: string | null) => {
+    setLookupResult(result);
+    setActivePresetId(presetId);
+    if (selectedItem) {
+      const best = pickBestOfficialForItem(selectedItem, result.officials);
+      setSelectedOfficialId(best?.id ?? null);
+    } else {
+      setSelectedOfficialId(result.officials[0]?.id ?? null);
+    }
+  };
+
+  const activePresetZip =
+    roster?.sampleAddresses.find((p) => p.id === activePresetId)?.zip ?? '77030';
+
+  return (
+    <div className="app-shell">
+      <a href="#main-heading" className="skip-link visually-hidden">
+        Skip to civic records
+      </a>
+
+      <header className="site-header">
+        <div className="container header-inner">
+          <div className="brand-block">
+            <span className="brand-kicker">
+              <Landmark size={15} aria-hidden="true" />
+              {ACTIVE_ADAPTER.displayName} · Public Record Digest
+            </span>
+            <h1 id="main-heading" tabIndex={-1} className="site-title">
+              Houston Civic Pulse
+            </h1>
+            <p className="site-subtitle">
+              Plain-English local, county, Texas 90R, and federal policy items — every claim
+              anchored to a verbatim official source quote.
+            </p>
+          </div>
+
+          <div className="header-actions">
+            {snapshot && (
+              <span className="snapshot-pill">
+                <ShieldCheck size={14} aria-hidden="true" />
+                Snapshot: {formatTimestamp(snapshot.asOf)}
+              </span>
+            )}
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={handleToggleColorScheme}
+              aria-label={
+                renderedScheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+              }
+            >
+              {renderedScheme === 'dark' ? (
+                <>
+                  <Sun size={15} aria-hidden="true" />
+                  Light
+                </>
+              ) : (
+                <>
+                  <Moon size={15} aria-hidden="true" />
+                  Dark
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div className="trust-strip">
+          <div className="container trust-grid">
+            <div className="trust-stat">
+              <span className="trust-label">Verified Civic Items</span>
+              <span className="trust-value">
+                {snapshot ? `${snapshot.items.length} / 100% cited` : 'Loading…'}
+              </span>
+            </div>
+            <div className="trust-stat">
+              <span className="trust-label">Tracked Funding (Visible)</span>
+              <span className="trust-value">{totalVisibleDollars}</span>
+            </div>
+            <div className="trust-stat">
+              <span className="trust-label">Runtime Architecture</span>
+              <span className="trust-value">$0 Static · 0 Runtime LLM</span>
+            </div>
+            <div className="trust-stat">
+              <span className="trust-label">Active CityAdapter</span>
+              <span className="trust-value">{ACTIVE_ADAPTER.id} (Legistar-ready)</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-content container">
+        {loadError && (
+          <div role="alert" className="error-banner">
+            {loadError}
+          </div>
+        )}
+
+        {snapshot && (
+          <>
+            <FilterBar
+              allItems={snapshot.items}
+              filteredCount={filteredItems.length}
+              filter={filter}
+              onChange={setFilter}
+            />
+
+            <div className="workspace-grid">
+              <section aria-labelledby="items-list-heading">
+                <div className="section-heading-row">
+                  <h2 id="items-list-heading" className="section-heading">
+                    Civic Docket ({filteredItems.length})
+                  </h2>
+                </div>
+
+                {filteredItems.length === 0 ? (
+                  <div className="empty-state">
+                    <p style={{ margin: '0 0 0.75rem' }}>
+                      No civic items match your current filters.
+                    </p>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() =>
+                        setFilter({ category: 'all', jurisdiction: 'all', query: '' })
+                      }
+                    >
+                      Reset all filters
+                    </button>
+                  </div>
+                ) : (
+                  <ul className="item-list" role="list">
+                    {filteredItems.map((item) => (
+                      <ItemCard
+                        key={item.id}
+                        item={item}
+                        isSelected={selectedItem?.id === item.id}
+                        onSelect={handleSelectItem}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <div className="detail-column">
+                {selectedItem && <ItemDetail item={selectedItem} />}
+
+                {roster && lookupResult && (
+                  <RepLookup
+                    roster={roster}
+                    adapter={ACTIVE_ADAPTER}
+                    lookupResult={lookupResult}
+                    selectedOfficialId={selectedOfficial?.id ?? null}
+                    onLookupChange={handleLookupChange}
+                    onSelectOfficial={(official) => setSelectedOfficialId(official.id)}
+                    activePresetId={activePresetId}
+                  />
+                )}
+
+                {selectedItem && selectedOfficial && (
+                  <EmailDraftPanel
+                    item={selectedItem}
+                    official={selectedOfficial}
+                    defaultZip={activePresetZip}
+                  />
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div>
+            <h2 className="footer-heading">Data Provenance &amp; Zero-Hallucination Policy</h2>
+            <p className="footer-text">{ACTIVE_ADAPTER.dataSourceNote}</p>
+            <p className="footer-text">
+              Every item in <code>public/data/pulse.json</code> passes build-time verbatim{' '}
+              <code>quoteSpan</code> substring verification and official HTTPS domain allowlisting (
+              <code>ingest/validate.py</code> + <code>scripts/verify_snapshot.mjs</code>). No user
+              accounts, analytics pixels, or runtime LLM calls.
+            </p>
+          </div>
+          <div>
+            <h2 className="footer-heading">Representative Lookup Architecture</h2>
+            <p className="footer-text">
+              Following the April 2025 retirement of Google Civic Information API&apos;s
+              Representatives endpoint, Houston Civic Pulse pairs optional Geocodio district
+              appends (free tier) with a verified local static roster for Houston City Council &amp;
+              Harris County Commissioners Court.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

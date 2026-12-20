@@ -1,0 +1,41 @@
+name: Verify & Build Houston Civic Pulse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run build-time snapshot verification gate
+        run: npm run verify:snapshot
+
+      - name: Type-check & run Vitest suite
+        run: npm run typecheck && npm test
+
+      - name: Build static production bundle
+        run: npm run build
+
+      - name: Setup Python & run zero-hallucination validator tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python ingestion dependencies & test validator
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r ingest/requirements.txt
+          PYTHONPATH=ingest .venv/bin/python -m unittest discover -s ingest -p "test_*.py" -v

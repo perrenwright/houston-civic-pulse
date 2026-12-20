@@ -1,0 +1,376 @@
+{
+  "schemaVersion": "1.0",
+  "cityId": "houston",
+  "asOf": "2026-12-20T18:24:25Z",
+  "items": [
+    {
+      "id": "hou-agenda-item-12",
+      "cityId": "houston",
+      "officialRef": "Council Agenda Item 12",
+      "title": "RESOLUTION approving and adopting Investment Policy for City of Houston, Texas, and making various\u2026",
+      "jurisdiction": "houston",
+      "category": "ordinance",
+      "status": "On Council Agenda",
+      "actionDate": "2026-12-09",
+      "dollarAmount": null,
+      "summary": "Item 12. RESOLUTION approving and adopting Investment Policy for City of Houston, Texas, and making various provisions related to the subject",
+      "impactBullets": [
+        "Verbatim excerpt extracted directly from the official public agenda PDF.",
+        "Reference Council Agenda Item 12 in the linked official document for complete terms and backup."
+      ],
+      "parseStatus": "pdf-excerpt",
+      "isExcerptFallback": true,
+      "citations": [
+        {
+          "quoteSpan": "Item 12. RESOLUTION approving and adopting Investment Policy for City of Houston, Texas, and making various provisions related to the subject",
+          "sectionRef": "Houston Council Agenda Item 12",
+          "sourceUrl": "https://swagit-attachments.granicus.com/uploads/video/agenda_file/411997/Meetings737Agenda_20261208220042457.pdf",
+          "fetchedAt": "2026-12-20T18:22:49Z"
+        }
+      ]
+    },
+    {
+      "id": "hou-agenda-item-13",
+      "cityId": "houston",
+      "officialRef": "Council Agenda Item 13",
+      "title": "ORDINANCE AMENDING CHAPTER 42 OF THE CODE OF ORDINANCES, HOUSTON, TEXAS, relating to Parks and Private\u2026",
+      "jurisdiction": "houston",
+      "category": "ordinance",
+      "status": "On Council Agenda",
+      "actionDate": "2026-12-09",
+      "dollarAmount": null,
+      "summary": "Item 13. ORDINANCE AMENDING CHAPTER 42 OF THE CODE OF ORDINANCES, HOUSTON, TEXAS, relating to Parks and Private Parks, by increasing the Fee in Lieu of Land Dedication contained in Section 42-253(c); containing findings and other provisions relating to the foregoing subject; providing for severability",
+      "impactBullets": [
+        "Verbatim excerpt extracted directly from the official public agenda PDF.",
+        "Reference Council Agenda Item 13 in the linked official document for complete terms and backup."
+      ],
+      "parseStatus": "pdf-excerpt",
+      "isExcerptFallback": true,
+      "citations": [
+        {
+          "quoteSpan": "Item 13. ORDINANCE AMENDING CHAPTER 42 OF THE CODE OF ORDINANCES, HOUSTON, TEXAS, relating to Parks and Private Parks, by increasing the Fee in Lieu of Land Dedication contained in Section 42-253(c); containing findings and other provisions relating to the foregoing subject",
+          "sectionRef": "Houston Council Agenda Item 13",
+          "sourceUrl": "https://swagit-attachments.granicus.com/uploads/video/agenda_file/411997/Meetings737Agenda_20261208220042457.pdf",
+          "fetchedAt": "2026-12-20T18:22:49Z"
+        }
+      ]
+    },
+    {
+      "id": "hou-agenda-item-17",
+      "cityId": "houston",
+      "officialRef": "Council Agenda Item 17",
+      "title": "ORDINANCE appropriating $1,046,000.00 out of Equipment Acquisition Consolidated Fund and $4,839,000.00 out\u2026",
+      "jurisdiction": "houston",
+      "category": "budget",
+      "status": "On Council Agenda",
+      "actionDate": "2026-12-09",
+      "dollarAmount": 1046000.0,
+      "summary": "Item 17. ORDINANCE appropriating $1,046,000.00 out of Equipment Acquisition Consolidated Fund and $4,839,000.00 out Fire Consolidated Construction Fund for Houston Fire Department projects",
+      "impactBullets": [
+        "Explicitly stated funding figure in agenda caption: $1,046,000.00.",
+        "Verbatim excerpt extracted directly from the official public agenda PDF.",
+        "Reference Council Agenda Item 17 in the linked official document for complete terms and backup."
+      ],
+      "parseStatus": "pdf-excerpt",
+      "isExcerptFallback": true,
+      "citations": [
+        {
+          "quoteSpan": "Item 17. ORDINANCE appropriating $1,046,000.00 out of Equipment Acquisition Consolidated Fund and $4,839,000.00 out Fire Consolidated Construction Fund for Houston Fire Department projects",
+          "sectionRef": "Houston Council Agenda Item 17",
+          "sourceUrl": "https://swagit-attachments.granicus.com/uploads/video/agenda_file/411997/Meetings737Agenda_20261208220042457.pdf",
+          "fetchedAt": "2026-12-20T18:22:49Z"
+        }
+      ]
+    },
+    {
+      "id": "hc-26-8380",
+      "cityId": "houston",
+      "officialRef": "File #26-8380",
+      "title": "Request by the Sheriff\u2019s Office for approval to accept an amendment to an agreement with the U.S. Department\u2026",
+      "jurisdiction": "harris-county",
+      "category": "grant",
+      "status": "Agenda Ready",
+      "actionDate": "2026-12-10",
+      "dollarAmount": null,
+      "summary": "Harris County Commissioners Court item File #26-8380 is listed with status 'Agenda Ready'. Request by the Sheriff\u2019s Office for approval to accept an amendment to an agreement with the U.S. Department of Justice/City of Houston to extend the grant end date to September 30, 2027, for the FY23 Edward Byrne Memorial Justice Assistance Grant Program.",
+      "impactBullets": [
+        "Tracked on the official Harris County Legistar docket under File #26-8380.",
+        "Current recorded status: Agenda Ready."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "File #26-8380 (Contract - Amendment - Commissioners Court, Status: Agenda Ready): Request by the Sheriff\u2019s Office for approval to accept an amendment to an agreement with the U.S. Department of Justice/City of Houston to extend the grant end date to September 30, 2027, for the",
+          "sectionRef": "Legistar File #26-8380",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50395&GUID=E502D4A7-6EAF-49DA-B5F6-B01CBFCE7254",
+          "fetchedAt": "2026-12-20T18:22:50Z"
+        }
+      ]
+    },
+    {
+      "id": "hc-26-8379",
+      "cityId": "houston",
+      "officialRef": "File #26-8379",
+      "title": "Request by the Sheriff\u2019s Office for approval to accept from the Office of the Governor/Criminal Justice\u2026",
+      "jurisdiction": "harris-county",
+      "category": "budget",
+      "status": "Agenda Ready",
+      "actionDate": "2026-12-10",
+      "dollarAmount": 146554.07,
+      "summary": "Harris County Commissioners Court item File #26-8379 is listed with status 'Agenda Ready'. Request by the Sheriff\u2019s Office for approval to accept from the Office of the Governor/Criminal Justice Division grant funds in the amount of $146,554.07, with no required cash match, for the FY27 Paul Coverdell Forensic Sciences Improvement Program, and approval of one position\u2026",
+      "impactBullets": [
+        "Tracked on the official Harris County Legistar docket under File #26-8379.",
+        "Current recorded status: Agenda Ready.",
+        "Explicitly cited funding figure in source text: $146,554.07."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "File #26-8379 (Grant - Commissioners Court, Status: Agenda Ready): Request by the Sheriff\u2019s Office for approval to accept from the Office of the Governor/Criminal Justice Division grant funds in the amount of $146,554.07, with no required cash match, for the FY27 Paul Coverdell",
+          "sectionRef": "Legistar File #26-8379",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50394&GUID=6E1779AA-9593-42E6-9D23-D04DFF2FF017",
+          "fetchedAt": "2026-12-20T18:22:50Z"
+        }
+      ]
+    },
+    {
+      "id": "hc-26-8378",
+      "cityId": "houston",
+      "officialRef": "File #26-8378",
+      "title": "Request by Housing and Community Development for approval of an Interlocal Agreement with Harris County\u2026",
+      "jurisdiction": "harris-county",
+      "category": "budget",
+      "status": "Agenda Ready",
+      "actionDate": "2026-12-10",
+      "dollarAmount": 2220000.0,
+      "summary": "Harris County Commissioners Court item File #26-8378 is listed with status 'Agenda Ready'. Request by Housing and Community Development for approval of an Interlocal Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the County to transfer $2,220,000 \u201cSubsidy Funds\u201d utilizing ARPA Program Income\u2026",
+      "impactBullets": [
+        "Tracked on the official Harris County Legistar docket under File #26-8378.",
+        "Current recorded status: Agenda Ready.",
+        "Explicitly cited funding figure in source text: $2,220,000.00."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "File #26-8378 (Transfer of Funds Only - Commissioners Court, Status: Agenda Ready): Request by Housing and Community Development for approval of an Interlocal Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation",
+          "sectionRef": "Legistar File #26-8378",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50393&GUID=56306660-30C9-4CC2-8CDE-CA62FB9BC397",
+          "fetchedAt": "2026-12-20T18:22:50Z"
+        }
+      ]
+    },
+    {
+      "id": "hc-26-8377",
+      "cityId": "houston",
+      "officialRef": "File #26-8377",
+      "title": "Request by Housing and Community Development for approval of an Agreement with Harris County Housing Finance\u2026",
+      "jurisdiction": "harris-county",
+      "category": "ordinance",
+      "status": "Agenda Ready",
+      "actionDate": "2026-12-10",
+      "dollarAmount": null,
+      "summary": "Harris County Commissioners Court item File #26-8377 is listed with status 'Agenda Ready'. Request by Housing and Community Development for approval of an Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the Department to provide management and accounting services to the Harris County Community\u2026",
+      "impactBullets": [
+        "Tracked on the official Harris County Legistar docket under File #26-8377.",
+        "Current recorded status: Agenda Ready."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "File #26-8377 (Transfer of Funds Only - Commissioners Court, Status: Agenda Ready): Request by Housing and Community Development for approval of an Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the",
+          "sectionRef": "Legistar File #26-8377",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50392&GUID=C345135E-CF90-4E0F-9042-C300B60154D9",
+          "fetchedAt": "2026-12-20T18:22:50Z"
+        }
+      ]
+    },
+    {
+      "id": "tx-90r-hb103",
+      "cityId": "houston",
+      "officialRef": "HB 103 (90R)",
+      "title": "Relating to the prosecution of the criminal offense of reckless discharge of a firearm in certain\u2026",
+      "jurisdiction": "texas",
+      "category": "bill",
+      "status": "Filed",
+      "actionDate": "2026-11-09",
+      "dollarAmount": null,
+      "summary": "Texas Legislature filing HB 103 (90R) proposes state legislation relating to the prosecution of the criminal offense of reckless discharge of a firearm in certain municipalities and counties.",
+      "impactBullets": [
+        "Retrieved directly from Texas Legislative Council bulk XML (HB 103 (90R)).",
+        "Latest recorded legislative status: Filed."
+      ],
+      "parseStatus": "verified-xml",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "90R HB 103 (Author: Martinez; Status: 11/09/2026 H Filed): Relating to the prosecution of the criminal offense of reckless discharge of a firearm in certain municipalities and counties.",
+          "sectionRef": "Texas 90R HB 103 Bill Caption (TLC XML)",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB103",
+          "fetchedAt": "2026-12-20T18:22:25Z"
+        }
+      ]
+    },
+    {
+      "id": "tx-90r-hb108",
+      "cityId": "houston",
+      "officialRef": "HB 108 (90R)",
+      "title": "Relating to a study by the Public Utility Commission of Texas on the effects of certain electric utility\u2026",
+      "jurisdiction": "texas",
+      "category": "bill",
+      "status": "Filed",
+      "actionDate": "2026-11-09",
+      "dollarAmount": null,
+      "summary": "Texas Legislature filing HB 108 (90R) proposes state legislation relating to a study by the Public Utility Commission of Texas on the effects of certain electric utility monopolies.",
+      "impactBullets": [
+        "Retrieved directly from Texas Legislative Council bulk XML (HB 108 (90R)).",
+        "Latest recorded legislative status: Filed."
+      ],
+      "parseStatus": "verified-xml",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "90R HB 108 (Author: Gonz\u00e1lez, Mary; Status: 11/09/2026 H Filed): Relating to a study by the Public Utility Commission of Texas on the effects of certain electric utility monopolies.",
+          "sectionRef": "Texas 90R HB 108 Bill Caption (TLC XML)",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB108",
+          "fetchedAt": "2026-12-20T18:22:25Z"
+        }
+      ]
+    },
+    {
+      "id": "tx-90r-hb101",
+      "cityId": "houston",
+      "officialRef": "HB 101 (90R)",
+      "title": "Relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient\u2026",
+      "jurisdiction": "texas",
+      "category": "bill",
+      "status": "Filed",
+      "actionDate": "2026-11-09",
+      "dollarAmount": null,
+      "summary": "Texas Legislature filing HB 101 (90R) proposes state legislation relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient Protection and Affordable Care Act.",
+      "impactBullets": [
+        "Retrieved directly from Texas Legislative Council bulk XML (HB 101 (90R)).",
+        "Latest recorded legislative status: Filed."
+      ],
+      "parseStatus": "verified-xml",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "90R HB 101 (Author: Bucy; Status: 11/09/2026 H Filed): Relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient Protection and Affordable Care Act.",
+          "sectionRef": "Texas 90R HB 101 Bill Caption (TLC XML)",
+          "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
+          "fetchedAt": "2026-12-20T18:22:25Z"
+        }
+      ]
+    },
+    {
+      "id": "fed-fr-2026-25823",
+      "cityId": "houston",
+      "officialRef": "FR Doc. 2026-25823",
+      "title": "Hazardous Waste Management System; Identification and Listing of Hazardous Waste",
+      "jurisdiction": "federal",
+      "category": "regulation",
+      "status": "Published Final Rule",
+      "actionDate": "2026-12-18",
+      "dollarAmount": null,
+      "summary": "The Environmental Protection Agency (EPA) is granting a petition submitted by WRB Refining in Borger, Texas to exclude (or \"delist\") up to 700 cubic yards of F037 (petroleum refinery sludge) solids to be removed from their stormwater storage tanks annually for a continuous delisting.",
+      "impactBullets": [
+        "Published by Environmental Protection Agency (FR Doc. 2026-25823).",
+        "Current regulatory stage: Published Final Rule."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Document 2026-25823 (Environmental Protection Agency): Hazardous Waste Management System; Identification and Listing of Hazardous Waste. The Environmental Protection Agency (EPA) is granting a petition submitted by WRB Refining in Borger, Texas to exclude (or \"delist\") up to 700",
+          "sectionRef": "Federal Register Doc. 2026-25823",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/12/18/2026-25823/hazardous-waste-management-system-identification-and-listing-of-hazardous-waste",
+          "fetchedAt": "2026-12-20T18:23:14Z"
+        }
+      ]
+    },
+    {
+      "id": "fed-fr-2026-25794",
+      "cityId": "houston",
+      "officialRef": "FR Doc. 2026-25794",
+      "title": "Establishment of United States Area Navigation Routes T-583 and T-585 in Texas",
+      "jurisdiction": "federal",
+      "category": "regulation",
+      "status": "Published Final Rule",
+      "actionDate": "2026-12-18",
+      "dollarAmount": null,
+      "summary": "This action establishes United States Area Navigation (RNAV) Routes T-583 and T-585 in Texas. The FAA is taking this action in support of new air traffic procedures scheduled for implementation at Austin-Bergstrom International Airport (AUS).",
+      "impactBullets": [
+        "Published by Transportation Department, Federal Aviation Administration (FR Doc. 2026-25794).",
+        "Current regulatory stage: Published Final Rule."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Document 2026-25794 (Transportation Department, Federal Aviation Administration): Establishment of United States Area Navigation Routes T-583 and T-585 in Texas. This action establishes United States Area Navigation (RNAV) Routes T-583 and T-585 in Texas. The FAA is taking this",
+          "sectionRef": "Federal Register Doc. 2026-25794",
+          "sourceUrl": "https://www.federalregister.gov/documents/2026/12/18/2026-25794/establishment-of-united-states-area-navigation-routes-t-583-and-t-585-in-texas",
+          "fetchedAt": "2026-12-20T18:23:14Z"
+        }
+      ]
+    },
+    {
+      "id": "fed-grant-b-25-mu-48-0001",
+      "cityId": "houston",
+      "officialRef": "Grant B-25-MU-48-0001",
+      "title": "Assistant Secretary for Community Planning and Development Grant to City Of Houston",
+      "jurisdiction": "federal",
+      "category": "grant",
+      "status": "Funded Federal Award",
+      "actionDate": "2026-03-20",
+      "dollarAmount": 314645000.0,
+      "summary": "Assistant Secretary for Community Planning and Development awarded $314,645,000.00 to City Of Houston under Grant B-25-MU-48-0001. Purpose: to assist with presidentially-declared disaster relief, long-term recovery and mitigation activities.",
+      "impactBullets": [
+        "Awarded amount verified on USAspending.gov: $314,645,000.00.",
+        "Recipient: City Of Houston.",
+        "Awarding agency: Assistant Secretary for Community Planning and Development."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Federal Grant Award B-25-MU-48-0001 from Assistant Secretary for Community Planning and Development to CITY OF HOUSTON in the amount of $314,645,000.00: PURPOSE: TO ASSIST WITH PRESIDENTIALLY-DECLARED DISASTER RELIEF, LONG-TERM RECOVERY AND MITIGATION ACTIVITIES.; ACTIVITIES TO",
+          "sectionRef": "USAspending Award B-25-MU-48-0001",
+          "sourceUrl": "https://www.usaspending.gov/award/ASST_NON_B-25-MU-48-0001_086",
+          "fetchedAt": "2026-12-20T18:23:14Z"
+        }
+      ]
+    },
+    {
+      "id": "fed-grant-b-25-uu-48-0001",
+      "cityId": "houston",
+      "officialRef": "Grant B-25-UU-48-0001",
+      "title": "Assistant Secretary for Community Planning and Development Grant to Harris County",
+      "jurisdiction": "federal",
+      "category": "grant",
+      "status": "Funded Federal Award",
+      "actionDate": "2025-12-18",
+      "dollarAmount": 67326000.0,
+      "summary": "Assistant Secretary for Community Planning and Development awarded $67,326,000.00 to Harris County under Grant B-25-UU-48-0001. Purpose: community development block grant disaster recovery (cdbg-dr) and community development block grant mitigation (cdbg-mit) grant funds are appropriated by congress and allocated by the department of housing and urban development\u2026",
+      "impactBullets": [
+        "Awarded amount verified on USAspending.gov: $67,326,000.00.",
+        "Recipient: Harris County.",
+        "Awarding agency: Assistant Secretary for Community Planning and Development."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Federal Grant Award B-25-UU-48-0001 from Assistant Secretary for Community Planning and Development to HARRIS COUNTY in the amount of $67,326,000.00: PURPOSE: COMMUNITY DEVELOPMENT BLOCK GRANT DISASTER RECOVERY (CDBG-DR) AND COMMUNITY DEVELOPMENT BLOCK GRANT MITIGATION",
+          "sectionRef": "USAspending Award B-25-UU-48-0001",
+          "sourceUrl": "https://www.usaspending.gov/award/ASST_NON_B-25-UU-48-0001_086",
+          "fetchedAt": "2026-12-20T18:23:14Z"
+        }
+      ]
+    }
+  ]
+}

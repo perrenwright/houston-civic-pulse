@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.0",
+  "cityId": "houston",
+  "verifiedAt": "2026-12-20T18:15:00Z",
+  "verificationNote": "Verified against official City of Houston (houstontx.gov), Harris County (harriscountytx.gov), Texas Legislature, and U.S. House directories as of December 2026. Note: Harris County Judge-elect Letitia Plummer takes office Jan 1, 2027.",
+  "sampleAddresses": [
+    {
+      "id": "museum-district",
+      "label": "Museum District / Hermann Park",
+      "neighborhood": "District D · Precinct 1",
+      "address": "5555 Hermann Park Dr, Houston, TX 77030",
+      "zip": "77030",
+      "districts": {
+        "cityDistrict": "District D",
+        "countyPrecinct": "Precinct 1",
+        "stateHouse": "TX-HD-147",
+        "stateSenate": "TX-SD-13",
+        "congressional": "TX-18"
+      }
+    },
+    {
+      "id": "heights",
+      "label": "Houston Heights / Montrose",
+      "neighborhood": "District C · Precinct 1",
+      "address": "1302 Heights Blvd, Houston, TX 77008",
+      "zip": "77008",
+      "districts": {
+        "cityDistrict": "District C",
+        "countyPrecinct": "Precinct 1",
+        "stateHouse": "TX-HD-148",
+        "stateSenate": "TX-SD-15",
+        "congressional": "TX-18"
+      }
+    },
+    {
+      "id": "downtown-east-end",
+      "label": "Downtown / East End",
+      "neighborhood": "District I · Precinct 2",
+      "address": "901 Bagby St, Houston, TX 77002",
+      "zip": "77002",
+      "districts": {
+        "cityDistrict": "District I",
+        "countyPrecinct": "Precinct 2",
+        "stateHouse": "TX-HD-147",
+        "stateSenate": "TX-SD-15",
+        "congressional": "TX-29"
+      }
+    },
+    {
+      "id": "west-houston",
+      "label": "Memorial / Energy Corridor",
+      "neighborhood": "District G · Precinct 4",
+      "address": "12401 Katy Fwy, Houston, TX 77079",
+      "zip": "77079",
+      "districts": {
+        "cityDistrict": "District G",
+        "countyPrecinct": "Precinct 4",
+        "stateHouse": "TX-HD-134",
+        "stateSenate": "TX-SD-15",
+        "congressional": "TX-07"
+      }
+    }
+  ],
+  "officials": [
+    {
+      "id": "hou-mayor",
+      "name": "John Whitmire",
+      "office": "Mayor of Houston",
+      "level": "city",
+      "district": "Citywide",
+      "email": "mayor@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/mayor/"
+    },
+    {
+      "id": "hou-dist-a",
+      "name": "Amy Peck",
+      "office": "Houston City Council, District A (Vice Mayor Pro-Tem)",
+      "level": "city",
+      "district": "District A",
+      "email": "districta@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/a/"
+    },
+    {
+      "id": "hou-dist-b",
+      "name": "Tarsha Jackson",
+      "office": "Houston City Council, District B",
+      "level": "city",
+      "district": "District B",
+      "email": "districtb@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/b/"
+    },
+    {
+      "id": "hou-dist-c",
+      "name": "Joe Panzarella",
+      "office": "Houston City Council, District C",
+      "level": "city",
+      "district": "District C",
+      "email": "districtc@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/c/"
+    },
+    {
+      "id": "hou-dist-d",
+      "name": "Carolyn Evans-Shabazz",
+      "office": "Houston City Council, District D",
+      "level": "city",
+      "district": "District D",
+      "email": "districtd@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/d/"
+    },
+    {
+      "id": "hou-dist-e",
+      "name": "Fred Flickinger",
+      "office": "Houston City Council, District E",
+      "level": "city",
+      "district": "District E",
+      "email": "districte@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/e/"
+    },
+    {
+      "id": "hou-dist-f",
+      "name": "Tiffany D. Thomas",
+      "office": "Houston City Council, District F",
+      "level": "city",
+      "district": "District F",
+      "email": "districtf@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/f/"
+    },
+    {
+      "id": "hou-dist-g",
+      "name": "Mary Nan Huffman",
+      "office": "Houston City Council, District G",
+      "level": "city",
+      "district": "District G",
+      "email": "districtg@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/g/"
+    },
+    {
+      "id": "hou-dist-h",
+      "name": "Mario Castillo",
+      "office": "Houston City Council, District H",
+      "level": "city",
+      "district": "District H",
+      "email": "districth@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/h/"
+    },
+    {
+      "id": "hou-dist-i",
+      "name": "Joaquin Martinez",
+      "office": "Houston City Council, District I",
+      "level": "city",
+      "district": "District I",
+      "email": "districti@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/i/"
+    },
+    {
+      "id": "hou-dist-j",
+      "name": "Edward Pollard",
+      "office": "Houston City Council, District J",
+      "level": "city",
+      "district": "District J",
+      "email": "districtj@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/j/"
+    },
+    {
+      "id": "hou-dist-k",
+      "name": "Martha Castex-Tatum",
+      "office": "Houston City Council, District K (Mayor Pro-Tem)",
+      "level": "city",
+      "district": "District K",
+      "email": "districtk@houstontx.gov",
+      "sourceUrl": "https://www.houstontx.gov/council/k/"
+    },
+    {
+      "id": "hc-judge",
+      "name": "Lina Hidalgo",
+      "office": "Harris County Judge (Letitia Plummer takes office Jan 2027)",
+      "level": "county",
+      "district": "Countywide",
+      "email": "judge.hidalgo@harriscountytx.gov",
+      "sourceUrl": "https://www.cjo.harriscountytx.gov/"
+    },
+    {
+      "id": "hc-pct-1",
+      "name": "Rodney Ellis",
+      "office": "Harris County Commissioner, Precinct 1",
+      "level": "county",
+      "district": "Precinct 1",
+      "email": "Comm_Ellis@cp1.hctx.net",
+      "sourceUrl": "https://www.hcp1.net/"
+    },
+    {
+      "id": "hc-pct-2",
+      "name": "Adrian Garcia",
+      "office": "Harris County Commissioner, Precinct 2",
+      "level": "county",
+      "district": "Precinct 2",
+      "email": "commissioner@pct2.hctx.net",
+      "sourceUrl": "https://www.hcp2.com/"
+    },
+    {
+      "id": "hc-pct-3",
+      "name": "Tom S. Ramsey",
+      "office": "Harris County Commissioner, Precinct 3",
+      "level": "county",
+      "district": "Precinct 3",
+      "email": "pct3@pct3.com",
+      "sourceUrl": "https://www.pct3.com/"
+    },
+    {
+      "id": "hc-pct-4",
+      "name": "Lesley Briones",
+      "office": "Harris County Commissioner, Precinct 4",
+      "level": "county",
+      "district": "Precinct 4",
+      "email": "service@hcp4.net",
+      "sourceUrl": "https://cp4.harriscountytx.gov/"
+    },
+    {
+      "id": "tx-hd-134",
+      "name": "Ann Johnson",
+      "office": "Texas State Representative, District 134",
+      "level": "state",
+      "district": "TX-HD-134",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=134"
+    },
+    {
+      "id": "tx-hd-147",
+      "name": "Jolanda Jones",
+      "office": "Texas State Representative, District 147",
+      "level": "state",
+      "district": "TX-HD-147",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=147"
+    },
+    {
+      "id": "tx-hd-148",
+      "name": "Penny Shaw",
+      "office": "Texas State Representative, District 148",
+      "level": "state",
+      "district": "TX-HD-148",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=148"
+    },
+    {
+      "id": "tx-sd-13",
+      "name": "Borris L. Miles",
+      "office": "Texas State Senator, District 13",
+      "level": "state",
+      "district": "TX-SD-13",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=13"
+    },
+    {
+      "id": "tx-sd-15",
+      "name": "Molly Cook",
+      "office": "Texas State Senator, District 15",
+      "level": "state",
+      "district": "TX-SD-15",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=15"
+    },
+    {
+      "id": "us-tx-07",
+      "name": "Lizzie Pannill Fletcher",
+      "office": "U.S. Representative, Texas 7th District",
+      "level": "federal",
+      "district": "TX-07",
+      "email": null,
+      "sourceUrl": "https://fletcher.house.gov/contact"
+    },
+    {
+      "id": "us-tx-18",
+      "name": "Christian Menefee",
+      "office": "U.S. Representative, Texas 18th District",
+      "level": "federal",
+      "district": "TX-18",
+      "email": null,
+      "sourceUrl": "https://www.house.gov/representatives"
+    },
+    {
+      "id": "us-tx-29",
+      "name": "Sylvia Garcia",
+      "office": "U.S. Representative, Texas 29th District",
+      "level": "federal",
+      "district": "TX-29",
+      "email": null,
+      "sourceUrl": "https://sylviagarcia.house.gov/contact"
+    }
+  ]
+}
