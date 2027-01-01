@@ -2,6 +2,8 @@
 
 > **Static-first, source-cited civic policy tracker** for Houston, Harris County, Texas (`90R`), and Federal grants & regulations — built with React, TypeScript, Vite, and a zero-hallucination Python ingestion pipeline.
 
+**Live Demo:** https://perrenwright.github.io/houston-civic-pulse/
+
 ![Zero Runtime LLM](https://img.shields.io/badge/Runtime_Cost-%240_Static-145c39)
 ![Citation Verified](https://img.shields.io/badge/Citations-100%25_Verbatim_Verified-16499e)
 ![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178c6)
