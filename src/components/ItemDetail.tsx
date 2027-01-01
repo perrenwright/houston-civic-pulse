@@ -27,7 +27,7 @@ export function ItemDetail({ item }: ItemDetailProps) {
   const primaryCitation = item.citations[0];
 
   return (
-    <article className="card-panel" aria-labelledby="selected-item-heading">
+    <article id="item-summary-section" className="card-panel" aria-labelledby="selected-item-heading">
       <div className="detail-header">
         <div className="card-meta-row">
           <span className="ref-code">{item.officialRef}</span>
@@ -41,7 +41,7 @@ export function ItemDetail({ item }: ItemDetailProps) {
           </span>
         </div>
 
-        <h2 id="selected-item-heading" className="detail-title">
+        <h2 id="selected-item-heading" tabIndex={-1} className="detail-title">
           {item.title}
         </h2>
 

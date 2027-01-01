@@ -1,4 +1,4 @@
-import { AlertTriangle, Calendar, FileCheck2 } from 'lucide-react';
+import { AlertTriangle, Calendar, ChevronRight, FileCheck2 } from 'lucide-react';
 import {
   formatIsoDate,
   formatUsd,
@@ -48,9 +48,12 @@ export function ItemCard({ item, isSelected, onSelect }: ItemCardProps) {
             <Calendar size={13} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />
             {formatIsoDate(item.actionDate)} · {item.status}
           </span>
-          <span>
-            <FileCheck2 size={13} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />
-            {parseMeta.label}
+          <span className="card-footer-right">
+            <span>
+              <FileCheck2 size={13} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4 }} />
+              {parseMeta.label}
+            </span>
+            <ChevronRight size={16} aria-hidden="true" className="mobile-card-chevron" />
           </span>
         </div>
       </button>

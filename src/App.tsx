@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Landmark, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowLeft, Landmark, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { houstonAdapter } from './adapters/houston';
 import { EmailDraftPanel } from './components/EmailDraftPanel';
 import { FilterBar } from './components/FilterBar';
@@ -61,6 +61,7 @@ export function App() {
     query: '',
   });
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
 
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
   const [lookupResult, setLookupResult] = useState<RepresentativeLookupResult | null>(null);
@@ -119,16 +120,25 @@ export function App() {
         if (cancelled) return;
         setSnapshot(snap);
         setRoster(rost);
-        if (snap.items[0]) {
-          setSelectedItemId(snap.items[0].id);
+
+        const hashMatch = window.location.hash.match(/^#item=(.+)$/);
+        const hashItemId = hashMatch?.[1] ? decodeURIComponent(hashMatch[1]) : null;
+        const hashItem = hashItemId ? snap.items.find((i) => i.id === hashItemId) : null;
+        const initialItem = hashItem ?? snap.items[0] ?? null;
+
+        if (initialItem) {
+          setSelectedItemId(initialItem.id);
+          if (hashItem) {
+            setMobileDetailOpen(true);
+          }
         }
         const defaultPreset = rost.sampleAddresses[0];
         if (defaultPreset) {
           setActivePresetId(defaultPreset.id);
           const initialLookup = resolveSamplePreset(defaultPreset, rost, ACTIVE_ADAPTER);
           setLookupResult(initialLookup);
-          if (snap.items[0]) {
-            const best = pickBestOfficialForItem(snap.items[0], initialLookup.officials);
+          if (initialItem) {
+            const best = pickBestOfficialForItem(initialItem, initialLookup.officials);
             setSelectedOfficialId(best?.id ?? null);
           }
         }
@@ -168,12 +178,47 @@ export function App() {
     return sum > 0 ? formatUsd(sum) : '$0';
   }, [filteredItems]);
 
+  // Keep browser Back button synced with mobile drill-down view
+  useEffect(() => {
+    const onHashChange = () => {
+      const hashMatch = window.location.hash.match(/^#item=(.+)$/);
+      if (hashMatch?.[1]) {
+        const id = decodeURIComponent(hashMatch[1]);
+        setSelectedItemId(id);
+        setMobileDetailOpen(true);
+      } else if (!window.location.hash) {
+        setMobileDetailOpen(false);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
   const handleSelectItem = (item: PulseItem) => {
     setSelectedItemId(item.id);
+    setMobileDetailOpen(true);
     if (lookupResult) {
       const best = pickBestOfficialForItem(item, lookupResult.officials);
       if (best) setSelectedOfficialId(best.id);
     }
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      const nextHash = `#item=${encodeURIComponent(item.id)}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.requestAnimationFrame(() => {
+        document.getElementById('selected-item-heading')?.focus({ preventScroll: true });
+      });
+    }
+  };
+
+  const handleMobileBackToList = () => {
+    setMobileDetailOpen(false);
+    if (window.location.hash.startsWith('#item=')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleLookupChange = (result: RepresentativeLookupResult, presetId: string | null) => {
@@ -275,19 +320,22 @@ export function App() {
 
         {snapshot && (
           <>
-            <FilterBar
-              allItems={snapshot.items}
-              filteredCount={filteredItems.length}
-              filter={filter}
-              onChange={setFilter}
-            />
+            <div className={mobileDetailOpen ? 'filter-bar-wrap filter-bar-wrap--mobile-hidden' : 'filter-bar-wrap'}>
+              <FilterBar
+                allItems={snapshot.items}
+                filteredCount={filteredItems.length}
+                filter={filter}
+                onChange={setFilter}
+              />
+            </div>
 
-            <div className="workspace-grid">
-              <section aria-labelledby="items-list-heading">
+            <div className="workspace-grid" data-mobile-view={mobileDetailOpen ? 'detail' : 'list'}>
+              <section className="docket-column" aria-labelledby="items-list-heading">
                 <div className="section-heading-row">
                   <h2 id="items-list-heading" className="section-heading">
                     Civic Docket ({filteredItems.length})
                   </h2>
+                  <span className="mobile-tap-hint">Tap an item for citations &amp; email draft</span>
                 </div>
 
                 {filteredItems.length === 0 ? (
@@ -320,6 +368,30 @@ export function App() {
               </section>
 
               <div className="detail-column">
+                {selectedItem && (
+                  <nav className="mobile-detail-bar" aria-label="Item view navigation">
+                    <button
+                      type="button"
+                      className="mobile-back-btn"
+                      onClick={handleMobileBackToList}
+                    >
+                      <ArrowLeft size={16} aria-hidden="true" />
+                      <span>Docket ({filteredItems.length})</span>
+                    </button>
+                    <div className="mobile-jump-links">
+                      <a href="#item-summary-section" className="mobile-jump-link">
+                        Summary
+                      </a>
+                      <a href="#rep-lookup-section" className="mobile-jump-link">
+                        Reps
+                      </a>
+                      <a href="#email-draft-section" className="mobile-jump-link">
+                        Draft
+                      </a>
+                    </div>
+                  </nav>
+                )}
+
                 {selectedItem && <ItemDetail item={selectedItem} />}
 
                 {roster && lookupResult && (

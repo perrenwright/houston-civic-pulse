@@ -57,7 +57,7 @@ export function EmailDraftPanel({ item, official, defaultZip = '' }: EmailDraftP
   };
 
   return (
-    <section className="card-panel" aria-labelledby="email-draft-heading">
+    <section id="email-draft-section" className="card-panel" aria-labelledby="email-draft-heading">
       <div className="panel-header-row">
         <h2 id="email-draft-heading" className="panel-title">
           <Mail size={18} aria-hidden="true" />
@@ -132,7 +132,7 @@ export function EmailDraftPanel({ item, official, defaultZip = '' }: EmailDraftP
         {official.email ? (
           <a href={draft.mailtoUrl} className="btn-primary">
             <Mail size={16} aria-hidden="true" />
-            Open in Email App ({official.email})
+            <span>Open in Email App</span>
           </a>
         ) : (
           <a
@@ -142,14 +142,18 @@ export function EmailDraftPanel({ item, official, defaultZip = '' }: EmailDraftP
             className="btn-primary"
           >
             <ExternalLink size={16} aria-hidden="true" />
-            Open Official Contact Form
+            <span>Open Official Contact Form</span>
           </a>
         )}
 
         <button type="button" className="btn-secondary" onClick={handleCopy}>
           {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-          {copied ? 'Copied Draft' : 'Copy Draft'}
+          <span>{copied ? 'Copied Draft' : 'Copy Draft'}</span>
         </button>
+
+        {official.email && (
+          <span className="draft-recipient-note">To: {official.email}</span>
+        )}
 
         <span className="status-inline" role="status" aria-live="polite">
           {copied ? 'Copied subject & message to clipboard.' : ''}

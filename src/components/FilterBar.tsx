@@ -60,36 +60,40 @@ export function FilterBar({ allItems, filteredCount, filter, onChange }: FilterB
       </div>
 
       <div className="pill-groups">
-        <div className="pill-row" role="group" aria-label="Filter by jurisdiction">
+        <div className="pill-row">
           <span className="pill-row-label">Jurisdiction</span>
-          {JURISDICTION_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              className="pill-btn"
-              aria-pressed={filter.jurisdiction === opt.value}
-              onClick={() => onChange({ ...filter, jurisdiction: opt.value })}
-            >
-              <span>{opt.shortLabel}</span>
-              <span className="pill-count">{countByJurisdiction(opt.value)}</span>
-            </button>
-          ))}
+          <div className="pill-scroll-rail" role="group" aria-label="Filter by jurisdiction">
+            {JURISDICTION_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                className="pill-btn"
+                aria-pressed={filter.jurisdiction === opt.value}
+                onClick={() => onChange({ ...filter, jurisdiction: opt.value })}
+              >
+                <span>{opt.shortLabel}</span>
+                <span className="pill-count">{countByJurisdiction(opt.value)}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="pill-row" role="group" aria-label="Filter by category">
+        <div className="pill-row">
           <span className="pill-row-label">Category</span>
-          {CATEGORY_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              className="pill-btn"
-              aria-pressed={filter.category === opt.value}
-              onClick={() => onChange({ ...filter, category: opt.value })}
-            >
-              <span>{opt.label}</span>
-              <span className="pill-count">{countByCategory(opt.value)}</span>
-            </button>
-          ))}
+          <div className="pill-scroll-rail" role="group" aria-label="Filter by category">
+            {CATEGORY_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                className="pill-btn"
+                aria-pressed={filter.category === opt.value}
+                onClick={() => onChange({ ...filter, category: opt.value })}
+              >
+                <span>{opt.label}</span>
+                <span className="pill-count">{countByCategory(opt.value)}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

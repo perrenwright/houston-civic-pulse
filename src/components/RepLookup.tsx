@@ -72,7 +72,7 @@ export function RepLookup({
   };
 
   return (
-    <section className="card-panel" aria-labelledby="rep-lookup-heading">
+    <section id="rep-lookup-section" className="card-panel" aria-labelledby="rep-lookup-heading">
       <div className="panel-header-row">
         <h2 id="rep-lookup-heading" className="panel-title">
           <MapPin size={18} aria-hidden="true" />
