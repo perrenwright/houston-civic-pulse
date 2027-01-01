@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "cityId": "houston",
-  "verifiedAt": "2026-12-20T18:15:00Z",
-  "verificationNote": "Verified against official City of Houston (houstontx.gov), Harris County (harriscountytx.gov), Texas Legislature, and U.S. House directories as of December 2026. Note: Harris County Judge-elect Letitia Plummer takes office Jan 1, 2027.",
+  "verifiedAt": "2027-01-01T19:08:00Z",
+  "verificationNote": "Verified for January 2027 against City of Houston (houstontx.gov), Harris County (harriscountytx.gov), Texas Legislature (90th Session), and U.S. Congress (120th Congress) directories covering all Houston City Council districts (A-K), Harris County precincts (1-4), and all Harris County-overlapping TX House, TX Senate, and U.S. Congressional districts.",
   "sampleAddresses": [
     {
       "id": "museum-district",
@@ -172,11 +172,11 @@
     },
     {
       "id": "hc-judge",
-      "name": "Lina Hidalgo",
-      "office": "Harris County Judge (Letitia Plummer takes office Jan 2027)",
+      "name": "Letitia Plummer",
+      "office": "Harris County Judge",
       "level": "county",
       "district": "Countywide",
-      "email": "judge.hidalgo@harriscountytx.gov",
+      "email": null,
       "sourceUrl": "https://www.cjo.harriscountytx.gov/"
     },
     {
@@ -216,6 +216,78 @@
       "sourceUrl": "https://cp4.harriscountytx.gov/"
     },
     {
+      "id": "tx-hd-126",
+      "name": "Stefanie Bord",
+      "office": "Texas State Representative, District 126",
+      "level": "state",
+      "district": "TX-HD-126",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=126"
+    },
+    {
+      "id": "tx-hd-127",
+      "name": "Michelle Williams",
+      "office": "Texas State Representative, District 127",
+      "level": "state",
+      "district": "TX-HD-127",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=127"
+    },
+    {
+      "id": "tx-hd-128",
+      "name": "Tom Butler",
+      "office": "Texas State Representative, District 128",
+      "level": "state",
+      "district": "TX-HD-128",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=128"
+    },
+    {
+      "id": "tx-hd-129",
+      "name": "Scott Bowen",
+      "office": "Texas State Representative, District 129",
+      "level": "state",
+      "district": "TX-HD-129",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=129"
+    },
+    {
+      "id": "tx-hd-130",
+      "name": "Tom Oliverson",
+      "office": "Texas State Representative, District 130",
+      "level": "state",
+      "district": "TX-HD-130",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=130"
+    },
+    {
+      "id": "tx-hd-131",
+      "name": "Staci Childs",
+      "office": "Texas State Representative, District 131",
+      "level": "state",
+      "district": "TX-HD-131",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=131"
+    },
+    {
+      "id": "tx-hd-132",
+      "name": "Sara McGee",
+      "office": "Texas State Representative, District 132",
+      "level": "state",
+      "district": "TX-HD-132",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=132"
+    },
+    {
+      "id": "tx-hd-133",
+      "name": "Mano DeAyala",
+      "office": "Texas State Representative, District 133",
+      "level": "state",
+      "district": "TX-HD-133",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=133"
+    },
+    {
       "id": "tx-hd-134",
       "name": "Ann Johnson",
       "office": "Texas State Representative, District 134",
@@ -223,6 +295,105 @@
       "district": "TX-HD-134",
       "email": null,
       "sourceUrl": "https://house.texas.gov/members/member-page/?district=134"
+    },
+    {
+      "id": "tx-hd-135",
+      "name": "Odus Evbagharu",
+      "office": "Texas State Representative, District 135",
+      "level": "state",
+      "district": "TX-HD-135",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=135"
+    },
+    {
+      "id": "tx-hd-137",
+      "name": "Gene Wu",
+      "office": "Texas State Representative, District 137",
+      "level": "state",
+      "district": "TX-HD-137",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=137"
+    },
+    {
+      "id": "tx-hd-138",
+      "name": "Tyler Smith",
+      "office": "Texas State Representative, District 138",
+      "level": "state",
+      "district": "TX-HD-138",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=138"
+    },
+    {
+      "id": "tx-hd-139",
+      "name": "Charlene Ward Johnson",
+      "office": "Texas State Representative, District 139",
+      "level": "state",
+      "district": "TX-HD-139",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=139"
+    },
+    {
+      "id": "tx-hd-140",
+      "name": "Armando Walle",
+      "office": "Texas State Representative, District 140",
+      "level": "state",
+      "district": "TX-HD-140",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=140"
+    },
+    {
+      "id": "tx-hd-141",
+      "name": "Senfronia Thompson",
+      "office": "Texas State Representative, District 141",
+      "level": "state",
+      "district": "TX-HD-141",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=141"
+    },
+    {
+      "id": "tx-hd-142",
+      "name": "Harold Dutton",
+      "office": "Texas State Representative, District 142",
+      "level": "state",
+      "district": "TX-HD-142",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=142"
+    },
+    {
+      "id": "tx-hd-143",
+      "name": "Ana Hernandez",
+      "office": "Texas State Representative, District 143",
+      "level": "state",
+      "district": "TX-HD-143",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=143"
+    },
+    {
+      "id": "tx-hd-144",
+      "name": "Mary Ann Perez",
+      "office": "Texas State Representative, District 144",
+      "level": "state",
+      "district": "TX-HD-144",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=144"
+    },
+    {
+      "id": "tx-hd-145",
+      "name": "Christina Morales",
+      "office": "Texas State Representative, District 145",
+      "level": "state",
+      "district": "TX-HD-145",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=145"
+    },
+    {
+      "id": "tx-hd-146",
+      "name": "Lauren Simmons",
+      "office": "Texas State Representative, District 146",
+      "level": "state",
+      "district": "TX-HD-146",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=146"
     },
     {
       "id": "tx-hd-147",
@@ -235,12 +406,66 @@
     },
     {
       "id": "tx-hd-148",
-      "name": "Penny Shaw",
+      "name": "Penny Morales Shaw",
       "office": "Texas State Representative, District 148",
       "level": "state",
       "district": "TX-HD-148",
       "email": null,
       "sourceUrl": "https://house.texas.gov/members/member-page/?district=148"
+    },
+    {
+      "id": "tx-hd-149",
+      "name": "Darlene Breaux",
+      "office": "Texas State Representative, District 149",
+      "level": "state",
+      "district": "TX-HD-149",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=149"
+    },
+    {
+      "id": "tx-hd-150",
+      "name": "A'Yonna Kellum",
+      "office": "Texas State Representative, District 150",
+      "level": "state",
+      "district": "TX-HD-150",
+      "email": null,
+      "sourceUrl": "https://house.texas.gov/members/member-page/?district=150"
+    },
+    {
+      "id": "tx-sd-4",
+      "name": "Brett Ligon",
+      "office": "Texas State Senator, District 4",
+      "level": "state",
+      "district": "TX-SD-4",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=4"
+    },
+    {
+      "id": "tx-sd-6",
+      "name": "Carol Alvarado",
+      "office": "Texas State Senator, District 6",
+      "level": "state",
+      "district": "TX-SD-6",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=6"
+    },
+    {
+      "id": "tx-sd-7",
+      "name": "Paul Bettencourt",
+      "office": "Texas State Senator, District 7",
+      "level": "state",
+      "district": "TX-SD-7",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=7"
+    },
+    {
+      "id": "tx-sd-11",
+      "name": "Mayes Middleton",
+      "office": "Texas State Senator, District 11",
+      "level": "state",
+      "district": "TX-SD-11",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=11"
     },
     {
       "id": "tx-sd-13",
@@ -261,6 +486,51 @@
       "sourceUrl": "https://senate.texas.gov/member.php?d=15"
     },
     {
+      "id": "tx-sd-17",
+      "name": "Joan Huffman",
+      "office": "Texas State Senator, District 17",
+      "level": "state",
+      "district": "TX-SD-17",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=17"
+    },
+    {
+      "id": "tx-sd-18",
+      "name": "Lois W. Kolkhorst",
+      "office": "Texas State Senator, District 18",
+      "level": "state",
+      "district": "TX-SD-18",
+      "email": null,
+      "sourceUrl": "https://senate.texas.gov/member.php?d=18"
+    },
+    {
+      "id": "us-sen-tx-1",
+      "name": "Ted Cruz",
+      "office": "U.S. Senator, Texas",
+      "level": "federal",
+      "district": "TX-Statewide",
+      "email": null,
+      "sourceUrl": "https://www.cruz.senate.gov/contact"
+    },
+    {
+      "id": "us-sen-tx-2",
+      "name": "James Talarico",
+      "office": "U.S. Senator, Texas",
+      "level": "federal",
+      "district": "TX-Statewide",
+      "email": null,
+      "sourceUrl": "https://www.senate.gov/states/TX/intro.htm"
+    },
+    {
+      "id": "us-tx-02",
+      "name": "Steve Toth",
+      "office": "U.S. Representative, Texas 2nd District",
+      "level": "federal",
+      "district": "TX-02",
+      "email": null,
+      "sourceUrl": "https://www.house.gov/representatives"
+    },
+    {
       "id": "us-tx-07",
       "name": "Lizzie Pannill Fletcher",
       "office": "U.S. Representative, Texas 7th District",
@@ -268,6 +538,24 @@
       "district": "TX-07",
       "email": null,
       "sourceUrl": "https://fletcher.house.gov/contact"
+    },
+    {
+      "id": "us-tx-08",
+      "name": "Jessica Steinmann",
+      "office": "U.S. Representative, Texas 8th District",
+      "level": "federal",
+      "district": "TX-08",
+      "email": null,
+      "sourceUrl": "https://www.house.gov/representatives"
+    },
+    {
+      "id": "us-tx-09",
+      "name": "Leticia Gutierrez",
+      "office": "U.S. Representative, Texas 9th District",
+      "level": "federal",
+      "district": "TX-09",
+      "email": null,
+      "sourceUrl": "https://www.house.gov/representatives"
     },
     {
       "id": "us-tx-18",
@@ -279,6 +567,15 @@
       "sourceUrl": "https://www.house.gov/representatives"
     },
     {
+      "id": "us-tx-22",
+      "name": "Trever Nehls",
+      "office": "U.S. Representative, Texas 22nd District",
+      "level": "federal",
+      "district": "TX-22",
+      "email": null,
+      "sourceUrl": "https://www.house.gov/representatives"
+    },
+    {
       "id": "us-tx-29",
       "name": "Sylvia Garcia",
       "office": "U.S. Representative, Texas 29th District",
@@ -286,6 +583,24 @@
       "district": "TX-29",
       "email": null,
       "sourceUrl": "https://sylviagarcia.house.gov/contact"
+    },
+    {
+      "id": "us-tx-36",
+      "name": "Brian Babin",
+      "office": "U.S. Representative, Texas 36th District",
+      "level": "federal",
+      "district": "TX-36",
+      "email": null,
+      "sourceUrl": "https://babin.house.gov/contact"
+    },
+    {
+      "id": "us-tx-38",
+      "name": "Jon Bonck",
+      "office": "U.S. Representative, Texas 38th District",
+      "level": "federal",
+      "district": "TX-38",
+      "email": null,
+      "sourceUrl": "https://www.house.gov/representatives"
     }
   ]
 }

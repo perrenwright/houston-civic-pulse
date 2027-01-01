@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import rosterJson from '../../../public/data/houston-roster.json';
 import { houstonAdapter } from '../../adapters/houston';
 import { austinExampleAdapter } from '../../adapters/legistar-template';
 import { filterPulseItems, formatExactUsd, formatUsd } from '../data';
 import { generateEmailDraft } from '../emailDraft';
-import type { Official, PulseItem } from '../../types/civic';
+import type { Official, PulseItem, RosterFile } from '../../types/civic';
 
 const SAMPLE_ITEMS: PulseItem[] = [
   {
@@ -171,5 +172,30 @@ describe('CityAdapter boundary', () => {
     expect(austinExampleAdapter.id).toBe('austin');
     expect(austinExampleAdapter.legistarClient).toBe('austin');
     expect(austinExampleAdapter.dataSourceNote).toContain('webapi.legistar.com/v1/austin/matters');
+  });
+
+  it('matches full 2027 Harris County roster across city, county, TX House/Senate, and federal levels', () => {
+    const roster = rosterJson as RosterFile;
+
+    const matched = houstonAdapter.matchLocalOfficials(
+      {
+        cityDistrict: 'District G',
+        countyPrecinct: 'Precinct 4',
+        stateHouse: 'TX-HD-133',
+        stateSenate: 'TX-SD-7',
+        congressional: 'TX-38',
+      },
+      roster.officials
+    );
+    const names = matched.map((o) => o.name);
+    expect(names).toContain('John Whitmire');
+    expect(names).toContain('Mary Nan Huffman');
+    expect(names).toContain('Letitia Plummer');
+    expect(names).toContain('Lesley Briones');
+    expect(names).toContain('Mano DeAyala');
+    expect(names).toContain('Paul Bettencourt');
+    expect(names).toContain('Jon Bonck');
+    expect(names).toContain('Ted Cruz');
+    expect(names).toContain('James Talarico');
   });
 });

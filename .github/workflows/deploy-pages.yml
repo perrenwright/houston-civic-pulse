@@ -30,6 +30,8 @@ jobs:
         run: npm ci
 
       - name: Verify snapshot, typecheck, test, and build
+        env:
+          VITE_GEOCODIO_API_KEY: ${{ secrets.VITE_GEOCODIO_API_KEY }}
         run: npm run typecheck && npm test && npm run build
 
       - name: Configure Pages

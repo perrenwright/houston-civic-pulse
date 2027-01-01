@@ -9,11 +9,32 @@ export interface RepresentativeLookupResult {
   note: string;
 }
 
+interface GeocodioLegislator {
+  type?: string;
+  bio?: {
+    first_name?: string;
+    last_name?: string;
+  };
+  contact?: {
+    url?: string;
+    contact_form?: string;
+  };
+}
+
 interface GeocodioLegislatorField {
-  congressional_districts?: Array<{ district_number?: number }>;
+  congressional_districts?: Array<{
+    district_number?: number;
+    current_legislators?: GeocodioLegislator[];
+  }>;
   state_legislative_districts?: {
-    house?: Array<{ district_number?: string }>;
-    senate?: Array<{ district_number?: string }>;
+    house?: Array<{
+      district_number?: string;
+      current_legislators?: GeocodioLegislator[];
+    }>;
+    senate?: Array<{
+      district_number?: string;
+      current_legislators?: GeocodioLegislator[];
+    }>;
   };
 }
 
@@ -77,9 +98,13 @@ export async function lookupRepresentatives(
       throw new Error('Address not found in Geocodio. Try including city and ZIP (e.g., Houston, TX 77030).');
     }
 
-    const cdNum = top.fields?.congressional_districts?.[0]?.district_number;
-    const houseNum = top.fields?.state_legislative_districts?.house?.[0]?.district_number;
-    const senateNum = top.fields?.state_legislative_districts?.senate?.[0]?.district_number;
+    const cdEntry = top.fields?.congressional_districts?.[0];
+    const houseEntry = top.fields?.state_legislative_districts?.house?.[0];
+    const senateEntry = top.fields?.state_legislative_districts?.senate?.[0];
+
+    const cdNum = cdEntry?.district_number;
+    const houseNum = houseEntry?.district_number;
+    const senateNum = senateEntry?.district_number;
 
     const matchedDistricts: DistrictHints = {
       cityDistrict: fallbackCityDistrict,
@@ -90,12 +115,60 @@ export async function lookupRepresentatives(
     };
 
     const officials = adapter.matchLocalOfficials(matchedDistricts, roster.officials);
+    const matchedDistrictSet = new Set(officials.map((o) => o.district.toLowerCase()));
+
+    // Fallback to Geocodio's current_legislators for outer-ring metro districts outside Harris County
+    const appendGeocodioFallback = (
+      districtCode: string | undefined,
+      level: Official['level'],
+      officeLabel: string,
+      legislators: GeocodioLegislator[] | undefined,
+      fallbackUrl: string
+    ) => {
+      if (!districtCode || matchedDistrictSet.has(districtCode.toLowerCase())) return;
+      const rep = legislators?.find((l) => l.type !== 'senator') ?? legislators?.[0];
+      const fullName = [rep?.bio?.first_name, rep?.bio?.last_name].filter(Boolean).join(' ').trim();
+      if (!fullName) return;
+      officials.push({
+        id: `geocodio-${districtCode.toLowerCase()}`,
+        name: fullName,
+        office: officeLabel,
+        level,
+        district: districtCode,
+        email: null,
+        sourceUrl: rep?.contact?.contact_form || rep?.contact?.url || fallbackUrl,
+      });
+      matchedDistrictSet.add(districtCode.toLowerCase());
+    };
+
+    appendGeocodioFallback(
+      matchedDistricts.stateHouse,
+      'state',
+      `Texas State Representative, District ${houseNum}`,
+      houseEntry?.current_legislators,
+      `https://house.texas.gov/members/member-page/?district=${houseNum}`
+    );
+    appendGeocodioFallback(
+      matchedDistricts.stateSenate,
+      'state',
+      `Texas State Senator, District ${senateNum}`,
+      senateEntry?.current_legislators,
+      `https://senate.texas.gov/member.php?d=${senateNum}`
+    );
+    appendGeocodioFallback(
+      matchedDistricts.congressional,
+      'federal',
+      `U.S. Representative, ${matchedDistricts.congressional}`,
+      cdEntry?.current_legislators,
+      'https://www.house.gov/representatives'
+    );
+
     return {
       mode: 'live-geocodio',
       resolvedLabel: top.formatted_address ?? trimmed,
       matchedDistricts,
       officials,
-      note: 'Live Geocodio district append (cd + stateleg) joined with static Houston City Council & Harris County roster.',
+      note: 'Live Geocodio district append (cd + stateleg) joined with verified 2027 Houston & Harris County roster.',
     };
   }
 
