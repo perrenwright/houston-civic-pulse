@@ -109,12 +109,16 @@ python3 -m venv .venv
 PYTHONPATH=ingest .venv/bin/python -m unittest discover -s ingest -p "test_*.py" -v
 ```
 
-### 4. Optional: Enable Live Geocodio Address Lookup
+### 4. Optional: Enable Live Address Lookup (With Abuse & Quota Protection)
 
-Copy `.env.example` to `.env.local` and set your free-tier Geocodio API key:
+- **Layer 2 (built-in):** `src/lib/representatives.ts` automatically caches address lookups in `localStorage` for 7 days, short-circuits built-in Houston sample ZIPs locally (0 calls), enforces a 2-second cooldown + 10 live lookups/session cap, and falls back gracefully on HTTP `429`/`403`.
+- **Layer 3 (recommended for production, $0/mo):** Deploy the included Cloudflare Worker proxy in `worker/` (`worker/README.md`) to keep `GEOCODIO_API_KEY` 100% server-side with strict `Origin` allowlisting, per-IP rate limiting, Texas-only query scoping, and 7-day Cloudflare Edge caching, then set `VITE_REPRESENTATIVES_PROXY_URL` in `.env.local` or GitHub Actions Secrets.
 
 ```bash
 cp .env.example .env.local
+# Preferred (key stays hidden server-side):
+# VITE_REPRESENTATIVES_PROXY_URL=https://houston-civic-pulse-rep-proxy.<subdomain>.workers.dev
+# Or direct key for local testing:
 # VITE_GEOCODIO_API_KEY=your_key_here
 ```
 

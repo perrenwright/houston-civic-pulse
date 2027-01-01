@@ -31,6 +31,7 @@ jobs:
 
       - name: Verify snapshot, typecheck, test, and build
         env:
+          VITE_REPRESENTATIVES_PROXY_URL: ${{ secrets.VITE_REPRESENTATIVES_PROXY_URL }}
           VITE_GEOCODIO_API_KEY: ${{ secrets.VITE_GEOCODIO_API_KEY }}
         run: npm run typecheck && npm test && npm run build
 

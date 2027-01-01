@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { MapPin, Building2 } from 'lucide-react';
 import type { CityAdapter } from '../adapters/types';
 import {
-  getGeocodioApiKey,
+  hasLiveLookupConfigured,
   lookupRepresentatives,
   resolveSamplePreset,
   type RepresentativeLookupResult,
@@ -40,7 +40,7 @@ export function RepLookup({
   const [addressQuery, setAddressQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const hasLiveKey = Boolean(getGeocodioApiKey());
+  const hasLiveKey = hasLiveLookupConfigured();
 
   const handlePresetClick = (preset: SampleAddressPreset) => {
     setErrorMsg(null);
@@ -79,8 +79,12 @@ export function RepLookup({
           Find Your Representatives
         </h2>
         <span className="badge badge--neutral">
-          {lookupResult.mode === 'live-geocodio'
+          {lookupResult.mode === 'live-proxy'
+            ? 'Live Secure Proxy + Local Roster'
+            : lookupResult.mode === 'live-geocodio'
             ? 'Live Geocodio + Local Roster'
+            : lookupResult.mode === 'cached-lookup'
+            ? 'Cached District Match (0 API Calls)'
             : 'Sample District Mode ($0 Static)'}
         </span>
       </div>

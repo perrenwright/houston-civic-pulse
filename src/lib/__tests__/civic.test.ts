@@ -4,6 +4,7 @@ import { houstonAdapter } from '../../adapters/houston';
 import { austinExampleAdapter } from '../../adapters/legistar-template';
 import { filterPulseItems, formatExactUsd, formatUsd } from '../data';
 import { generateEmailDraft } from '../emailDraft';
+import { lookupRepresentatives, normalizeAddressKey } from '../representatives';
 import type { Official, PulseItem, RosterFile } from '../../types/civic';
 
 const SAMPLE_ITEMS: PulseItem[] = [
@@ -207,5 +208,27 @@ describe('CityAdapter boundary', () => {
     expect(names).toContain('Jon Bonck');
     expect(names).toContain('Ted Cruz');
     expect(names).toContain('James Talarico');
+  });
+});
+
+describe('representative lookup abuse & quota guards', () => {
+  it('normalizes equivalent addresses to a single cache key', () => {
+    expect(normalizeAddressKey('  901 Bagby St., Houston, TX 77002 ')).toBe(
+      normalizeAddressKey('901 bagby st houston tx 77002')
+    );
+  });
+
+  it('short-circuits exact sample ZIP codes locally with zero network calls', async () => {
+    const roster = rosterJson as RosterFile;
+    const result = await lookupRepresentatives('77008', roster, houstonAdapter);
+    expect(result.mode).toBe('sample-roster');
+    expect(result.matchedDistricts.cityDistrict).toBe('District C');
+  });
+
+  it('rejects malformed overly short queries before hitting any API', async () => {
+    const roster = rosterJson as RosterFile;
+    await expect(lookupRepresentatives('ab', roster, houstonAdapter)).rejects.toThrow(
+      /3–140 characters/
+    );
   });
 });
