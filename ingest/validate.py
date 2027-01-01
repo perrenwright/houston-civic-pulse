@@ -18,7 +18,7 @@ ALLOWED_DOMAINS: tuple[str, ...] = (
     "data.texas.gov",
 )
 
-ItemCategory = Literal["bill", "ordinance", "budget", "grant", "regulation"]
+ItemCategory = Literal["bill", "ordinance", "budget", "bond", "grant", "regulation"]
 Jurisdiction = Literal["houston", "harris-county", "local-agency", "texas", "federal"]
 ParseStatus = Literal["verified-api", "verified-xml", "pdf-excerpt", "xlsx-row"]
 CivicStage = Literal["filed", "agenda", "comment", "funded"]
@@ -118,6 +118,11 @@ class CitationModel(BaseModel):
         return value
 
 
+class GlossaryTermModel(BaseModel):
+    term: str = Field(min_length=2)
+    definition: str = Field(min_length=10)
+
+
 class PulseItemModel(BaseModel):
     id: str = Field(min_length=3)
     cityId: str = Field(min_length=2)
@@ -132,6 +137,8 @@ class PulseItemModel(BaseModel):
     dollarAmount: Optional[float] = None
     summary: str = Field(min_length=15)
     impactBullets: list[str] = Field(min_length=1, max_length=3)
+    glossary: list[GlossaryTermModel] = Field(default_factory=list)
+    aiEnhanced: bool = False
     parseStatus: ParseStatus
     isExcerptFallback: bool = False
     citations: list[CitationModel] = Field(min_length=1)

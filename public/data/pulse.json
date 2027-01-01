@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "cityId": "houston",
-  "asOf": "2027-01-01T21:56:29Z",
+  "asOf": "2027-01-01T22:12:49Z",
   "items": [
     {
       "id": "hou-agenda-item-12",
@@ -20,6 +20,8 @@
         "Action: Email your Houston City Council Member before the Council vote using the draft below.",
         "Verify full terms under Council Agenda Item 12 in the official City of Houston agenda PDF."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "pdf-excerpt",
       "isExcerptFallback": true,
       "citations": [
@@ -48,6 +50,13 @@
         "Action: Email your Houston City Council Member before the Council vote using the draft below.",
         "Verify full terms under Council Agenda Item 13 in the official City of Houston agenda PDF."
       ],
+      "glossary": [
+        {
+          "term": "Fee in Lieu of Land Dedication",
+          "definition": "A fee paid by developers instead of setting aside physical parkland; Houston uses these funds to buy or improve neighborhood parks."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "pdf-excerpt",
       "isExcerptFallback": true,
       "citations": [
@@ -77,6 +86,13 @@
         "Action: Email your Houston City Council Member before the Council vote using the draft below.",
         "Verify full terms under Council Agenda Item 17 in the official City of Houston agenda PDF."
       ],
+      "glossary": [
+        {
+          "term": "Appropriation",
+          "definition": "Formal legislative approval authorizing a city or county to spend a specific dollar amount from a designated public fund."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "pdf-excerpt",
       "isExcerptFallback": true,
       "citations": [
@@ -105,6 +121,8 @@
         "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
         "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -134,6 +152,8 @@
         "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
         "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -163,6 +183,17 @@
         "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
         "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
+      "glossary": [
+        {
+          "term": "Interlocal Agreement",
+          "definition": "A formal contract allowing two Texas public agencies (such as Harris County and a MUD or city) to share funding, services, or infrastructure."
+        },
+        {
+          "term": "ARPA Funds",
+          "definition": "Federal American Rescue Plan Act dollars allocated to local governments for housing, public health, and community recovery."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -191,6 +222,8 @@
         "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
         "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -199,6 +232,148 @@
           "sectionRef": "Legistar File #26-8377",
           "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50392&GUID=C345135E-CF90-4E0F-9042-C300B60154D9",
           "fetchedAt": "2026-12-20T18:22:50Z"
+        }
+      ]
+    },
+    {
+      "id": "agency-hgac-693jj22540037yp26txp2500",
+      "cityId": "houston",
+      "officialRef": "H-GAC Grant 693JJ22540037YP26T",
+      "title": "U.S. DOT / FHWA Grant \u2014 H-Gac (Regional Council)",
+      "jurisdiction": "local-agency",
+      "agency": "H-GAC (Regional Council)",
+      "category": "grant",
+      "status": "Funded Federal Award",
+      "stage": "funded",
+      "actionDate": "2025-09-25",
+      "dollarAmount": 1100000.0,
+      "summary": "Federal Highway Administration awarded $1,100,000.00 to H-GAC (Regional Council). Scope: Project title: the houston-galveston area council metropolitan planning organization in Texas state protect planning grant application for a regional resilience impr :::: project description: the houston-galveston area\u2026",
+      "impactBullets": [
+        "Funding: $1,100,000.00 verified federal award to H-GAC (Regional Council).",
+        "Awarding agency: Federal Highway Administration (H-GAC Grant 693JJ22540037YP26T).",
+        "Action: Review H-GAC regional plans and email your County Commissioner or City Council Member (who sit on H-GAC)."
+      ],
+      "glossary": [
+        {
+          "term": "H-GAC / Metropolitan Planning Organization",
+          "definition": "The 13-county regional planning council that allocates billions in federal highway, transit, and disaster-recovery funds across Greater Houston."
+        }
+      ],
+      "aiEnhanced": false,
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Federal Grant Award 693JJ22540037YP26TXP250037PROT from Federal Highway Administration to HOUSTON GALVESTON AREA COUNCIL in the amount of $1,100,000.00: PROJECT TITLE: THE HOUSTON-GALVESTON AREA COUNCIL METROPOLITAN PLANNING ORGANIZATION IN TEXAS STATE PROTECT PLANNING GRANT",
+          "sectionRef": "H-GAC \u00b7 USAspending 693JJ22540037YP26TXP250037PROT",
+          "sourceUrl": "https://www.usaspending.gov/award/ASST_NON_693JJ22540037YP26TXP250037PROT_069",
+          "fetchedAt": "2027-01-01T22:12:13Z"
+        }
+      ]
+    },
+    {
+      "id": "agency-hgac-05d42725",
+      "cityId": "houston",
+      "officialRef": "H-GAC Grant 05D42725",
+      "title": "Environmental Protection Agency Grant \u2014 H-Gac (Regional Council)",
+      "jurisdiction": "local-agency",
+      "agency": "H-GAC (Regional Council)",
+      "category": "grant",
+      "status": "Funded Federal Award",
+      "stage": "funded",
+      "actionDate": "2025-08-01",
+      "dollarAmount": 750000.0,
+      "summary": "Environmental Protection Agency awarded $750,000.00 to H-GAC (Regional Council). Scope: Description:this action provides funding in the amount of $750,000 to the houston galveston area council, Texas to support their efforts with improving the water quality of the gulf of america.",
+      "impactBullets": [
+        "Funding: $750,000.00 verified federal award to H-GAC (Regional Council).",
+        "Awarding agency: Environmental Protection Agency (H-GAC Grant 05D42725).",
+        "Action: Review H-GAC regional plans and email your County Commissioner or City Council Member (who sit on H-GAC)."
+      ],
+      "glossary": [
+        {
+          "term": "H-GAC / Metropolitan Planning Organization",
+          "definition": "The 13-county regional planning council that allocates billions in federal highway, transit, and disaster-recovery funds across Greater Houston."
+        }
+      ],
+      "aiEnhanced": false,
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Federal Grant Award 05D42725 from Environmental Protection Agency to HOUSTON GALVESTON AREA COUNCIL in the amount of $750,000.00: DESCRIPTION:THIS ACTION PROVIDES FUNDING IN THE AMOUNT OF $750,000 TO THE HOUSTON GALVESTON AREA COUNCIL, TEXAS TO SUPPORT THEIR EFFORTS WITH",
+          "sectionRef": "H-GAC \u00b7 USAspending 05D42725",
+          "sourceUrl": "https://www.usaspending.gov/award/ASST_NON_05D42725_068",
+          "fetchedAt": "2027-01-01T22:12:13Z"
+        }
+      ]
+    },
+    {
+      "id": "bond-hc-26-8258",
+      "cityId": "houston",
+      "officialRef": "Bond File #26-8258",
+      "title": "Transmittal by Harris County Hospital District dba Harris Health of a quarterly update on\u2026",
+      "jurisdiction": "local-agency",
+      "agency": "Harris Health System (Bond Program)",
+      "category": "bond",
+      "status": "Accepted",
+      "stage": "filed",
+      "actionDate": "2026-12-08",
+      "dollarAmount": null,
+      "summary": "Harris Health System (Bond Program) \u2014 Transmittal by Harris County Hospital District dba Harris Health of a quarterly update on the 2023 Voted Bond Program and Strategic Facilities Capital Plan, reflecting updates and activity as of Q4 of fiscal year 2026.",
+      "impactBullets": [
+        "Status: Accepted before Harris County Commissioners Court.",
+        "Action: Review bond repayment terms (property tax vs. revenue) and email your County Commissioner with questions."
+      ],
+      "glossary": [
+        {
+          "term": "General Obligation (GO) Bond",
+          "definition": "Voter-approved municipal debt repaid through local property taxes to fund major capital projects like hospitals, roads, parks, or flood control."
+        }
+      ],
+      "aiEnhanced": false,
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Harris Health System (Bond Program) \u2014 File #26-8258 (Transmittal, Status: Accepted): Transmittal by Harris County Hospital District dba Harris Health of a quarterly update on the 2023 Voted Bond Program and Strategic Facilities Capital Plan, reflecting updates and activity as of",
+          "sectionRef": "Harris Health System (Bond Program) \u00b7 File #26-8258",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50273&GUID=BDFBC0E1-CDFB-4DC0-A08A-B5290355B203",
+          "fetchedAt": "2027-01-01T22:12:14Z"
+        }
+      ]
+    },
+    {
+      "id": "bond-hc-26-7220",
+      "cityId": "houston",
+      "officialRef": "Bond File #26-7220",
+      "title": "Resolution for the issuance of multifamily housing revenue bonds by Harris County Housing\u2026",
+      "jurisdiction": "local-agency",
+      "agency": "Harris County Housing Finance Corp.",
+      "category": "bond",
+      "status": "Passed",
+      "stage": "funded",
+      "actionDate": "2026-10-20",
+      "dollarAmount": null,
+      "summary": "Harris County Housing Finance Corp. \u2014 Request by Bracewell, LLP, for approval of a resolution for the issuance of multifamily housing revenue bonds by Harris County Housing Finance Corporation for the Hays Street Apartments.",
+      "impactBullets": [
+        "Status: Passed before Harris County Commissioners Court.",
+        "Action: Review bond repayment terms (property tax vs. revenue) and email your County Commissioner with questions."
+      ],
+      "glossary": [
+        {
+          "term": "Revenue Bond",
+          "definition": "Municipal debt repaid from project revenues (like housing rents, tolls, or water bills) rather than general property taxes."
+        }
+      ],
+      "aiEnhanced": false,
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Harris County Housing Finance Corp. \u2014 File #26-7220 (Miscellaneous Section, Status: Passed): Request by Bracewell, LLP, for approval of a resolution for the issuance of multifamily housing revenue bonds by Harris County Housing Finance Corporation for the Hays Street Apartments.",
+          "sectionRef": "Harris County Housing Finance Corp. \u00b7 File #26-7220",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=49242&GUID=940E5116-B529-4ABF-9EE2-7B29FE7594C6",
+          "fetchedAt": "2027-01-01T22:12:14Z"
         }
       ]
     },
@@ -219,6 +394,17 @@
         "Status: Passed before Harris County Commissioners Court.",
         "Action: Email your County Commissioner below, or look up your exact MUD board via TCEQ/HCAD."
       ],
+      "glossary": [
+        {
+          "term": "Municipal Utility District (MUD)",
+          "definition": "An independent local special district that builds and runs water, sewer, and drainage systems and levies its own property tax rate."
+        },
+        {
+          "term": "Interlocal Agreement",
+          "definition": "A formal contract allowing two Texas public agencies (such as Harris County and a MUD or city) to share funding, services, or infrastructure."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -248,6 +434,17 @@
         "Status: Passed before Harris County Commissioners Court.",
         "Action: Email your County Commissioner below, or look up your exact MUD board via TCEQ/HCAD."
       ],
+      "glossary": [
+        {
+          "term": "Municipal Utility District (MUD)",
+          "definition": "An independent local special district that builds and runs water, sewer, and drainage systems and levies its own property tax rate."
+        },
+        {
+          "term": "Interlocal Agreement",
+          "definition": "A formal contract allowing two Texas public agencies (such as Harris County and a MUD or city) to share funding, services, or infrastructure."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -277,6 +474,8 @@
         "Status: Agenda Ready before Harris County Commissioners Court.",
         "Action: Share feedback with your Harris County Commissioner before the Commissioners Court vote."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -305,6 +504,8 @@
         "Status: Agenda Ready before Harris County Commissioners Court.",
         "Action: Share feedback with your Harris County Commissioner before the Commissioners Court vote."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -334,6 +535,8 @@
         "Status: Agenda Ready before Harris County Commissioners Court.",
         "Action: Share feedback with your Harris County Commissioner before the Commissioners Court vote."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -363,6 +566,8 @@
         "Awarding agency: Federal Emergency Management Agency (METRO Grant EMW-2025-RA-05011).",
         "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -392,6 +597,8 @@
         "Awarding agency: Federal Highway Administration (PORT-HOUSTON Grant 693JJ32640744).",
         "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -421,6 +628,8 @@
         "Awarding agency: Department of Education (HISD Grant S165A240026).",
         "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -449,6 +658,8 @@
         "Legislative status: Filed for the 90th Texas Regular Session.",
         "Action: Email your Texas State Rep or Senator to weigh in during the 90th Session."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-xml",
       "isExcerptFallback": false,
       "citations": [
@@ -477,6 +688,13 @@
         "Legislative status: Filed for the 90th Texas Regular Session.",
         "Action: Email your Texas State Rep or Senator to weigh in during the 90th Session."
       ],
+      "glossary": [
+        {
+          "term": "Public Utility Commission (PUC)",
+          "definition": "The Texas state agency regulating electric utilities, grid reliability, and retail power market rules."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-xml",
       "isExcerptFallback": false,
       "citations": [
@@ -505,6 +723,8 @@
         "Legislative status: Filed for the 90th Texas Regular Session.",
         "Action: Email your Texas State Rep or Senator to weigh in during the 90th Session."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-xml",
       "isExcerptFallback": false,
       "citations": [
@@ -533,6 +753,8 @@
         "Issuing agency: Environmental Protection Agency (Published Final Rule).",
         "Action: Review the published federal rule and contact your U.S. Representative with feedback or questions."
       ],
+      "glossary": [],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -561,6 +783,13 @@
         "Issuing agency: Transportation Department, Federal Aviation Administration (Published Final Rule).",
         "Action: Review the published federal rule and contact your U.S. Representative with feedback or questions."
       ],
+      "glossary": [
+        {
+          "term": "RNAV Air Traffic Routes",
+          "definition": "Satellite-guided flight paths designed by the FAA to modernize aircraft routing and airport approaches."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -590,6 +819,13 @@
         "Awarding agency: U.S. HUD (Grant B-25-MU-48-0001).",
         "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
+      "glossary": [
+        {
+          "term": "CDBG-DR / CDBG-MIT",
+          "definition": "Federal HUD Disaster Recovery and Mitigation block grants funding flood protection, home repairs, and infrastructure resilience."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [
@@ -619,6 +855,13 @@
         "Awarding agency: U.S. HUD (Grant B-25-UU-48-0001).",
         "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
+      "glossary": [
+        {
+          "term": "CDBG-DR / CDBG-MIT",
+          "definition": "Federal HUD Disaster Recovery and Mitigation block grants funding flood protection, home repairs, and infrastructure resilience."
+        }
+      ],
+      "aiEnhanced": false,
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
       "citations": [

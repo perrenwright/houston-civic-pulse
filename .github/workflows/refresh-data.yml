@@ -40,6 +40,9 @@ jobs:
           .venv/bin/pip install -r ingest/requirements.txt
 
       - name: Fetch latest civic records & validate verbatim citations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           .venv/bin/python ingest/ingest.py --refresh
           node scripts/verify_snapshot.mjs

@@ -13,7 +13,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'public', 'data', 'pulse.json');
 const ROSTER_PATH = path.join(REPO_ROOT, 'public', 'data', 'houston-roster.json');
 
-const VALID_CATEGORIES = new Set(['bill', 'ordinance', 'budget', 'grant', 'regulation']);
+const VALID_CATEGORIES = new Set(['bill', 'ordinance', 'budget', 'bond', 'grant', 'regulation']);
 const VALID_JURISDICTIONS = new Set(['houston', 'harris-county', 'local-agency', 'texas', 'federal']);
 const VALID_PARSE_STATUS = new Set(['verified-api', 'verified-xml', 'pdf-excerpt', 'xlsx-row']);
 const VALID_STAGES = new Set(['filed', 'agenda', 'comment', 'funded']);

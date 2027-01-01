@@ -2,6 +2,9 @@ name = "houston-civic-pulse-rep-proxy"
 main = "src/index.ts"
 compatibility_date = "2027-01-01"
 
+[ai]
+binding = "AI"
+
 [observability]
 enabled = true
 
@@ -11,10 +14,10 @@ enabled = true
 [vars]
 # Comma-separated exact origins allowed to call this proxy
 ALLOWED_ORIGINS = "https://perrenwright.github.io,http://localhost:5173,http://localhost:4173"
-# Max uncached live Geocodio lookups per IP per sliding window
+# Max uncached live Geocodio / AI requests per IP per sliding window
 RATE_LIMIT_MAX = "10"
 RATE_LIMIT_WINDOW_SEC = "60"
-# Edge cache TTL per normalized address (7 days = 604800s)
+# Edge cache TTL per normalized lookup or document question (7 days = 604800s)
 CACHE_TTL_SEC = "604800"
 
 # Set your Geocodio API key securely as a server-side secret (never in git or frontend JS):

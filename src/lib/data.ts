@@ -17,6 +17,7 @@ export const CATEGORY_OPTIONS: { value: CategoryFilter; label: string }[] = [
   { value: 'ordinance', label: 'Ordinances' },
   { value: 'bill', label: 'State Bills' },
   { value: 'budget', label: 'Budgets' },
+  { value: 'bond', label: 'Municipal Bonds' },
   { value: 'grant', label: 'Grants' },
   { value: 'regulation', label: 'Regulations' },
 ];
@@ -213,6 +214,7 @@ export function getCategoryLabel(cat: ItemCategory): string {
     bill: 'State Bill',
     ordinance: 'Ordinance',
     budget: 'Budget',
+    bond: 'Municipal Bond',
     grant: 'Grant',
     regulation: 'Regulation',
   };

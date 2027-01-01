@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import rosterJson from '../../../public/data/houston-roster.json';
 import { houstonAdapter } from '../../adapters/houston';
 import { austinExampleAdapter } from '../../adapters/legistar-template';
-import { filterPulseItems, formatExactUsd, formatUsd } from '../data';
+import { filterPulseItems, formatExactUsd, formatUsd, getCategoryLabel } from '../data';
+import { getQuickQuestionsForItem } from '../aiExplain';
 import { generateEmailDraft } from '../emailDraft';
 import { lookupRepresentatives, normalizeAddressKey } from '../representatives';
 import type { Official, PulseItem, RosterFile } from '../../types/civic';
@@ -230,5 +231,17 @@ describe('representative lookup abuse & quota guards', () => {
     await expect(lookupRepresentatives('ab', roster, houstonAdapter)).rejects.toThrow(
       /3–140 characters/
     );
+  });
+
+  it('tailors quick AI prompts for municipal bonds and H-GAC records', () => {
+    expect(getCategoryLabel('bond')).toBe('Municipal Bond');
+    const bondItem: PulseItem = {
+      ...SAMPLE_ITEMS[0]!,
+      id: 'bond-hc-26-8258',
+      category: 'bond',
+      agency: 'Harris Health System (Bond Program)',
+    };
+    const prompts = getQuickQuestionsForItem(bondItem);
+    expect(prompts.some((p) => p.toLowerCase().includes('bond'))).toBe(true);
   });
 });

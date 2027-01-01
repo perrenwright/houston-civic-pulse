@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  BookOpen,
   Building2,
   Calendar,
   CheckCircle2,
@@ -8,6 +9,7 @@ import {
   FileSearch,
   ShieldCheck,
 } from 'lucide-react';
+import { AskDocumentPanel } from './AskDocumentPanel';
 import {
   formatExactUsd,
   formatIsoDate,
@@ -135,6 +137,27 @@ export function ItemDetail({ item }: ItemDetailProps) {
       <div className="detail-section">
         <h3>Plain-English Summary</h3>
         <p className="summary-prose">{item.summary}</p>
+      </div>
+
+      {item.glossary && item.glossary.length > 0 && (
+        <div className="detail-section">
+          <h3>
+            <BookOpen size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 5 }} />
+            Civic Terms Explained
+          </h3>
+          <dl className="glossary-list">
+            {item.glossary.map((entry) => (
+              <div key={entry.term} className="glossary-item">
+                <dt className="glossary-term">{entry.term}</dt>
+                <dd className="glossary-def">{entry.definition}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
+      <div className="detail-section">
+        <AskDocumentPanel item={item} />
       </div>
 
       <div className="detail-section">

@@ -439,10 +439,10 @@ export function App() {
             <h2 className="footer-heading">Data Provenance &amp; Automated Refresh</h2>
             <p className="footer-text">{ACTIVE_ADAPTER.dataSourceNote}</p>
             <p className="footer-text">
-              Includes special-purpose Houston agencies and utility districts (Harris County MUDs,
-              METRO, Harris County Flood Control District, Port of Houston Authority, Houston ISD,
-              and HCTRA). Refreshed daily via GitHub Actions and gated by verbatim{' '}
-              <code>quoteSpan</code> &amp; HTTPS allowlist validation.
+              Includes special-purpose Houston agencies, regional bodies, and debt issuances
+              (H-GAC, Municipal Bonds, Harris County MUDs, METRO, Harris County Flood Control
+              District, Port of Houston Authority, Houston ISD, and HCTRA). Refreshed daily via
+              GitHub Actions, with grounded document Q&amp;A powered by Cloudflare Workers AI.
             </p>
           </div>
           <div>

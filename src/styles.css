@@ -2008,3 +2008,129 @@ a:hover {
 .mud-link-btn:hover {
   background: var(--brand-soft);
 }
+
+/* Civic Terms Jargon Glossary */
+.glossary-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.glossary-item {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.glossary-term {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 0.15rem;
+}
+
+.glossary-def {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+/* Grounded Ask-AI Document Explainer */
+.ai-panel {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-quote);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ai-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.ai-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.ai-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ai-chip {
+  min-block-size: 34px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-chip:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.ai-chip[aria-pressed='true'] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.ai-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.ai-input-wrap {
+  flex: 1 1 200px;
+}
+
+.ai-answer-box {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  background: var(--bg-surface);
+}
+
+.ai-answer-text {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-primary);
+}
+
+.ai-answer-footnote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@container panel (inline-size < 30rem) {
+  .ai-form > .btn-secondary {
+    width: 100%;
+  }
+}

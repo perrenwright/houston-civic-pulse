@@ -27,6 +27,7 @@ INGEST_DIR = Path(__file__).resolve().parent
 if str(INGEST_DIR) not in sys.path:
     sys.path.insert(0, str(INGEST_DIR))
 
+from ai_explainer import enrich_item_with_verified_ai
 from cache_db import CivicCache
 from sources.federal_register import fetch_federal_register_rules
 from sources.harris_legistar import fetch_harris_county_matters
@@ -191,6 +192,10 @@ def _plain_headline(raw: dict[str, Any]) -> str:
 
 
 def _action_bullet_for(jur: str, category: str, stage: CivicStage, agency_name: str) -> str:
+    if jur == "local-agency" and "H-GAC" in agency_name:
+        return "Action: Review H-GAC regional plans and email your County Commissioner or City Council Member (who sit on H-GAC)."
+    if category == "bond":
+        return "Action: Review bond repayment terms (property tax vs. revenue) and email your County Commissioner with questions."
     if jur == "houston":
         return "Action: Email your Houston City Council Member before the vote using the draft below."
     if jur == "texas":
@@ -255,7 +260,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
     if raw.get("forceExcerptFallback") or (
         raw["parseStatus"] == "pdf-excerpt" and alphanumeric_ratio(chunk.chunk_text) < 0.70
     ):
-        return build_pdf_excerpt_fallback(
+        fallback_item = build_pdf_excerpt_fallback(
             item_id=raw["id"],
             city_id=city_id,
             official_ref=raw["officialRef"],
@@ -269,6 +274,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
             dollar_amount=raw.get("dollarAmount"),
             chunk=chunk,
         )
+        return enrich_item_with_verified_ai(fallback_item, chunk)
 
     jur = raw["jurisdiction"]
     ref = raw["officialRef"]
@@ -376,7 +382,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
             )
         raise ValueError("Grounding validation failed:\n" + "\n".join(errors))
 
-    return item
+    return enrich_item_with_verified_ai(item, chunk)
 
 
 def run_ingestion(

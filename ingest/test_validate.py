@@ -4,6 +4,7 @@ import unittest
 
 from pydantic import ValidationError
 
+from ai_explainer import extract_glossary_terms
 from validate import (
     CitationModel,
     PulseItemModel,
@@ -143,6 +144,19 @@ class TestZeroHallucinationValidator(unittest.TestCase):
         self.assertTrue(fallback.isExcerptFallback)
         self.assertEqual(fallback.parseStatus, "pdf-excerpt")
         self.assertEqual(verify_item_grounding(fallback, [pdf_chunk]), [])
+
+    def test_extracts_mud_hgac_and_bond_glossary_terms(self) -> None:
+        terms = extract_glossary_terms(
+            [
+                "Harris County Municipal Utility District No. 495 Interlocal Agreement",
+                "General Obligation Bond and H-GAC regional plan",
+            ],
+            max_terms=4,
+        )
+        names = [t.term for t in terms]
+        self.assertIn("Municipal Utility District (MUD)", names)
+        self.assertIn("General Obligation (GO) Bond", names)
+        self.assertIn("H-GAC / Metropolitan Planning Organization", names)
 
 
 if __name__ == "__main__":
