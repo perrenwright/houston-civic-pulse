@@ -1,6 +1,12 @@
 name = "houston-civic-pulse-rep-proxy"
 main = "src/index.ts"
-compatibility_date = "2026-12-01"
+compatibility_date = "2027-01-01"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
 
 [vars]
 # Comma-separated exact origins allowed to call this proxy

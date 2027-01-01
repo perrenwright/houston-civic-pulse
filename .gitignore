@@ -1,7 +1,11 @@
 node_modules/
 dist/
+worker/node_modules/
+worker/dist/
+.wrangler/
 .env
 .env.local
+.dev.vars
 .venv/
 __pycache__/
 *.pyc
