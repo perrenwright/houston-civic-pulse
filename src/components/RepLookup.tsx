@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { MapPin, Building2 } from 'lucide-react';
+import { Building2, Droplets, ExternalLink, MapPin } from 'lucide-react';
 import type { CityAdapter } from '../adapters/types';
 import {
   hasLiveLookupConfigured,
@@ -80,12 +80,12 @@ export function RepLookup({
         </h2>
         <span className="badge badge--neutral">
           {lookupResult.mode === 'live-proxy'
-            ? 'Live Secure Proxy + Local Roster'
+            ? 'Live Address Match'
             : lookupResult.mode === 'live-geocodio'
-            ? 'Live Geocodio + Local Roster'
+            ? 'Live Address Match'
             : lookupResult.mode === 'cached-lookup'
-            ? 'Cached District Match (0 API Calls)'
-            : 'Sample District Mode ($0 Static)'}
+            ? 'Saved Address Match'
+            : 'Sample Neighborhood'}
         </span>
       </div>
 
@@ -115,8 +115,8 @@ export function RepLookup({
           </label>
           <span id={hintId} className="field-hint">
             {hasLiveKey
-              ? 'Geocodio API key detected — resolves live Congressional & Texas Legislative districts.'
-              : 'Try a sample ZIP (77030, 77008, 77002, 77079) or add VITE_GEOCODIO_API_KEY for any address.'}
+              ? 'Enter any Houston-area street address to match your Congressional, Texas House, and Texas Senate districts.'
+              : 'Pick a neighborhood above or enter a sample ZIP (77030, 77008, 77002, 77079).'}
           </span>
           <input
             id={inputId}
@@ -167,6 +167,38 @@ export function RepLookup({
           </li>
         ))}
       </ul>
+
+      <div className="mud-callout" role="note" aria-label="Municipal Utility District lookup guide">
+        <div className="mud-callout-head">
+          <Droplets size={16} aria-hidden="true" />
+          <strong>Live in a MUD (Municipal Utility District)?</strong>
+        </div>
+        <p className="mud-callout-text">
+          Over 300 Harris County MUDs manage local water, sewer, drainage, and separate MUD property
+          tax rates outside or along Houston&apos;s city limits. Check your exact MUD board and tax
+          rate directly:
+        </p>
+        <div className="mud-links-row">
+          <a
+            href="https://www.tceq.texas.gov/gis/water-districts-map-viewer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mud-link-btn"
+          >
+            <span>TCEQ Water Districts Map</span>
+            <ExternalLink size={13} aria-hidden="true" />
+          </a>
+          <a
+            href="https://hcad.org/property-search/property-search/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mud-link-btn"
+          >
+            <span>HCAD Property Taxing MUDs</span>
+            <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

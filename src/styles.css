@@ -1954,3 +1954,57 @@ a:hover {
 .citation-disclosure-body {
   padding: 0 0.75rem 0.75rem;
 }
+
+/* Municipal Utility District (MUD) resident lookup callout */
+.mud-callout {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--viz-agency);
+  background: var(--teal-bg);
+  color: var(--teal-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mud-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.mud-callout-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.mud-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.mud-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 36px;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mud-link-btn:hover {
+  background: var(--brand-soft);
+}

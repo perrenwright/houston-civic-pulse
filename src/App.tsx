@@ -252,14 +252,14 @@ export function App() {
           <div className="brand-block">
             <span className="brand-kicker">
               <Landmark size={15} aria-hidden="true" />
-              {ACTIVE_ADAPTER.displayName} · Auto-Updated Civic Digest
+              {ACTIVE_ADAPTER.displayName} · Civic Action Tracker
             </span>
             <h1 id="main-heading" tabIndex={-1} className="site-title">
               Houston Civic Pulse
             </h1>
             <p className="site-subtitle">
-              Visual funding, policy stage, and local public agency tracker — every record anchored
-              to a verified official source quote.
+              Track local votes, public agencies, MUDs, and federal funding — every item linked to
+              its official record with 1-click constituent email drafts.
             </p>
           </div>
 
@@ -267,7 +267,7 @@ export function App() {
             {snapshot && (
               <span className="snapshot-pill">
                 <ShieldCheck size={14} aria-hidden="true" />
-                Synced: {formatTimestamp(snapshot.asOf)}
+                Updated {formatTimestamp(snapshot.asOf)}
               </span>
             )}
             <button
@@ -302,16 +302,16 @@ export function App() {
               </span>
             </div>
             <div className="trust-stat">
-              <span className="trust-label">Public Agencies Covered</span>
-              <span className="trust-value">{uniqueAgencyCount} agencies &amp; bodies</span>
+              <span className="trust-label">Agencies &amp; Special Districts</span>
+              <span className="trust-value">{uniqueAgencyCount} bodies (incl. MUDs)</span>
             </div>
             <div className="trust-stat">
-              <span className="trust-label">Visible Funding Tracked</span>
+              <span className="trust-label">Public Funding Tracked</span>
               <span className="trust-value">{totalVisibleDollars}</span>
             </div>
             <div className="trust-stat">
-              <span className="trust-label">Refresh &amp; Runtime</span>
-              <span className="trust-value">Daily Auto-Sync · $0 Static</span>
+              <span className="trust-label">Data Refresh</span>
+              <span className="trust-value">Daily · 6:00 AM Houston CT</span>
             </div>
           </div>
         </div>
@@ -439,10 +439,10 @@ export function App() {
             <h2 className="footer-heading">Data Provenance &amp; Automated Refresh</h2>
             <p className="footer-text">{ACTIVE_ADAPTER.dataSourceNote}</p>
             <p className="footer-text">
-              Includes special-purpose Houston agencies (METRO, Harris County Flood Control
-              District, Port of Houston Authority, Houston ISD, HCTRA, and Harris Health). Refreshed
-              daily via GitHub Actions and gated by verbatim <code>quoteSpan</code> &amp; HTTPS
-              allowlist validation.
+              Includes special-purpose Houston agencies and utility districts (Harris County MUDs,
+              METRO, Harris County Flood Control District, Port of Houston Authority, Houston ISD,
+              and HCTRA). Refreshed daily via GitHub Actions and gated by verbatim{' '}
+              <code>quoteSpan</code> &amp; HTTPS allowlist validation.
             </p>
           </div>
           <div>

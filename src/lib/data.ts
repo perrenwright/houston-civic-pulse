@@ -30,7 +30,7 @@ export const JURISDICTION_OPTIONS: {
   { value: 'all', label: 'All jurisdictions', shortLabel: 'All', colorVar: 'var(--brand)' },
   { value: 'houston', label: 'City of Houston', shortLabel: 'Houston', colorVar: 'var(--viz-houston)' },
   { value: 'harris-county', label: 'Harris County', shortLabel: 'Harris County', colorVar: 'var(--viz-county)' },
-  { value: 'local-agency', label: 'Local Agencies (METRO · HCFCD · Port · HISD)', shortLabel: 'Local Agencies', colorVar: 'var(--viz-agency)' },
+  { value: 'local-agency', label: 'Local Agencies & MUDs', shortLabel: 'Agencies & MUDs', colorVar: 'var(--viz-agency)' },
   { value: 'texas', label: 'Texas State (90R)', shortLabel: 'Texas 90R', colorVar: 'var(--viz-texas)' },
   { value: 'federal', label: 'Federal', shortLabel: 'Federal', colorVar: 'var(--viz-federal)' },
 ];
@@ -44,20 +44,20 @@ export const STAGE_OPTIONS: { value: CivicStage; label: string; shortLabel: stri
 
 export const PARSE_STATUS_LABELS: Record<ParseStatus, { label: string; detail: string }> = {
   'verified-api': {
-    label: 'Verified API',
-    detail: 'Structured JSON fetched directly from official public government API.',
+    label: 'Official API',
+    detail: 'Structured record pulled directly from an official government API.',
   },
   'verified-xml': {
-    label: 'Verified XML',
-    detail: 'Parsed from official Texas Legislative Council bulk XML feed.',
+    label: 'Texas Legislature XML',
+    detail: 'Parsed from the official Texas Legislative Council bill archive.',
   },
   'pdf-excerpt': {
-    label: 'PDF Excerpt',
-    detail: 'Verbatim excerpt extracted from official public agenda PDF — verify in source.',
+    label: 'Agenda PDF Excerpt',
+    detail: 'Verbatim caption from the official public agenda PDF — open the PDF for full text.',
   },
   'xlsx-row': {
-    label: 'Budget Sheet Row',
-    detail: 'Extracted from official City of Houston FY27 budget workbook.',
+    label: 'City Budget Sheet',
+    detail: 'Extracted from the official City of Houston FY27 budget workbook.',
   },
 };
 

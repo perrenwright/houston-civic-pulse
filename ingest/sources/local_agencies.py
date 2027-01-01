@@ -121,6 +121,7 @@ def fetch_local_agency_legistar_items(
             "id": f"agency-{slug}-{re.sub(r'[^a-z0-9]+', '-', file_num.lower()).strip('-')}",
             "officialRef": f"{slug.upper()} #{file_num}",
             "rawTitle": title,
+            "sourceKind": "legistar",
             "jurisdiction": "local-agency",
             "agency": agency_name,
             "category": category,
@@ -275,6 +276,7 @@ def fetch_local_agency_grants(
             "rawDescription": description,
             "recipient": recipient,
             "federalAgency": federal_agency,
+            "sourceKind": "usaspending",
             "jurisdiction": "local-agency",
             "agency": agency_name,
             "category": "grant",
@@ -303,15 +305,105 @@ def fetch_local_agency_grants(
     return selected[:limit]
 
 
+def fetch_harris_mud_items(
+    cache: CivicCache,
+    *,
+    limit: int = 2,
+    refresh: bool = False,
+    offline: bool = False,
+) -> list[dict[str, Any]]:
+    """
+    Fetch recent Harris County Municipal Utility District (MUD) items from Legistar
+    (water, wastewater, drainage, road, and bond/interlocal agreements).
+    """
+    url = (
+        f"{LEGISTAR_BASE}/matters"
+        "?$top=8&$orderby=MatterId%20desc"
+        "&$filter=substringof('Municipal%20Utility%20District',MatterTitle)"
+    )
+    cached = None if refresh else cache.get("harris_muds_legistar", url)
+
+    if cached is not None:
+        raw_items = cached["payload"]
+        fetched_at = cached["fetched_at"]
+    elif offline:
+        return []
+    else:
+        with httpx.Client(
+            timeout=20.0,
+            follow_redirects=True,
+            transport=httpx.HTTPTransport(local_address="0.0.0.0"),
+            headers={"Accept": "application/json", "User-Agent": BROWSER_UA},
+        ) as client:
+            resp = client.get(url)
+            resp.raise_for_status()
+            raw_items = resp.json()
+        fetched_at = cache.set("harris_muds_legistar", url, raw_items)
+
+    results: list[dict[str, Any]] = []
+    for matter in raw_items:
+        title = normalize_whitespace(matter.get("MatterTitle") or matter.get("MatterName") or "")
+        file_num = normalize_whitespace(matter.get("MatterFile") or "")
+        if not title or len(title) < 40 or not file_num:
+            continue
+        matter_id = matter.get("MatterId")
+        guid = matter.get("MatterGuid") or ""
+        source_url = (
+            f"{LEGISTAR_PORTAL}?ID={matter_id}&GUID={guid}"
+            if matter_id and guid
+            else "https://harriscountytx.legistar.com/Legislation.aspx"
+        )
+        intro_date = (matter.get("MatterIntroDate") or "")[:10] or None
+        status_name = normalize_whitespace(matter.get("MatterStatusName") or "On Agenda")
+        matter_type = normalize_whitespace(matter.get("MatterTypeName") or "MUD Agreement")
+        dollar_val = _parse_dollar(title)
+
+        mud_match = re.search(
+            r"([A-Z][A-Za-z0-9.\s&-]{1,40}?Municipal Utility District(?:\s+No\.?\s*[0-9A-Za-z-]+)?)",
+            title,
+        )
+        mud_label = normalize_whitespace(mud_match.group(1)) if mud_match else "Harris County MUD"
+
+        chunk_text = f"{mud_label} — File #{file_num} ({matter_type}, Status: {status_name}): {title}"
+        chunk = SourceChunk(
+            chunk_text=chunk_text,
+            section_ref=f"{mud_label} · Legistar File #{file_num}",
+            source_url=source_url,
+            fetched_at=fetched_at or _utc_now(),
+        )
+        results.append(
+            {
+                "id": f"agency-mud-{re.sub(r'[^a-z0-9]+', '-', file_num.lower()).strip('-')}",
+                "officialRef": f"MUD File #{file_num}",
+                "rawTitle": title,
+                "mudName": mud_label,
+                "sourceKind": "legistar",
+                "jurisdiction": "local-agency",
+                "agency": "Municipal Utility Districts (MUDs)",
+                "category": "budget" if dollar_val is not None else "ordinance",
+                "status": status_name,
+                "actionDate": intro_date,
+                "dollarAmount": dollar_val,
+                "parseStatus": "verified-api",
+                "chunk": chunk,
+            }
+        )
+        if len(results) >= limit:
+            break
+
+    return results
+
+
 def fetch_houston_local_agencies(
     cache: CivicCache,
     *,
     refresh: bool = False,
     offline: bool = False,
 ) -> list[dict[str, Any]]:
-    """Aggregate live items across METRO, HCFCD, HCTRA, Harris Health, Port Houston, and HISD."""
+    """Aggregate live items across MUDs, METRO, HCFCD, HCTRA, Harris Health, Port Houston, and HISD."""
     items: list[dict[str, Any]] = []
     for sub_fn in (
+        lambda: fetch_harris_mud_items(cache, limit=2, refresh=refresh, offline=offline),
         lambda: fetch_local_agency_legistar_items(cache, limit=3, refresh=refresh, offline=offline),
         lambda: fetch_local_agency_grants(cache, limit=3, refresh=refresh, offline=offline),
     ):

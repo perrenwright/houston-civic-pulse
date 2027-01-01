@@ -209,11 +209,11 @@ def build_pdf_excerpt_fallback(
     )
 
     bullets = [
-        "Verbatim excerpt extracted directly from the official public agenda PDF.",
-        f"Reference {official_ref} in the linked official document for complete terms and backup.",
+        "Action: Email your Houston City Council Member before the Council vote using the draft below.",
+        f"Verify full terms under {official_ref} in the official City of Houston agenda PDF.",
     ]
     if grounded_amount is not None:
-        bullets.insert(0, f"Explicitly stated funding figure in agenda caption: ${grounded_amount:,.2f}.")
+        bullets.insert(0, f"Cited funding in agenda caption: ${grounded_amount:,.2f}.")
 
     return PulseItemModel(
         id=item_id,

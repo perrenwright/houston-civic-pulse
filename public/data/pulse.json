@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
   "cityId": "houston",
-  "asOf": "2027-01-01T19:23:46Z",
+  "asOf": "2027-01-01T21:56:29Z",
   "items": [
     {
       "id": "hou-agenda-item-12",
       "cityId": "houston",
       "officialRef": "Council Agenda Item 12",
-      "title": "RESOLUTION approving and adopting Investment Policy for City of Houston, Texas, and making various\u2026",
+      "title": "Approving and adopting Investment Policy for City of Houston, Texas, and making various\u2026",
       "jurisdiction": "houston",
       "agency": "City of Houston",
       "category": "ordinance",
@@ -17,8 +17,8 @@
       "dollarAmount": null,
       "summary": "Item 12. RESOLUTION approving and adopting Investment Policy for City of Houston, Texas, and making various provisions related to the subject",
       "impactBullets": [
-        "Verbatim excerpt extracted directly from the official public agenda PDF.",
-        "Reference Council Agenda Item 12 in the linked official document for complete terms and backup."
+        "Action: Email your Houston City Council Member before the Council vote using the draft below.",
+        "Verify full terms under Council Agenda Item 12 in the official City of Houston agenda PDF."
       ],
       "parseStatus": "pdf-excerpt",
       "isExcerptFallback": true,
@@ -35,7 +35,7 @@
       "id": "hou-agenda-item-13",
       "cityId": "houston",
       "officialRef": "Council Agenda Item 13",
-      "title": "ORDINANCE AMENDING CHAPTER 42 OF THE CODE OF ORDINANCES, HOUSTON, TEXAS, relating to Parks and Private\u2026",
+      "title": "Amending CHAPTER 42 relating to Parks and Private Parks, by increasing the Fee in Lieu",
       "jurisdiction": "houston",
       "agency": "City of Houston",
       "category": "ordinance",
@@ -45,8 +45,8 @@
       "dollarAmount": null,
       "summary": "Item 13. ORDINANCE AMENDING CHAPTER 42 OF THE CODE OF ORDINANCES, HOUSTON, TEXAS, relating to Parks and Private Parks, by increasing the Fee in Lieu of Land Dedication contained in Section 42-253(c); containing findings and other provisions relating to the foregoing subject; providing for severability",
       "impactBullets": [
-        "Verbatim excerpt extracted directly from the official public agenda PDF.",
-        "Reference Council Agenda Item 13 in the linked official document for complete terms and backup."
+        "Action: Email your Houston City Council Member before the Council vote using the draft below.",
+        "Verify full terms under Council Agenda Item 13 in the official City of Houston agenda PDF."
       ],
       "parseStatus": "pdf-excerpt",
       "isExcerptFallback": true,
@@ -63,7 +63,7 @@
       "id": "hou-agenda-item-17",
       "cityId": "houston",
       "officialRef": "Council Agenda Item 17",
-      "title": "ORDINANCE appropriating $1,046,000.00 out of Equipment Acquisition Consolidated Fund and $4,839,000.00 out\u2026",
+      "title": "Appropriating $1,046,000.00 out of Equipment Acquisition Consolidated Fund and\u2026",
       "jurisdiction": "houston",
       "agency": "City of Houston",
       "category": "budget",
@@ -73,9 +73,9 @@
       "dollarAmount": 1046000.0,
       "summary": "Item 17. ORDINANCE appropriating $1,046,000.00 out of Equipment Acquisition Consolidated Fund and $4,839,000.00 out Fire Consolidated Construction Fund for Houston Fire Department projects",
       "impactBullets": [
-        "Explicitly stated funding figure in agenda caption: $1,046,000.00.",
-        "Verbatim excerpt extracted directly from the official public agenda PDF.",
-        "Reference Council Agenda Item 17 in the linked official document for complete terms and backup."
+        "Cited funding in agenda caption: $1,046,000.00.",
+        "Action: Email your Houston City Council Member before the Council vote using the draft below.",
+        "Verify full terms under Council Agenda Item 17 in the official City of Houston agenda PDF."
       ],
       "parseStatus": "pdf-excerpt",
       "isExcerptFallback": true,
@@ -92,7 +92,7 @@
       "id": "hc-26-8380",
       "cityId": "houston",
       "officialRef": "File #26-8380",
-      "title": "Request by the Sheriff\u2019s Office for approval to accept an amendment to an agreement with the U.S. Department\u2026",
+      "title": "Amendment to an agreement with the U.S. Department of Justice/City of Houston to extend\u2026",
       "jurisdiction": "harris-county",
       "agency": "Harris County Commissioners Court",
       "category": "grant",
@@ -100,10 +100,10 @@
       "stage": "agenda",
       "actionDate": "2026-12-10",
       "dollarAmount": null,
-      "summary": "Harris County Commissioners Court item File #26-8380 is listed with status 'Agenda Ready'. Request by the Sheriff\u2019s Office for approval to accept an amendment to an agreement with the U.S. Department of Justice/City of Houston to extend the grant end date to September 30, 2027, for the FY23 Edward Byrne Memorial Justice Assistance Grant Program.",
+      "summary": "Request by the Sheriff\u2019s Office for approval to accept an amendment to an agreement with the U.S. Department of Justice/City of Houston to extend the grant end date to September 30, 2027, for the FY23 Edward Byrne Memorial Justice Assistance Grant\u2026",
       "impactBullets": [
-        "Tracked on the official Harris County Legistar docket under File #26-8380.",
-        "Current recorded status: Agenda Ready."
+        "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
+        "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -120,7 +120,7 @@
       "id": "hc-26-8379",
       "cityId": "houston",
       "officialRef": "File #26-8379",
-      "title": "Request by the Sheriff\u2019s Office for approval to accept from the Office of the Governor/Criminal Justice\u2026",
+      "title": "From the Office of the Governor/Criminal Justice Division grant funds in the amount of\u2026",
       "jurisdiction": "harris-county",
       "agency": "Harris County Commissioners Court",
       "category": "budget",
@@ -128,11 +128,11 @@
       "stage": "agenda",
       "actionDate": "2026-12-10",
       "dollarAmount": 146554.07,
-      "summary": "Harris County Commissioners Court item File #26-8379 is listed with status 'Agenda Ready'. Request by the Sheriff\u2019s Office for approval to accept from the Office of the Governor/Criminal Justice Division grant funds in the amount of $146,554.07, with no required cash match, for the FY27 Paul Coverdell Forensic Sciences Improvement Program, and approval of one position\u2026",
+      "summary": "Request by the Sheriff\u2019s Office for approval to accept from the Office of the Governor/Criminal Justice Division grant funds in the amount of $146,554.07, with no required cash match, for the FY27 Paul Coverdell Forensic Sciences Improvement\u2026",
       "impactBullets": [
-        "Tracked on the official Harris County Legistar docket under File #26-8379.",
-        "Current recorded status: Agenda Ready.",
-        "Explicitly cited funding figure in source text: $146,554.07."
+        "Funding: $146,554.07 cited in official docket (File #26-8379).",
+        "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
+        "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -149,7 +149,7 @@
       "id": "hc-26-8378",
       "cityId": "houston",
       "officialRef": "File #26-8378",
-      "title": "Request by Housing and Community Development for approval of an Interlocal Agreement with Harris County\u2026",
+      "title": "Interlocal Agreement with Harris County Housing Finance Corporation and Harris County\u2026",
       "jurisdiction": "harris-county",
       "agency": "Harris County Commissioners Court",
       "category": "budget",
@@ -157,11 +157,11 @@
       "stage": "agenda",
       "actionDate": "2026-12-10",
       "dollarAmount": 2220000.0,
-      "summary": "Harris County Commissioners Court item File #26-8378 is listed with status 'Agenda Ready'. Request by Housing and Community Development for approval of an Interlocal Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the County to transfer $2,220,000 \u201cSubsidy Funds\u201d utilizing ARPA Program Income\u2026",
+      "summary": "Request by Housing and Community Development for approval of an Interlocal Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the County to transfer $2,220,000 \u201cSubsidy Funds\u201d\u2026",
       "impactBullets": [
-        "Tracked on the official Harris County Legistar docket under File #26-8378.",
-        "Current recorded status: Agenda Ready.",
-        "Explicitly cited funding figure in source text: $2,220,000.00."
+        "Funding: $2,220,000.00 cited in official docket (File #26-8378).",
+        "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
+        "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -178,7 +178,7 @@
       "id": "hc-26-8377",
       "cityId": "houston",
       "officialRef": "File #26-8377",
-      "title": "Request by Housing and Community Development for approval of an Agreement with Harris County Housing Finance\u2026",
+      "title": "Agreement with Harris County Housing Finance Corporation and Harris County Community Land\u2026",
       "jurisdiction": "harris-county",
       "agency": "Harris County Commissioners Court",
       "category": "ordinance",
@@ -186,10 +186,10 @@
       "stage": "agenda",
       "actionDate": "2026-12-10",
       "dollarAmount": null,
-      "summary": "Harris County Commissioners Court item File #26-8377 is listed with status 'Agenda Ready'. Request by Housing and Community Development for approval of an Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the Department to provide management and accounting services to the Harris County Community\u2026",
+      "summary": "Request by Housing and Community Development for approval of an Agreement with Harris County Housing Finance Corporation and Harris County Community Land Trust Management Corporation for the Department to provide management and accounting services\u2026",
       "impactBullets": [
-        "Tracked on the official Harris County Legistar docket under File #26-8377.",
-        "Current recorded status: Agenda Ready."
+        "Status: Agenda Ready \u2014 Harris County Commissioners Court.",
+        "Action: Contact your Harris County Commissioner before Commissioners Court takes action."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -203,10 +203,67 @@
       ]
     },
     {
+      "id": "agency-mud-26-8006",
+      "cityId": "houston",
+      "officialRef": "MUD File #26-8006",
+      "title": "Interlocal Agreement with Sheldon Road Municipal Utility District in connection with\u2026",
+      "jurisdiction": "local-agency",
+      "agency": "Municipal Utility Districts (MUDs)",
+      "category": "ordinance",
+      "status": "Passed",
+      "stage": "funded",
+      "actionDate": "2026-12-02",
+      "dollarAmount": null,
+      "summary": "Municipal Utility Districts (MUDs) \u2014 Request for approval to execute an Interlocal Agreement with Sheldon Road Municipal Utility District in connection with Wastewater Connection to Sheldon Road MUD - Miller Road Camp - 2026, UPIN 26101KAOUB01, Precinct 1.",
+      "impactBullets": [
+        "Status: Passed before Harris County Commissioners Court.",
+        "Action: Email your County Commissioner below, or look up your exact MUD board via TCEQ/HCAD."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Interlocal Agreement with Sheldon Road Municipal Utility District \u2014 File #26-8006 (Interlocal Agreement, Status: Passed): Request for approval to execute an Interlocal Agreement with Sheldon Road Municipal Utility District in connection with Wastewater Connection to Sheldon Road",
+          "sectionRef": "Interlocal Agreement with Sheldon Road Municipal Utility District \u00b7 Legistar File #26-8006",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=50021&GUID=39196F2C-A0DD-4F90-95AE-ECCC91EA3150",
+          "fetchedAt": "2027-01-01T21:55:28Z"
+        }
+      ]
+    },
+    {
+      "id": "agency-mud-26-7961",
+      "cityId": "houston",
+      "officialRef": "MUD File #26-7961",
+      "title": "Amendment to an agreement with Harris County Municipal Utility District No. 495 in the\u2026",
+      "jurisdiction": "local-agency",
+      "agency": "Municipal Utility Districts (MUDs)",
+      "category": "budget",
+      "status": "Passed",
+      "stage": "funded",
+      "actionDate": "2026-11-30",
+      "dollarAmount": 78200.0,
+      "summary": "Municipal Utility Districts (MUDs) \u2014 Request for approval of an amendment to an agreement with Harris County Municipal Utility District No. 495 in the amount of $78,200.00 to relocate utilities in connection with Roland Road and Related Infrastructure Drainage Improvements - 2018, UPIN\u2026",
+      "impactBullets": [
+        "Funding: $78,200.00 cited in official Harris County docket (MUD File #26-7961).",
+        "Status: Passed before Harris County Commissioners Court.",
+        "Action: Email your County Commissioner below, or look up your exact MUD board via TCEQ/HCAD."
+      ],
+      "parseStatus": "verified-api",
+      "isExcerptFallback": false,
+      "citations": [
+        {
+          "quoteSpan": "Harris County Municipal Utility District No. 495 \u2014 File #26-7961 (Interlocal Agreement, Status: Passed): Request for approval of an amendment to an agreement with Harris County Municipal Utility District No. 495 in the amount of $78,200.00 to relocate utilities in connection",
+          "sectionRef": "Harris County Municipal Utility District No. 495 \u00b7 Legistar File #26-7961",
+          "sourceUrl": "https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=49976&GUID=D7B51DFA-271F-45B6-BF6D-91866FAD4065",
+          "fetchedAt": "2027-01-01T21:55:28Z"
+        }
+      ]
+    },
+    {
       "id": "agency-hcfcd-26-8312",
       "cityId": "houston",
       "officialRef": "HCFCD #26-8312",
-      "title": "Request for approval of an award on the basis of lowest and best bid with P-ville Incorporated (Primary) and\u2026",
+      "title": "Contract award with P-ville Incorporated (Primary) and Ceballos Construction, LLC\u2026",
       "jurisdiction": "local-agency",
       "agency": "Harris County Flood Control District (HCFCD)",
       "category": "budget",
@@ -214,11 +271,11 @@
       "stage": "agenda",
       "actionDate": "2026-12-08",
       "dollarAmount": 1660225.0,
-      "summary": "Harris County Flood Control District (HCFCD) item (HCFCD #26-8312, status 'Agenda Ready'): Request for approval of an award on the basis of lowest and best bid with P-ville Incorporated (Primary) and Ceballos Construction, LLC (Secondary) in the amount of $1,660,225 for mowing and various maintenance services for the South Central Region for the Flood Control District\u2026",
+      "summary": "Harris County Flood Control District (HCFCD) \u2014 Request for approval of an award on the basis of lowest and best bid with P-ville Incorporated (Primary) and Ceballos Construction, LLC (Secondary) in the amount of $1,660,225 for mowing and various maintenance services for the South Central Region\u2026",
       "impactBullets": [
-        "Governing agency: Harris County Flood Control District (HCFCD).",
-        "Current recorded status: Agenda Ready.",
-        "Explicitly cited funding figure in source text: $1,660,225.00."
+        "Funding: $1,660,225.00 cited in official Harris County docket (HCFCD #26-8312).",
+        "Status: Agenda Ready before Harris County Commissioners Court.",
+        "Action: Share feedback with your Harris County Commissioner before the Commissioners Court vote."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -235,7 +292,7 @@
       "id": "agency-hctra-26-8335",
       "cityId": "houston",
       "officialRef": "HCTRA #26-8335",
-      "title": "Request by the Office of the Purchasing Agent for approval of an award on the basis of best proposal meeting\u2026",
+      "title": "Contract award with SICE, Inc. and TransCore, LP for roadside toll collection system for\u2026",
       "jurisdiction": "local-agency",
       "agency": "Harris County Toll Road Authority (HCTRA)",
       "category": "budget",
@@ -243,10 +300,10 @@
       "stage": "agenda",
       "actionDate": "2026-12-09",
       "dollarAmount": null,
-      "summary": "Harris County Toll Road Authority (HCTRA) item (HCTRA #26-8335, status 'Agenda Ready'): Request by the Office of the Purchasing Agent for approval of an award on the basis of best proposal meeting requirements with SICE, Inc.",
+      "summary": "Harris County Toll Road Authority (HCTRA) \u2014 Request by the Office of the Purchasing Agent for approval of an award on the basis of best proposal meeting requirements with SICE, Inc.",
       "impactBullets": [
-        "Governing agency: Harris County Toll Road Authority (HCTRA).",
-        "Current recorded status: Agenda Ready."
+        "Status: Agenda Ready before Harris County Commissioners Court.",
+        "Action: Share feedback with your Harris County Commissioner before the Commissioners Court vote."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -263,7 +320,7 @@
       "id": "agency-hcfcd-26-8324",
       "cityId": "houston",
       "officialRef": "HCFCD #26-8324",
-      "title": "Request for approval of a renewal option with Ham-Bar, LLC dba Environmental Southwest for turf\u2026",
+      "title": "Renewal option with Ham-Bar, LLC dba Environmental Southwest for turf establishment,\u2026",
       "jurisdiction": "local-agency",
       "agency": "Harris County Flood Control District (HCFCD)",
       "category": "grant",
@@ -271,11 +328,11 @@
       "stage": "agenda",
       "actionDate": "2026-12-08",
       "dollarAmount": 1511744.0,
-      "summary": "A federal agency awarded $1,511,744.00 to Harris County Flood Control District (HCFCD) under HCFCD #26-8324. Request for approval of a renewal option with Ham-Bar, LLC dba Environmental Southwest for turf establishment, vegetation promotion, mowing and related items for the Flood Control District (Federal Grant) for the period of April 9, 2027\u2026",
+      "summary": "Harris County Flood Control District (HCFCD) \u2014 Request for approval of a renewal option with Ham-Bar, LLC dba Environmental Southwest for turf establishment, vegetation promotion, mowing and related items for the Flood Control District (Federal Grant) for the period of April 9, 2027 - April 8\u2026",
       "impactBullets": [
-        "Verified federal grant to Harris County Flood Control District (HCFCD): $1,511,744.00.",
-        "Awarding agency: A federal agency.",
-        "Recorded on USAspending.gov (HCFCD #26-8324)."
+        "Funding: $1,511,744.00 cited in official Harris County docket (HCFCD #26-8324).",
+        "Status: Agenda Ready before Harris County Commissioners Court.",
+        "Action: Share feedback with your Harris County Commissioner before the Commissioners Court vote."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -292,7 +349,7 @@
       "id": "agency-metro-emw-2025-ra-05011",
       "cityId": "houston",
       "officialRef": "METRO Grant EMW-2025-RA-05011",
-      "title": "METRO (Harris County Transit): Federal Emergency Management Agency Grant",
+      "title": "FEMA Grant \u2014 METRO (Harris County Transit)",
       "jurisdiction": "local-agency",
       "agency": "METRO (Harris County Transit)",
       "category": "grant",
@@ -300,11 +357,11 @@
       "stage": "funded",
       "actionDate": "2025-09-01",
       "dollarAmount": 978968.0,
-      "summary": "Federal Emergency Management Agency awarded $978,968.00 to METRO (Harris County Transit) under METRO Grant EMW-2025-RA-05011. Transit security grant program",
+      "summary": "Federal Emergency Management Agency awarded $978,968.00 to METRO (Harris County Transit). Scope: Transit security grant program.",
       "impactBullets": [
-        "Verified federal grant to METRO (Harris County Transit): $978,968.00.",
-        "Awarding agency: Federal Emergency Management Agency.",
-        "Recorded on USAspending.gov (METRO Grant EMW-2025-RA-05011)."
+        "Funding: $978,968.00 verified federal award to METRO (Harris County Transit).",
+        "Awarding agency: Federal Emergency Management Agency (METRO Grant EMW-2025-RA-05011).",
+        "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -321,7 +378,7 @@
       "id": "agency-port-houston-693jj32640744",
       "cityId": "houston",
       "officialRef": "PORT-HOUSTON Grant 693JJ32640744",
-      "title": "Port of Houston Authority: Federal Highway Administration Grant",
+      "title": "U.S. DOT / FHWA Grant \u2014 Port of Houston Authority",
       "jurisdiction": "local-agency",
       "agency": "Port of Houston Authority",
       "category": "grant",
@@ -329,11 +386,11 @@
       "stage": "funded",
       "actionDate": "2026-09-25",
       "dollarAmount": 25105985.0,
-      "summary": "Federal Highway Administration awarded $25,105,985.00 to Port of Houston Authority under PORT-HOUSTON Grant 693JJ32640744. Rtefp grant awarded to port of houston authority for; ''demonstration project for catalyzing lower emissions with alliances & new systems in trucking & community sustainability",
+      "summary": "Federal Highway Administration awarded $25,105,985.00 to Port of Houston Authority. Scope: RTEFP grant awarded to Port of Houston Authority for: demonstration project for catalyzing lower emissions with alliances & new systems in trucking & community sustainability.",
       "impactBullets": [
-        "Verified federal grant to Port of Houston Authority: $25,105,985.00.",
-        "Awarding agency: Federal Highway Administration.",
-        "Recorded on USAspending.gov (PORT-HOUSTON Grant 693JJ32640744)."
+        "Funding: $25,105,985.00 verified federal award to Port of Houston Authority.",
+        "Awarding agency: Federal Highway Administration (PORT-HOUSTON Grant 693JJ32640744).",
+        "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -350,7 +407,7 @@
       "id": "agency-hisd-s165a240026",
       "cityId": "houston",
       "officialRef": "HISD Grant S165A240026",
-      "title": "Houston ISD (HISD): Department of Education Grant",
+      "title": "U.S. Dept. of Education Grant \u2014 Houston ISD (HISD)",
       "jurisdiction": "local-agency",
       "agency": "Houston ISD (HISD)",
       "category": "grant",
@@ -358,11 +415,11 @@
       "stage": "funded",
       "actionDate": "2024-04-01",
       "dollarAmount": 14999999.0,
-      "summary": "Department of Education awarded $14,999,999.00 to Houston ISD (HISD) under HISD Grant S165A240026. Houston isd magnet schools assistance program: stem + m magnet initiative",
+      "summary": "Department of Education awarded $14,999,999.00 to Houston ISD (HISD). Scope: Houston ISD magnet schools assistance program: STEM + m magnet initiative.",
       "impactBullets": [
-        "Verified federal grant to Houston ISD (HISD): $14,999,999.00.",
-        "Awarding agency: Department of Education.",
-        "Recorded on USAspending.gov (HISD Grant S165A240026)."
+        "Funding: $14,999,999.00 verified federal award to Houston ISD (HISD).",
+        "Awarding agency: Department of Education (HISD Grant S165A240026).",
+        "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -379,7 +436,7 @@
       "id": "tx-90r-hb103",
       "cityId": "houston",
       "officialRef": "HB 103 (90R)",
-      "title": "Relating to the prosecution of the criminal offense of reckless discharge of a firearm in certain\u2026",
+      "title": "Prosecution of the criminal offense of reckless discharge of a firearm in certain\u2026",
       "jurisdiction": "texas",
       "agency": "Texas Legislature (90R)",
       "category": "bill",
@@ -387,10 +444,10 @@
       "stage": "filed",
       "actionDate": "2026-11-09",
       "dollarAmount": null,
-      "summary": "Texas Legislature filing HB 103 (90R) proposes state legislation relating to the prosecution of the criminal offense of reckless discharge of a firearm in certain municipalities and counties.",
+      "summary": "Proposed Texas bill (HB 103 (90R)) relating to the prosecution of the criminal offense of reckless discharge of a firearm in certain municipalities and counties.",
       "impactBullets": [
-        "Retrieved directly from Texas Legislative Council bulk XML (HB 103 (90R)).",
-        "Latest recorded legislative status: Filed."
+        "Legislative status: Filed for the 90th Texas Regular Session.",
+        "Action: Email your Texas State Rep or Senator to weigh in during the 90th Session."
       ],
       "parseStatus": "verified-xml",
       "isExcerptFallback": false,
@@ -407,7 +464,7 @@
       "id": "tx-90r-hb108",
       "cityId": "houston",
       "officialRef": "HB 108 (90R)",
-      "title": "Relating to a study by the Public Utility Commission of Texas on the effects of certain electric utility\u2026",
+      "title": "A study by the Public Utility Commission of Texas on the effects of certain electric\u2026",
       "jurisdiction": "texas",
       "agency": "Texas Legislature (90R)",
       "category": "bill",
@@ -415,10 +472,10 @@
       "stage": "filed",
       "actionDate": "2026-11-09",
       "dollarAmount": null,
-      "summary": "Texas Legislature filing HB 108 (90R) proposes state legislation relating to a study by the Public Utility Commission of Texas on the effects of certain electric utility monopolies.",
+      "summary": "Proposed Texas bill (HB 108 (90R)) relating to a study by the Public Utility Commission of Texas on the effects of certain electric utility monopolies.",
       "impactBullets": [
-        "Retrieved directly from Texas Legislative Council bulk XML (HB 108 (90R)).",
-        "Latest recorded legislative status: Filed."
+        "Legislative status: Filed for the 90th Texas Regular Session.",
+        "Action: Email your Texas State Rep or Senator to weigh in during the 90th Session."
       ],
       "parseStatus": "verified-xml",
       "isExcerptFallback": false,
@@ -435,7 +492,7 @@
       "id": "tx-90r-hb101",
       "cityId": "houston",
       "officialRef": "HB 101 (90R)",
-      "title": "Relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient\u2026",
+      "title": "Expansion of eligibility for Medicaid to certain individuals under the federal Patient\u2026",
       "jurisdiction": "texas",
       "agency": "Texas Legislature (90R)",
       "category": "bill",
@@ -443,10 +500,10 @@
       "stage": "filed",
       "actionDate": "2026-11-09",
       "dollarAmount": null,
-      "summary": "Texas Legislature filing HB 101 (90R) proposes state legislation relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient Protection and Affordable Care Act.",
+      "summary": "Proposed Texas bill (HB 101 (90R)) relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient Protection and Affordable Care Act.",
       "impactBullets": [
-        "Retrieved directly from Texas Legislative Council bulk XML (HB 101 (90R)).",
-        "Latest recorded legislative status: Filed."
+        "Legislative status: Filed for the 90th Texas Regular Session.",
+        "Action: Email your Texas State Rep or Senator to weigh in during the 90th Session."
       ],
       "parseStatus": "verified-xml",
       "isExcerptFallback": false,
@@ -471,10 +528,10 @@
       "stage": "funded",
       "actionDate": "2026-12-18",
       "dollarAmount": null,
-      "summary": "The Environmental Protection Agency (EPA) is granting a petition submitted by WRB Refining in Borger, Texas to exclude (or \"delist\") up to 700 cubic yards of F037 (petroleum refinery sludge) solids to be removed from their stormwater storage tanks annually for a continuous delisting.",
+      "summary": "The Environmental Protection Agency (EPA) is granting a petition submitted by WRB Refining in Borger, Texas to exclude (or \"delist\") up to 700 cubic yards of F037 (petroleum refinery sludge) solids to be removed from their stormwater storage tanks annually\u2026",
       "impactBullets": [
-        "Published by Environmental Protection Agency (FR Doc. 2026-25823).",
-        "Current regulatory stage: Published Final Rule."
+        "Issuing agency: Environmental Protection Agency (Published Final Rule).",
+        "Action: Review the published federal rule and contact your U.S. Representative with feedback or questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -501,8 +558,8 @@
       "dollarAmount": null,
       "summary": "This action establishes United States Area Navigation (RNAV) Routes T-583 and T-585 in Texas. The FAA is taking this action in support of new air traffic procedures scheduled for implementation at Austin-Bergstrom International Airport (AUS).",
       "impactBullets": [
-        "Published by Transportation Department, Federal Aviation Administration (FR Doc. 2026-25794).",
-        "Current regulatory stage: Published Final Rule."
+        "Issuing agency: Transportation Department, Federal Aviation Administration (Published Final Rule).",
+        "Action: Review the published federal rule and contact your U.S. Representative with feedback or questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -519,19 +576,19 @@
       "id": "fed-grant-b-25-mu-48-0001",
       "cityId": "houston",
       "officialRef": "Grant B-25-MU-48-0001",
-      "title": "Assistant Secretary for Community Planning and Development Grant to City Of Houston",
+      "title": "HUD Disaster Recovery Grant \u2014 City of Houston",
       "jurisdiction": "federal",
-      "agency": "Assistant Secretary for Community Planning and Development",
+      "agency": "U.S. HUD (Community Planning)",
       "category": "grant",
       "status": "Funded Federal Award",
       "stage": "funded",
       "actionDate": "2026-03-20",
       "dollarAmount": 314645000.0,
-      "summary": "Assistant Secretary for Community Planning and Development awarded $314,645,000.00 to City Of Houston under Grant B-25-MU-48-0001. Purpose: to assist with presidentially-declared disaster relief, long-term recovery and mitigation activities.",
+      "summary": "U.S. HUD awarded $314,645,000.00 to City of Houston. Scope: to assist with presidentially-declared disaster relief, long-term recovery and mitigation activities.",
       "impactBullets": [
-        "Awarded amount verified on USAspending.gov: $314,645,000.00.",
-        "Recipient: City Of Houston.",
-        "Awarding agency: Assistant Secretary for Community Planning and Development."
+        "Funding: $314,645,000.00 verified federal award to City of Houston.",
+        "Awarding agency: U.S. HUD (Grant B-25-MU-48-0001).",
+        "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,
@@ -548,19 +605,19 @@
       "id": "fed-grant-b-25-uu-48-0001",
       "cityId": "houston",
       "officialRef": "Grant B-25-UU-48-0001",
-      "title": "Assistant Secretary for Community Planning and Development Grant to Harris County",
+      "title": "HUD Disaster Recovery Grant \u2014 Harris County",
       "jurisdiction": "federal",
-      "agency": "Assistant Secretary for Community Planning and Development",
+      "agency": "U.S. HUD (Community Planning)",
       "category": "grant",
       "status": "Funded Federal Award",
       "stage": "funded",
       "actionDate": "2025-12-18",
       "dollarAmount": 67326000.0,
-      "summary": "Assistant Secretary for Community Planning and Development awarded $67,326,000.00 to Harris County under Grant B-25-UU-48-0001. Purpose: community development block grant disaster recovery (cdbg-dr) and community development block grant mitigation (cdbg-mit) grant funds are appropriated by congress and allocated by the department of housing and urban development\u2026",
+      "summary": "U.S. HUD awarded $67,326,000.00 to Harris County. Scope: community development block grant disaster recovery (CDBG-DR) and community development block grant mitigation (CDBG-MIT) grant funds are appropriated by congress and allocated by the department of housing and\u2026",
       "impactBullets": [
-        "Awarded amount verified on USAspending.gov: $67,326,000.00.",
-        "Recipient: Harris County.",
-        "Awarding agency: Assistant Secretary for Community Planning and Development."
+        "Funding: $67,326,000.00 verified federal award to Harris County.",
+        "Awarding agency: U.S. HUD (Grant B-25-UU-48-0001).",
+        "Action: Review official grant details and email your U.S. Representative or local officials with oversight questions."
       ],
       "parseStatus": "verified-api",
       "isExcerptFallback": false,

@@ -57,15 +57,15 @@ export function ItemDetail({ item }: ItemDetailProps) {
           <div className={`detail-kpi-tile ${exactMoney ? 'detail-kpi-tile--money' : ''}`}>
             <span className="detail-kpi-label">
               <DollarSign size={13} aria-hidden="true" />
-              Cited Funding
+              Funding Impact
             </span>
-            <span className="detail-kpi-value">{exactMoney ?? 'Non-monetary / Policy'}</span>
+            <span className="detail-kpi-value">{exactMoney ?? 'Policy / Non-monetary'}</span>
           </div>
 
           <div className="detail-kpi-tile">
             <span className="detail-kpi-label">
               <Building2 size={13} aria-hidden="true" />
-              Public Agency
+              Governing Body
             </span>
             <span className="detail-kpi-value">{item.agency}</span>
           </div>
@@ -81,7 +81,7 @@ export function ItemDetail({ item }: ItemDetailProps) {
           <div className="detail-kpi-tile">
             <span className="detail-kpi-label">
               <ShieldCheck size={13} aria-hidden="true" />
-              Source Verification
+              Record Source
             </span>
             <span className="detail-kpi-value">{parseMeta.label}</span>
           </div>
@@ -157,7 +157,7 @@ export function ItemDetail({ item }: ItemDetailProps) {
           <summary className="citation-disclosure-summary">
             <FileSearch size={15} aria-hidden="true" />
             <span>
-              Inspect verbatim official quote ({primaryCitation?.sectionRef ?? item.officialRef})
+              Read verbatim quote from official record ({primaryCitation?.sectionRef ?? item.officialRef})
             </span>
           </summary>
 

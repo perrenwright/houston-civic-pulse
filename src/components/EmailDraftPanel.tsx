@@ -63,7 +63,7 @@ export function EmailDraftPanel({ item, official, defaultZip = '' }: EmailDraftP
           <Mail size={18} aria-hidden="true" />
           One-Click Constituent Draft
         </h2>
-        <span className="badge badge--neutral">Deterministic · Zero LLM</span>
+        <span className="badge badge--neutral">Private · Sent from your email app</span>
       </div>
 
       <p className="field-hint" style={{ marginBottom: '0.75rem' }}>

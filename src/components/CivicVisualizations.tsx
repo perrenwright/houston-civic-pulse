@@ -85,7 +85,7 @@ export function CivicVisualizations({
       <div className="viz-section-header">
         <h2 id="viz-overview-heading" className="section-heading">
           <BarChart3 size={15} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} />
-          Visual Civic Overview — Click Any Chart to Filter
+          At-a-Glance Overview — Click Any Chart to Filter
         </h2>
         {hasActiveVizFilter && (
           <button
@@ -253,7 +253,7 @@ export function CivicVisualizations({
 
           {localAgencies.length > 0 && (
             <div className="viz-agency-strip">
-              <span className="viz-agency-heading">Local Public Agencies</span>
+              <span className="viz-agency-heading">Local Agencies &amp; MUDs</span>
               <div className="viz-agency-chips" role="group" aria-label="Filter by Houston local public agency">
                 {localAgencies.map((ag) => (
                   <button
