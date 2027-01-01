@@ -15,6 +15,14 @@ const ROSTER_PATH = path.join(REPO_ROOT, 'public', 'data', 'houston-roster.json'
 
 const VALID_CATEGORIES = new Set(['bill', 'ordinance', 'budget', 'bond', 'grant', 'regulation']);
 const VALID_JURISDICTIONS = new Set(['houston', 'harris-county', 'local-agency', 'texas', 'federal']);
+const VALID_TOPICS = new Set([
+  'public-safety',
+  'flood-water',
+  'transit-roads',
+  'housing-taxes',
+  'schools-colleges',
+  'health-environment',
+]);
 const VALID_PARSE_STATUS = new Set(['verified-api', 'verified-xml', 'pdf-excerpt', 'xlsx-row']);
 const VALID_STAGES = new Set(['filed', 'agenda', 'comment', 'funded']);
 const ALLOWED_DOMAINS = [
@@ -82,6 +90,9 @@ if (!Array.isArray(snapshot.items) || snapshot.items.length === 0) {
     }
     if (!item.agency || typeof item.agency !== 'string' || item.agency.trim().length < 2) {
       errors.push(`${tag}: missing agency`);
+    }
+    if (!VALID_TOPICS.has(item.topic)) {
+      errors.push(`${tag}: invalid topic "${item.topic}"`);
     }
     if (!VALID_STAGES.has(item.stage)) {
       errors.push(`${tag}: invalid stage "${item.stage}"`);

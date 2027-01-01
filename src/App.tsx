@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Landmark, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowLeft, BookOpen, Landmark, Mail, MapPin, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { houstonAdapter } from './adapters/houston';
 import { CivicVisualizations } from './components/CivicVisualizations';
 import { EmailDraftPanel } from './components/EmailDraftPanel';
 import { FilterBar } from './components/FilterBar';
 import { ItemCard } from './components/ItemCard';
 import { ItemDetail } from './components/ItemDetail';
+import { MyAreaDialog } from './components/MyAreaDialog';
 import { RepLookup } from './components/RepLookup';
 import {
   filterPulseItems,
@@ -14,20 +15,49 @@ import {
   type PulseFilterState,
 } from './lib/data';
 import {
+  lookupRepresentatives,
   resolveSamplePreset,
   type RepresentativeLookupResult,
 } from './lib/representatives';
 import type { Official, PulseItem, PulseSnapshot, RosterFile } from './types/civic';
 
 const ACTIVE_ADAPTER = houstonAdapter;
+const SAVED_AREA_STORAGE_KEY = 'hcp:my_area:v1';
 
 const INITIAL_FILTER: PulseFilterState = {
+  topic: 'all',
   category: 'all',
   jurisdiction: 'all',
   stage: 'all',
   agency: 'all',
   query: '',
 };
+
+type DetailTab = 'understand' | 'action';
+
+interface SavedAreaPref {
+  presetId: string | null;
+  addressInput: string;
+}
+
+function readSavedArea(): SavedAreaPref | null {
+  if (typeof window === 'undefined' || !window.localStorage) return null;
+  try {
+    const raw = window.localStorage.getItem(SAVED_AREA_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as SavedAreaPref) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSavedArea(pref: SavedAreaPref): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    window.localStorage.setItem(SAVED_AREA_STORAGE_KEY, JSON.stringify(pref));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 function pickBestOfficialForItem(item: PulseItem, officials: Official[]): Official | null {
   if (officials.length === 0) return null;
@@ -66,7 +96,9 @@ export function App() {
   const [filter, setFilter] = useState<PulseFilterState>(INITIAL_FILTER);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const [detailTab, setDetailTab] = useState<DetailTab>('understand');
 
+  const [areaDialogOpen, setAreaDialogOpen] = useState(false);
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
   const [lookupResult, setLookupResult] = useState<RepresentativeLookupResult | null>(null);
   const [selectedOfficialId, setSelectedOfficialId] = useState<string | null>(null);
@@ -118,7 +150,7 @@ export function App() {
   useEffect(() => {
     let cancelled = false;
     Promise.all([ACTIVE_ADAPTER.loadSnapshot(), ACTIVE_ADAPTER.loadRoster()])
-      .then(([snap, rost]) => {
+      .then(async ([snap, rost]) => {
         if (cancelled) return;
         setSnapshot(snap);
         setRoster(rost);
@@ -134,10 +166,31 @@ export function App() {
             setMobileDetailOpen(true);
           }
         }
-        const defaultPreset = rost.sampleAddresses[0];
-        if (defaultPreset) {
-          setActivePresetId(defaultPreset.id);
-          const initialLookup = resolveSamplePreset(defaultPreset, rost, ACTIVE_ADAPTER);
+
+        // Restore saved Houston area from localStorage if available
+        const saved = readSavedArea();
+        const savedPreset = saved?.presetId
+          ? rost.sampleAddresses.find((p) => p.id === saved.presetId)
+          : null;
+
+        let initialLookup: RepresentativeLookupResult | null = null;
+        if (savedPreset) {
+          setActivePresetId(savedPreset.id);
+          initialLookup = resolveSamplePreset(savedPreset, rost, ACTIVE_ADAPTER);
+        } else if (saved?.addressInput) {
+          try {
+            initialLookup = await lookupRepresentatives(saved.addressInput, rost, ACTIVE_ADAPTER);
+          } catch {
+            initialLookup = null;
+          }
+        }
+
+        if (!initialLookup && rost.sampleAddresses[0]) {
+          setActivePresetId(rost.sampleAddresses[0].id);
+          initialLookup = resolveSamplePreset(rost.sampleAddresses[0], rost, ACTIVE_ADAPTER);
+        }
+
+        if (!cancelled && initialLookup) {
           setLookupResult(initialLookup);
           if (initialItem) {
             const best = pickBestOfficialForItem(initialItem, initialLookup.officials);
@@ -202,6 +255,7 @@ export function App() {
 
   const handleSelectItem = (item: PulseItem) => {
     setSelectedItemId(item.id);
+    setDetailTab('understand');
     setMobileDetailOpen(true);
     if (lookupResult) {
       const best = pickBestOfficialForItem(item, lookupResult.officials);
@@ -227,9 +281,14 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const handleLookupChange = (result: RepresentativeLookupResult, presetId: string | null) => {
+  const handleAreaResolved = (
+    result: RepresentativeLookupResult,
+    presetId: string | null,
+    savedInput: string
+  ) => {
     setLookupResult(result);
     setActivePresetId(presetId);
+    writeSavedArea({ presetId, addressInput: savedInput });
     if (selectedItem) {
       const best = pickBestOfficialForItem(selectedItem, result.officials);
       setSelectedOfficialId(best?.id ?? null);
@@ -238,8 +297,12 @@ export function App() {
     }
   };
 
-  const activePresetZip =
-    roster?.sampleAddresses.find((p) => p.id === activePresetId)?.zip ?? '77030';
+  const activePreset = roster?.sampleAddresses.find((p) => p.id === activePresetId);
+  const activePresetZip = activePreset?.zip ?? '77030';
+  const shortAreaLabel =
+    activePreset?.label.split('/')[0]?.trim() ||
+    lookupResult?.resolvedLabel.split(',')[0]?.trim() ||
+    'Set Houston Area';
 
   return (
     <div className="app-shell">
@@ -258,18 +321,31 @@ export function App() {
               Houston Civic Pulse
             </h1>
             <p className="site-subtitle">
-              Track local votes, public agencies, MUDs, and federal funding — every item linked to
-              its official record with 1-click constituent email drafts.
+              Track votes, public safety, schools &amp; colleges, MUDs, H-GAC, and municipal bonds —
+              all source-cited with 1-click constituent emails.
             </p>
           </div>
 
           <div className="header-actions">
+            {roster && (
+              <button
+                type="button"
+                className="area-pill-btn"
+                onClick={() => setAreaDialogOpen(true)}
+              >
+                <MapPin size={14} aria-hidden="true" />
+                <span>My Area: {shortAreaLabel}</span>
+                <span className="area-pill-change">Change</span>
+              </button>
+            )}
+
             {snapshot && (
               <span className="snapshot-pill">
                 <ShieldCheck size={14} aria-hidden="true" />
                 Updated {formatTimestamp(snapshot.asOf)}
               </span>
             )}
+
             <button
               type="button"
               className="icon-btn"
@@ -302,8 +378,8 @@ export function App() {
               </span>
             </div>
             <div className="trust-stat">
-              <span className="trust-label">Agencies &amp; Special Districts</span>
-              <span className="trust-value">{uniqueAgencyCount} bodies (incl. MUDs)</span>
+              <span className="trust-label">Agencies, Colleges &amp; Districts</span>
+              <span className="trust-value">{uniqueAgencyCount} bodies (incl. MUDs &amp; H-GAC)</span>
             </div>
             <div className="trust-stat">
               <span className="trust-label">Public Funding Tracked</span>
@@ -351,7 +427,7 @@ export function App() {
                   <h2 id="items-list-heading" className="section-heading">
                     Civic Docket ({filteredItems.length})
                   </h2>
-                  <span className="mobile-tap-hint">Tap an item for metrics &amp; email draft</span>
+                  <span className="mobile-tap-hint">Tap an item to understand &amp; act</span>
                 </div>
 
                 {filteredItems.length === 0 ? (
@@ -383,49 +459,81 @@ export function App() {
 
               <div className="detail-column">
                 {selectedItem && (
-                  <nav className="mobile-detail-bar" aria-label="Item view navigation">
-                    <button
-                      type="button"
-                      className="mobile-back-btn"
-                      onClick={handleMobileBackToList}
-                    >
-                      <ArrowLeft size={16} aria-hidden="true" />
-                      <span>Docket ({filteredItems.length})</span>
-                    </button>
-                    <div className="mobile-jump-links">
-                      <a href="#item-summary-section" className="mobile-jump-link">
-                        Overview
-                      </a>
-                      <a href="#rep-lookup-section" className="mobile-jump-link">
-                        Reps
-                      </a>
-                      <a href="#email-draft-section" className="mobile-jump-link">
-                        Draft
-                      </a>
+                  <>
+                    <div className="detail-nav-bar">
+                      <button
+                        type="button"
+                        className="mobile-back-btn"
+                        onClick={handleMobileBackToList}
+                      >
+                        <ArrowLeft size={16} aria-hidden="true" />
+                        <span>Docket ({filteredItems.length})</span>
+                      </button>
+
+                      <div className="detail-tabs" role="tablist" aria-label="Civic item views">
+                        <button
+                          id="tab-understand"
+                          type="button"
+                          role="tab"
+                          aria-selected={detailTab === 'understand'}
+                          aria-controls="panel-understand"
+                          className="detail-tab-btn"
+                          onClick={() => setDetailTab('understand')}
+                        >
+                          <BookOpen size={15} aria-hidden="true" />
+                          <span>1. Understand</span>
+                        </button>
+                        <button
+                          id="tab-action"
+                          type="button"
+                          role="tab"
+                          aria-selected={detailTab === 'action'}
+                          aria-controls="panel-action"
+                          className="detail-tab-btn"
+                          onClick={() => setDetailTab('action')}
+                        >
+                          <Mail size={15} aria-hidden="true" />
+                          <span>2. Take Action</span>
+                        </button>
+                      </div>
                     </div>
-                  </nav>
-                )}
 
-                {selectedItem && <ItemDetail item={selectedItem} />}
+                    {detailTab === 'understand' ? (
+                      <div id="panel-understand" role="tabpanel" aria-labelledby="tab-understand">
+                        <ItemDetail
+                          item={selectedItem}
+                          onTakeAction={() => {
+                            setDetailTab('action');
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        id="panel-action"
+                        role="tabpanel"
+                        aria-labelledby="tab-action"
+                        className="action-tab-stack"
+                      >
+                        {lookupResult && (
+                          <RepLookup
+                            lookupResult={lookupResult}
+                            selectedOfficialId={selectedOfficial?.id ?? null}
+                            onSelectOfficial={(official) => setSelectedOfficialId(official.id)}
+                            onOpenAreaDialog={() => setAreaDialogOpen(true)}
+                          />
+                        )}
 
-                {roster && lookupResult && (
-                  <RepLookup
-                    roster={roster}
-                    adapter={ACTIVE_ADAPTER}
-                    lookupResult={lookupResult}
-                    selectedOfficialId={selectedOfficial?.id ?? null}
-                    onLookupChange={handleLookupChange}
-                    onSelectOfficial={(official) => setSelectedOfficialId(official.id)}
-                    activePresetId={activePresetId}
-                  />
-                )}
-
-                {selectedItem && selectedOfficial && (
-                  <EmailDraftPanel
-                    item={selectedItem}
-                    official={selectedOfficial}
-                    defaultZip={activePresetZip}
-                  />
+                        {selectedOfficial && (
+                          <EmailDraftPanel
+                            item={selectedItem}
+                            official={selectedOfficial}
+                            defaultZip={activePresetZip}
+                          />
+                        )}
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </div>
@@ -433,25 +541,36 @@ export function App() {
         )}
       </main>
 
+      {roster && (
+        <MyAreaDialog
+          open={areaDialogOpen}
+          onClose={() => setAreaDialogOpen(false)}
+          roster={roster}
+          adapter={ACTIVE_ADAPTER}
+          activePresetId={activePresetId}
+          onResolved={handleAreaResolved}
+        />
+      )}
+
       <footer className="site-footer">
         <div className="container footer-grid">
           <div>
             <h2 className="footer-heading">Data Provenance &amp; Automated Refresh</h2>
             <p className="footer-text">{ACTIVE_ADAPTER.dataSourceNote}</p>
             <p className="footer-text">
-              Includes special-purpose Houston agencies, regional bodies, and debt issuances
-              (H-GAC, Municipal Bonds, Harris County MUDs, METRO, Harris County Flood Control
-              District, Port of Houston Authority, Houston ISD, and HCTRA). Refreshed daily via
-              GitHub Actions, with grounded document Q&amp;A powered by Cloudflare Workers AI.
+              Includes special-purpose Houston agencies, public safety, community colleges, regional
+              bodies, and bonds (HPD/HFD/Sheriff/Constables, HCC, Lone Star College, HISD, H-GAC,
+              Municipal Bonds, Harris County MUDs, METRO, HCFCD, Port of Houston, and HCTRA).
+              Refreshed daily via GitHub Actions with grounded AI Q&amp;A on Cloudflare Workers AI.
             </p>
           </div>
           <div>
             <h2 className="footer-heading">Representative Lookup Architecture</h2>
             <p className="footer-text">
               Following the April 2025 retirement of Google Civic Information API&apos;s
-              Representatives endpoint, Houston Civic Pulse pairs optional Geocodio district appends
-              with a verified 2027 local roster covering all Houston City Council districts, Harris
-              County precincts, and Harris County state/federal delegations.
+              Representatives endpoint, Houston Civic Pulse pairs a rate-limited Cloudflare Worker
+              Geocodio proxy with a verified 2027 local roster covering all Houston City Council
+              districts, Harris County precincts, and Harris County state/federal delegations.
             </p>
           </div>
         </div>

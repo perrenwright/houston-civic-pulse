@@ -1,22 +1,12 @@
-import { useId, useState, type FormEvent } from 'react';
 import { Building2, Droplets, ExternalLink, MapPin } from 'lucide-react';
-import type { CityAdapter } from '../adapters/types';
-import {
-  hasLiveLookupConfigured,
-  lookupRepresentatives,
-  resolveSamplePreset,
-  type RepresentativeLookupResult,
-} from '../lib/representatives';
-import type { Official, RosterFile, SampleAddressPreset } from '../types/civic';
+import type { RepresentativeLookupResult } from '../lib/representatives';
+import type { Official } from '../types/civic';
 
 interface RepLookupProps {
-  roster: RosterFile;
-  adapter: CityAdapter;
   lookupResult: RepresentativeLookupResult;
   selectedOfficialId: string | null;
-  onLookupChange: (result: RepresentativeLookupResult, activePresetId: string | null) => void;
   onSelectOfficial: (official: Official) => void;
-  activePresetId: string | null;
+  onOpenAreaDialog: () => void;
 }
 
 const LEVEL_BADGE_LABEL: Record<Official['level'], string> = {
@@ -27,123 +17,28 @@ const LEVEL_BADGE_LABEL: Record<Official['level'], string> = {
 };
 
 export function RepLookup({
-  roster,
-  adapter,
   lookupResult,
   selectedOfficialId,
-  onLookupChange,
   onSelectOfficial,
-  activePresetId,
+  onOpenAreaDialog,
 }: RepLookupProps) {
-  const inputId = useId();
-  const hintId = useId();
-  const [addressQuery, setAddressQuery] = useState('');
-  const [isSearching, setIsSearching] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const hasLiveKey = hasLiveLookupConfigured();
-
-  const handlePresetClick = (preset: SampleAddressPreset) => {
-    setErrorMsg(null);
-    setAddressQuery(preset.address);
-    const result = resolveSamplePreset(preset, roster, adapter);
-    onLookupChange(result, preset.id);
-  };
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!addressQuery.trim()) return;
-    setErrorMsg(null);
-    setIsSearching(true);
-    try {
-      const currentPreset = roster.sampleAddresses.find((p) => p.id === activePresetId);
-      const result = await lookupRepresentatives(
-        addressQuery,
-        roster,
-        adapter,
-        currentPreset?.districts.cityDistrict,
-        currentPreset?.districts.countyPrecinct
-      );
-      onLookupChange(result, null);
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Unable to resolve address.');
-    } finally {
-      setIsSearching(false);
-    }
-  };
-
   return (
     <section id="rep-lookup-section" className="card-panel" aria-labelledby="rep-lookup-heading">
       <div className="panel-header-row">
         <h2 id="rep-lookup-heading" className="panel-title">
           <MapPin size={18} aria-hidden="true" />
-          Find Your Representatives
+          Choose Who to Contact
         </h2>
-        <span className="badge badge--neutral">
-          {lookupResult.mode === 'live-proxy'
-            ? 'Live Address Match'
-            : lookupResult.mode === 'live-geocodio'
-            ? 'Live Address Match'
-            : lookupResult.mode === 'cached-lookup'
-            ? 'Saved Address Match'
-            : 'Sample Neighborhood'}
-        </span>
-      </div>
-
-      <p className="field-hint" style={{ marginBottom: '0.75rem' }}>
-        {lookupResult.note}
-      </p>
-
-      <div className="preset-grid" role="group" aria-label="Sample Houston neighborhoods">
-        {roster.sampleAddresses.map((preset) => (
-          <button
-            key={preset.id}
-            type="button"
-            className="preset-btn"
-            aria-pressed={activePresetId === preset.id}
-            onClick={() => handlePresetClick(preset)}
-          >
-            <span className="preset-name">{preset.label}</span>
-            <span className="preset-sub">{preset.neighborhood} · {preset.zip}</span>
-          </button>
-        ))}
-      </div>
-
-      <form className="address-form" onSubmit={handleSubmit}>
-        <div className="address-form-field">
-          <label htmlFor={inputId} className="field-label">
-            Houston street address or ZIP code
-          </label>
-          <span id={hintId} className="field-hint">
-            {hasLiveKey
-              ? 'Enter any Houston-area street address to match your Congressional, Texas House, and Texas Senate districts.'
-              : 'Pick a neighborhood above or enter a sample ZIP (77030, 77008, 77002, 77079).'}
-          </span>
-          <input
-            id={inputId}
-            type="text"
-            className="text-input"
-            aria-describedby={hintId}
-            autoComplete="street-address"
-            value={addressQuery}
-            onChange={(e) => setAddressQuery(e.target.value)}
-            placeholder={adapter.defaultSampleAddress}
-          />
-        </div>
-        <button type="submit" className="btn-secondary" disabled={isSearching}>
-          {isSearching ? 'Looking up…' : 'Match districts'}
+        <button type="button" className="btn-secondary btn-compact" onClick={onOpenAreaDialog}>
+          Change address
         </button>
-      </form>
+      </div>
 
-      {errorMsg && (
-        <div role="alert" className="error-banner">
-          {errorMsg}
-        </div>
-      )}
-
-      <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-        <Building2 size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 5 }} />
-        Matched area: <strong>{lookupResult.resolvedLabel}</strong> — select an official to
-        personalize your email draft:
+      <div className="saved-area-summary">
+        <Building2 size={14} aria-hidden="true" />
+        <span>
+          Matched for <strong>{lookupResult.resolvedLabel}</strong>
+        </span>
       </div>
 
       <ul className="officials-list">
@@ -175,8 +70,7 @@ export function RepLookup({
         </div>
         <p className="mud-callout-text">
           Over 300 Harris County MUDs manage local water, sewer, drainage, and separate MUD property
-          tax rates outside or along Houston&apos;s city limits. Check your exact MUD board and tax
-          rate directly:
+          tax rates. Look up your exact MUD board and tax rate:
         </p>
         <div className="mud-links-row">
           <a

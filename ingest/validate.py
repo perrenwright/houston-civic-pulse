@@ -20,6 +20,14 @@ ALLOWED_DOMAINS: tuple[str, ...] = (
 
 ItemCategory = Literal["bill", "ordinance", "budget", "bond", "grant", "regulation"]
 Jurisdiction = Literal["houston", "harris-county", "local-agency", "texas", "federal"]
+CivicTopic = Literal[
+    "public-safety",
+    "flood-water",
+    "transit-roads",
+    "housing-taxes",
+    "schools-colleges",
+    "health-environment",
+]
 ParseStatus = Literal["verified-api", "verified-xml", "pdf-excerpt", "xlsx-row"]
 CivicStage = Literal["filed", "agenda", "comment", "funded"]
 
@@ -130,6 +138,7 @@ class PulseItemModel(BaseModel):
     title: str = Field(min_length=5)
     jurisdiction: Jurisdiction
     agency: str = Field(min_length=2)
+    topic: CivicTopic
     category: ItemCategory
     status: str = Field(min_length=2)
     stage: CivicStage
@@ -193,6 +202,7 @@ def build_pdf_excerpt_fallback(
     title: str,
     jurisdiction: Jurisdiction,
     agency: str,
+    topic: CivicTopic,
     category: ItemCategory,
     status: str,
     stage: CivicStage = "agenda",
@@ -229,6 +239,7 @@ def build_pdf_excerpt_fallback(
         title=title,
         jurisdiction=jurisdiction,
         agency=agency,
+        topic=topic,
         category=category,
         status=status,
         stage=stage,

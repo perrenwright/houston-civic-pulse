@@ -38,6 +38,7 @@ from sources.usaspending import fetch_houston_federal_grants
 from validate import (
     CitationModel,
     CivicStage,
+    CivicTopic,
     PulseItemModel,
     PulseSnapshotModel,
     SourceChunk,
@@ -244,6 +245,89 @@ def _infer_agency(raw: dict[str, Any]) -> str:
     return "Houston Local Agency"
 
 
+def _infer_topic(raw: dict[str, Any], agency_name: str) -> CivicTopic:
+    text = f"{agency_name} {raw.get('rawTitle', '')} {raw.get('rawDescription', '')}".lower()
+    if any(
+        re.search(pat, text)
+        for pat in (
+            r"\bsheriff\b",
+            r"\bconstable\b",
+            r"\bpolice\b",
+            r"\bfire department\b",
+            r"\bhfd\b",
+            r"\bhpd\b",
+            r"justice assistance",
+            r"forensic",
+            r"firearm",
+            r"transit security",
+            r"district attorney",
+            r"criminal",
+        )
+    ):
+        return "public-safety"
+    if any(
+        re.search(pat, text)
+        for pat in (
+            r"\bschool",
+            r"\bhisd\b",
+            r"\bcollege\b",
+            r"upward bound",
+            r"\bmagnet\b",
+            r"\bstem\b",
+            r"\bstudent",
+            r"\beducation\b",
+        )
+    ):
+        return "schools-colleges"
+    if any(
+        re.search(pat, text)
+        for pat in (
+            r"\bflood",
+            r"\bhcfcd\b",
+            r"municipal utility district",
+            r"\bmud\b",
+            r"wastewater",
+            r"disaster recovery",
+            r"cdbg-dr",
+            r"cdbg-mit",
+            r"mitigation",
+        )
+    ):
+        return "flood-water"
+    if any(
+        re.search(pat, text)
+        for pat in (
+            r"\bmetro\b",
+            r"\bh-gac\b",
+            r"houston-galveston",
+            r"toll road",
+            r"\bhctra\b",
+            r"port of houston",
+            r"trucking",
+            r"highway",
+            r"aviation",
+            r"air traffic",
+            r"\brnav\b",
+            r"\btransit\b",
+        )
+    ):
+        return "transit-roads"
+    if any(
+        re.search(pat, text)
+        for pat in (
+            r"harris health",
+            r"hospital district",
+            r"medicaid",
+            r"hazardous waste",
+            r"\bepa\b",
+            r"electric utility",
+            r"refinery",
+        )
+    ):
+        return "health-environment"
+    return "housing-taxes"
+
+
 def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> PulseItemModel:
     """
     Build a strictly grounded, plain-English, action-oriented PulseItem from a fetched SourceChunk.
@@ -255,6 +339,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
     if "Community Planning and Development" in agency_name:
         agency_name = "U.S. HUD (Community Planning)"
     stage = _infer_stage(raw["status"], raw["category"])
+    topic = _infer_topic(raw, agency_name)
     headline = _plain_headline(raw)
 
     if raw.get("forceExcerptFallback") or (
@@ -267,6 +352,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
             title=headline,
             jurisdiction=raw["jurisdiction"],
             agency=agency_name,
+            topic=topic,
             category=raw["category"],
             status=raw["status"],
             stage=stage,
@@ -343,6 +429,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
         title=headline,
         jurisdiction=jur,
         agency=agency_name,
+        topic=topic,
         category=raw["category"],
         status=raw["status"],
         stage=stage,
@@ -373,6 +460,7 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
                 title=_clean_title(raw_title),
                 jurisdiction=jur,
                 agency=agency_name,
+                topic=topic,
                 category=raw["category"],
                 status=raw["status"],
                 stage=stage,

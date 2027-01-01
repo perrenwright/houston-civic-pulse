@@ -3,8 +3,8 @@ import {
   formatIsoDate,
   formatUsd,
   getCategoryLabel,
-  getJurisdictionLabel,
   getStageLabel,
+  getTopicLabel,
   PARSE_STATUS_LABELS,
 } from '../lib/data';
 import type { PulseItem } from '../types/civic';
@@ -29,7 +29,7 @@ export function ItemCard({ item, isSelected, onSelect }: ItemCardProps) {
       >
         <div className="card-meta-row">
           <span className={`badge badge--${item.jurisdiction}`}>
-            {getJurisdictionLabel(item.jurisdiction)}
+            {getTopicLabel(item.topic)}
           </span>
           <span className="badge badge--neutral">{getCategoryLabel(item.category)}</span>
           {formattedMoney && <span className="badge badge--money">{formattedMoney}</span>}

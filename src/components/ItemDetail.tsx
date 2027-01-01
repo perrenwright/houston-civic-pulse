@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  ArrowRight,
   BookOpen,
   Building2,
   Calendar,
@@ -16,6 +17,7 @@ import {
   formatTimestamp,
   getCategoryLabel,
   getJurisdictionLabel,
+  getTopicLabel,
   PARSE_STATUS_LABELS,
   STAGE_OPTIONS,
 } from '../lib/data';
@@ -23,6 +25,7 @@ import type { PulseItem } from '../types/civic';
 
 interface ItemDetailProps {
   item: PulseItem;
+  onTakeAction?: () => void;
 }
 
 function getDisplayHost(url: string): string {
@@ -33,7 +36,7 @@ function getDisplayHost(url: string): string {
   }
 }
 
-export function ItemDetail({ item }: ItemDetailProps) {
+export function ItemDetail({ item, onTakeAction }: ItemDetailProps) {
   const exactMoney = formatExactUsd(item.dollarAmount);
   const parseMeta = PARSE_STATUS_LABELS[item.parseStatus];
   const primaryCitation = item.citations[0];
@@ -44,8 +47,9 @@ export function ItemDetail({ item }: ItemDetailProps) {
       <div className="detail-header">
         <div className="card-meta-row">
           <span className={`badge badge--${item.jurisdiction}`}>
-            {getJurisdictionLabel(item.jurisdiction)}
+            {getTopicLabel(item.topic)}
           </span>
+          <span className="badge badge--neutral">{getJurisdictionLabel(item.jurisdiction)}</span>
           <span className="badge badge--neutral">{getCategoryLabel(item.category)}</span>
           <span className="ref-code">{item.officialRef}</span>
         </div>
@@ -207,6 +211,15 @@ export function ItemDetail({ item }: ItemDetailProps) {
           </div>
         </details>
       </div>
+
+      {onTakeAction && (
+        <div className="take-action-cta-wrap">
+          <button type="button" className="btn-primary take-action-cta" onClick={onTakeAction}>
+            <span>Take Action: Email Your Representative</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </article>
   );
 }

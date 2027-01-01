@@ -1,5 +1,12 @@
 export type ItemCategory = 'bill' | 'ordinance' | 'budget' | 'bond' | 'grant' | 'regulation';
 export type Jurisdiction = 'houston' | 'harris-county' | 'local-agency' | 'texas' | 'federal';
+export type CivicTopic =
+  | 'public-safety'
+  | 'flood-water'
+  | 'transit-roads'
+  | 'housing-taxes'
+  | 'schools-colleges'
+  | 'health-environment';
 export type ParseStatus = 'verified-api' | 'verified-xml' | 'pdf-excerpt' | 'xlsx-row';
 export type CivicStage = 'filed' | 'agenda' | 'comment' | 'funded';
 export type Stance = 'support' | 'oppose' | 'question';
@@ -26,8 +33,10 @@ export interface PulseItem {
   officialRef: string;
   title: string;
   jurisdiction: Jurisdiction;
-  /** Specific public governmental agency or governing body (e.g., METRO, HCFCD, Port Houston, HISD). */
+  /** Specific public governmental agency or governing body (e.g., METRO, HCFCD, Port Houston, HISD, HCC, HPD). */
   agency: string;
+  /** Resident-first topic lens for intuitive discovery. */
+  topic: CivicTopic;
   category: ItemCategory;
   status: string;
   /** Normalized lifecycle stage powering the visual pipeline & stepper. */

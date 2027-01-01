@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rosterJson from '../../../public/data/houston-roster.json';
 import { houstonAdapter } from '../../adapters/houston';
 import { austinExampleAdapter } from '../../adapters/legistar-template';
-import { filterPulseItems, formatExactUsd, formatUsd, getCategoryLabel } from '../data';
+import { aggregateByTopic, filterPulseItems, formatExactUsd, formatUsd, getCategoryLabel } from '../data';
 import { getQuickQuestionsForItem } from '../aiExplain';
 import { generateEmailDraft } from '../emailDraft';
 import { lookupRepresentatives, normalizeAddressKey } from '../representatives';
@@ -17,6 +17,7 @@ const SAMPLE_ITEMS: PulseItem[] = [
     jurisdiction: 'houston',
     agency: 'City of Houston',
     category: 'budget',
+    topic: 'public-safety',
     status: 'On Council Agenda',
     stage: 'agenda',
     actionDate: '2026-12-09',
@@ -42,6 +43,7 @@ const SAMPLE_ITEMS: PulseItem[] = [
     jurisdiction: 'texas',
     agency: 'Texas Legislature (90R)',
     category: 'bill',
+    topic: 'health-environment',
     status: 'Filed',
     stage: 'filed',
     actionDate: '2026-11-09',
@@ -101,8 +103,9 @@ const SAMPLE_OFFICIALS: Official[] = [
 ];
 
 describe('filterPulseItems', () => {
-  it('filters by jurisdiction and category', () => {
+  it('filters by jurisdiction, category, and topic', () => {
     const houstonOnly = filterPulseItems(SAMPLE_ITEMS, {
+      topic: 'all',
       jurisdiction: 'houston',
       category: 'all',
       stage: 'all',
@@ -113,6 +116,7 @@ describe('filterPulseItems', () => {
     expect(houstonOnly[0]?.id).toBe('hou-item-17');
 
     const billsOnly = filterPulseItems(SAMPLE_ITEMS, {
+      topic: 'all',
       jurisdiction: 'all',
       category: 'bill',
       stage: 'all',
@@ -121,10 +125,32 @@ describe('filterPulseItems', () => {
     });
     expect(billsOnly).toHaveLength(1);
     expect(billsOnly[0]?.id).toBe('tx-90r-hb108');
+
+    const publicSafetyOnly = filterPulseItems(SAMPLE_ITEMS, {
+      topic: 'public-safety',
+      jurisdiction: 'all',
+      category: 'all',
+      stage: 'all',
+      agency: 'all',
+      query: '',
+    });
+    expect(publicSafetyOnly).toHaveLength(1);
+    expect(publicSafetyOnly[0]?.id).toBe('hou-item-17');
+  });
+
+  it('aggregates counts and dollars by resident topic', () => {
+    const metrics = aggregateByTopic(SAMPLE_ITEMS);
+    const safety = metrics.find((m) => m.topic === 'public-safety');
+    const health = metrics.find((m) => m.topic === 'health-environment');
+    expect(safety?.count).toBe(1);
+    expect(safety?.dollars).toBe(1046000);
+    expect(health?.count).toBe(1);
+    expect(health?.dollars).toBe(0);
   });
 
   it('matches keywords inside verbatim quoteSpan citations', () => {
     const matches = filterPulseItems(SAMPLE_ITEMS, {
+      topic: 'all',
       jurisdiction: 'all',
       category: 'all',
       stage: 'all',

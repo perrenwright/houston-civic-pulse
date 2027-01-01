@@ -73,6 +73,8 @@
   --viz-texas-dark: #60a5fa;
   --viz-federal-light: #6d28d9;
   --viz-federal-dark: #b694ff;
+  --viz-safety-light: #be123c;
+  --viz-safety-dark: #fb7185;
 
   /* Default (light) token assignment + prefers-color-scheme fallback */
   --bg-page: var(--bg-page-light);
@@ -104,6 +106,7 @@
   --viz-agency: var(--viz-agency-light);
   --viz-texas: var(--viz-texas-light);
   --viz-federal: var(--viz-federal-light);
+  --viz-safety: var(--viz-safety-light);
 
   @media (prefers-color-scheme: dark) {
     --bg-page: var(--bg-page-dark);
@@ -135,6 +138,7 @@
     --viz-agency: var(--viz-agency-dark);
     --viz-texas: var(--viz-texas-dark);
     --viz-federal: var(--viz-federal-dark);
+    --viz-safety: var(--viz-safety-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -167,6 +171,7 @@
     --viz-agency: light-dark(var(--viz-agency-light), var(--viz-agency-dark));
     --viz-texas: light-dark(var(--viz-texas-light), var(--viz-texas-dark));
     --viz-federal: light-dark(var(--viz-federal-light), var(--viz-federal-dark));
+    --viz-safety: light-dark(var(--viz-safety-light), var(--viz-safety-dark));
   }
 
   /* Reflect explicit user override stored in <meta name="color-scheme"> */
@@ -2133,4 +2138,207 @@ a:hover {
   .ai-form > .btn-secondary {
     width: 100%;
   }
+}
+
+/* Simplified 2-card visualizations, header My Area pill, native dialog, and 2-tab detail view */
+@media (min-width: 900px) {
+  .viz-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.area-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.area-pill-btn:hover {
+  background: var(--brand);
+  color: var(--brand-text);
+}
+
+.area-pill-change {
+  font-weight: 500;
+  text-decoration: underline;
+  opacity: 0.88;
+}
+
+.filter-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  flex: 1 1 280px;
+}
+
+.compact-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.select-input {
+  width: 100%;
+  min-block-size: 44px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .select-input {
+    min-block-size: 40px;
+    font-size: 0.875rem;
+  }
+}
+
+.filter-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Detail navigation bar + 2-tab switcher */
+.detail-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1023px) {
+  .detail-nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.875rem, env(safe-area-inset-right, 0px)) 0.5rem max(0.875rem, env(safe-area-inset-left, 0px));
+    margin-inline: calc(max(0.875rem, env(safe-area-inset-left, 0px)) * -1);
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+@media (min-width: 1024px) {
+  .detail-nav-bar .mobile-back-btn {
+    display: none;
+  }
+}
+
+.detail-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  flex: 1 1 240px;
+}
+
+.detail-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 38px;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.detail-tab-btn[aria-selected='true'] {
+  background: var(--bg-surface);
+  color: var(--brand);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.action-tab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.take-action-cta-wrap {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.take-action-cta {
+  width: 100%;
+}
+
+.btn-compact {
+  min-block-size: 34px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8125rem;
+}
+
+.saved-area-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* Native <dialog> My Area modal */
+.area-dialog {
+  width: min(560px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.area-dialog::backdrop {
+  background: rgba(10, 15, 22, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.area-dialog-inner {
+  padding: 1.25rem;
+}
+
+.area-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }

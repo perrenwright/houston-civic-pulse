@@ -1,16 +1,40 @@
-import type { CivicStage, ItemCategory, Jurisdiction, ParseStatus, PulseItem } from '../types/civic';
+import type {
+  CivicStage,
+  CivicTopic,
+  ItemCategory,
+  Jurisdiction,
+  ParseStatus,
+  PulseItem,
+} from '../types/civic';
 
 export type CategoryFilter = 'all' | ItemCategory;
 export type JurisdictionFilter = 'all' | Jurisdiction;
 export type StageFilter = 'all' | CivicStage;
+export type TopicFilter = 'all' | CivicTopic;
 
 export interface PulseFilterState {
+  topic: TopicFilter;
   category: CategoryFilter;
   jurisdiction: JurisdictionFilter;
   stage: StageFilter;
   agency: string;
   query: string;
 }
+
+export const TOPIC_OPTIONS: {
+  value: TopicFilter;
+  label: string;
+  shortLabel: string;
+  colorVar: string;
+}[] = [
+  { value: 'all', label: 'All topics', shortLabel: 'All Topics', colorVar: 'var(--brand)' },
+  { value: 'public-safety', label: 'Public Safety (Police · Fire · Courts)', shortLabel: 'Public Safety', colorVar: 'var(--viz-safety)' },
+  { value: 'flood-water', label: 'Flooding & Water (HCFCD · MUDs)', shortLabel: 'Flood & Water', colorVar: 'var(--viz-agency)' },
+  { value: 'schools-colleges', label: 'Schools & Colleges (HISD · HCC · Lone Star)', shortLabel: 'Schools & Colleges', colorVar: 'var(--viz-texas)' },
+  { value: 'transit-roads', label: 'Transit & Roads (METRO · H-GAC · Port)', shortLabel: 'Transit & Roads', colorVar: 'var(--viz-federal)' },
+  { value: 'housing-taxes', label: 'Housing, Parks & Taxes', shortLabel: 'Housing & Taxes', colorVar: 'var(--viz-houston)' },
+  { value: 'health-environment', label: 'Health, Energy & Environment', shortLabel: 'Health & Energy', colorVar: 'var(--viz-county)' },
+];
 
 export const CATEGORY_OPTIONS: { value: CategoryFilter; label: string }[] = [
   { value: 'all', label: 'All types' },
@@ -66,6 +90,9 @@ export function filterPulseItems(items: PulseItem[], filter: PulseFilterState): 
   const q = filter.query.trim().toLowerCase();
 
   return items.filter((item) => {
+    if (filter.topic !== 'all' && item.topic !== filter.topic) {
+      return false;
+    }
     if (filter.category !== 'all' && item.category !== filter.category) {
       return false;
     }
@@ -85,7 +112,9 @@ export function filterPulseItems(items: PulseItem[], filter: PulseFilterState): 
         item.agency,
         item.summary,
         item.status,
+        getTopicLabel(item.topic),
         ...item.impactBullets,
+        ...(item.glossary ?? []).map((g) => `${g.term} ${g.definition}`),
         ...item.citations.map((c) => `${c.sectionRef} ${c.quoteSpan}`),
       ]
         .join(' ')
@@ -98,21 +127,21 @@ export function filterPulseItems(items: PulseItem[], filter: PulseFilterState): 
   });
 }
 
-export interface JurisdictionMetric {
-  jurisdiction: Jurisdiction;
+export interface TopicMetric {
+  topic: CivicTopic;
   label: string;
   count: number;
   dollars: number;
   colorVar: string;
 }
 
-export function aggregateByJurisdiction(items: PulseItem[]): JurisdictionMetric[] {
-  return JURISDICTION_OPTIONS.filter((opt): opt is typeof opt & { value: Jurisdiction } => opt.value !== 'all').map(
+export function aggregateByTopic(items: PulseItem[]): TopicMetric[] {
+  return TOPIC_OPTIONS.filter((opt): opt is typeof opt & { value: CivicTopic } => opt.value !== 'all').map(
     (opt) => {
-      const matching = items.filter((i) => i.jurisdiction === opt.value);
+      const matching = items.filter((i) => i.topic === opt.value);
       const dollars = matching.reduce((sum, i) => sum + (i.dollarAmount ?? 0), 0);
       return {
-        jurisdiction: opt.value,
+        topic: opt.value,
         label: opt.shortLabel,
         count: matching.length,
         dollars,
@@ -199,9 +228,6 @@ export function formatTimestamp(isoString: string): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZoneName: 'short',
   }).format(parsed);
 }
 
@@ -219,6 +245,10 @@ export function getCategoryLabel(cat: ItemCategory): string {
     regulation: 'Regulation',
   };
   return map[cat];
+}
+
+export function getTopicLabel(topic: CivicTopic): string {
+  return TOPIC_OPTIONS.find((t) => t.value === topic)?.shortLabel ?? topic;
 }
 
 export function getStageLabel(stage: CivicStage): string {
