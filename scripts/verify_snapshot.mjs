@@ -14,8 +14,9 @@ const SNAPSHOT_PATH = path.join(REPO_ROOT, 'public', 'data', 'pulse.json');
 const ROSTER_PATH = path.join(REPO_ROOT, 'public', 'data', 'houston-roster.json');
 
 const VALID_CATEGORIES = new Set(['bill', 'ordinance', 'budget', 'grant', 'regulation']);
-const VALID_JURISDICTIONS = new Set(['houston', 'harris-county', 'texas', 'federal']);
+const VALID_JURISDICTIONS = new Set(['houston', 'harris-county', 'local-agency', 'texas', 'federal']);
 const VALID_PARSE_STATUS = new Set(['verified-api', 'verified-xml', 'pdf-excerpt', 'xlsx-row']);
+const VALID_STAGES = new Set(['filed', 'agenda', 'comment', 'funded']);
 const ALLOWED_DOMAINS = [
   'legistar.com',
   'granicus.com',
@@ -78,6 +79,12 @@ if (!Array.isArray(snapshot.items) || snapshot.items.length === 0) {
     }
     if (!VALID_JURISDICTIONS.has(item.jurisdiction)) {
       errors.push(`${tag}: invalid jurisdiction "${item.jurisdiction}"`);
+    }
+    if (!item.agency || typeof item.agency !== 'string' || item.agency.trim().length < 2) {
+      errors.push(`${tag}: missing agency`);
+    }
+    if (!VALID_STAGES.has(item.stage)) {
+      errors.push(`${tag}: invalid stage "${item.stage}"`);
     }
     if (!VALID_PARSE_STATUS.has(item.parseStatus)) {
       errors.push(`${tag}: invalid parseStatus "${item.parseStatus}"`);

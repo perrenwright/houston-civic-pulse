@@ -58,6 +58,22 @@
   --purple-text-light: #4c2a94;
   --purple-text-dark: #c9b2ff;
 
+  --teal-bg-light: #e4f5f6;
+  --teal-bg-dark: #102e32;
+  --teal-text-light: #0d5c63;
+  --teal-text-dark: #6ce0ea;
+
+  --viz-houston-light: #d97706;
+  --viz-houston-dark: #f5b942;
+  --viz-county-light: #15803d;
+  --viz-county-dark: #4ade80;
+  --viz-agency-light: #0e7490;
+  --viz-agency-dark: #38d6e8;
+  --viz-texas-light: #1d4ed8;
+  --viz-texas-dark: #60a5fa;
+  --viz-federal-light: #6d28d9;
+  --viz-federal-dark: #b694ff;
+
   /* Default (light) token assignment + prefers-color-scheme fallback */
   --bg-page: var(--bg-page-light);
   --bg-surface: var(--bg-surface-light);
@@ -81,6 +97,13 @@
   --rose-text: var(--rose-text-light);
   --purple-bg: var(--purple-bg-light);
   --purple-text: var(--purple-text-light);
+  --teal-bg: var(--teal-bg-light);
+  --teal-text: var(--teal-text-light);
+  --viz-houston: var(--viz-houston-light);
+  --viz-county: var(--viz-county-light);
+  --viz-agency: var(--viz-agency-light);
+  --viz-texas: var(--viz-texas-light);
+  --viz-federal: var(--viz-federal-light);
 
   @media (prefers-color-scheme: dark) {
     --bg-page: var(--bg-page-dark);
@@ -105,6 +128,13 @@
     --rose-text: var(--rose-text-dark);
     --purple-bg: var(--purple-bg-dark);
     --purple-text: var(--purple-text-dark);
+    --teal-bg: var(--teal-bg-dark);
+    --teal-text: var(--teal-text-dark);
+    --viz-houston: var(--viz-houston-dark);
+    --viz-county: var(--viz-county-dark);
+    --viz-agency: var(--viz-agency-dark);
+    --viz-texas: var(--viz-texas-dark);
+    --viz-federal: var(--viz-federal-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -130,6 +160,13 @@
     --rose-text: light-dark(var(--rose-text-light), var(--rose-text-dark));
     --purple-bg: light-dark(var(--purple-bg-light), var(--purple-bg-dark));
     --purple-text: light-dark(var(--purple-text-light), var(--purple-text-dark));
+    --teal-bg: light-dark(var(--teal-bg-light), var(--teal-bg-dark));
+    --teal-text: light-dark(var(--teal-text-light), var(--teal-text-dark));
+    --viz-houston: light-dark(var(--viz-houston-light), var(--viz-houston-dark));
+    --viz-county: light-dark(var(--viz-county-light), var(--viz-county-dark));
+    --viz-agency: light-dark(var(--viz-agency-light), var(--viz-agency-dark));
+    --viz-texas: light-dark(var(--viz-texas-light), var(--viz-texas-dark));
+    --viz-federal: light-dark(var(--viz-federal-light), var(--viz-federal-dark));
   }
 
   /* Reflect explicit user override stored in <meta name="color-scheme"> */
@@ -801,6 +838,11 @@ a:hover {
   color: var(--green-text);
 }
 
+.badge--local-agency {
+  background: var(--teal-bg);
+  color: var(--teal-text);
+}
+
 .badge--texas {
   background: var(--brand-soft);
   color: var(--brand);
@@ -1364,4 +1406,551 @@ a:hover {
   .stance-btn {
     min-block-size: 44px;
   }
+}
+
+/* Interactive Civic Visualizations Dashboard */
+.viz-section {
+  margin-bottom: 1.25rem;
+}
+
+.viz-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+}
+
+.viz-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 32px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .viz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .viz-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.viz-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.viz-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.viz-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.viz-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.viz-kpi-big {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green-text);
+}
+
+/* Funding bar chart */
+.viz-bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.viz-bar-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.viz-bar-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.viz-bar-btn[aria-pressed='true'] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.viz-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.viz-bar-label {
+  font-weight: 600;
+}
+
+.viz-bar-val {
+  font-family: var(--font-mono);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.viz-bar-share {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.viz-bar-track {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.viz-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Donut chart */
+.viz-donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.viz-donut-svg {
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+}
+
+.viz-donut-num {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.viz-donut-caption {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.viz-legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.viz-legend-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 30px;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.viz-legend-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.viz-legend-btn[aria-pressed='true'] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.viz-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.viz-legend-label {
+  flex: 1;
+  text-align: left;
+  font-weight: 500;
+}
+
+.viz-legend-count {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Stage pipeline & local agency strip */
+.viz-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.viz-stage-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.viz-stage-tile:hover {
+  border-color: var(--border-strong);
+}
+
+.viz-stage-tile[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.viz-stage-step {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.viz-stage-num {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.viz-stage-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.viz-agency-strip {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.viz-agency-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.viz-agency-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.viz-agency-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 32px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--teal-bg);
+  color: var(--teal-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viz-agency-chip[aria-pressed='true'] {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+.viz-chip-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* Active filter chips */
+.active-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.active-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 32px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Visual-first ItemCard accent & agency row */
+.item-card-btn {
+  border-left-width: 4px;
+}
+
+.item-card-btn--houston {
+  border-left-color: var(--viz-houston);
+}
+
+.item-card-btn--harris-county {
+  border-left-color: var(--viz-county);
+}
+
+.item-card-btn--local-agency {
+  border-left-color: var(--viz-agency);
+}
+
+.item-card-btn--texas {
+  border-left-color: var(--viz-texas);
+}
+
+.item-card-btn--federal {
+  border-left-color: var(--viz-federal);
+}
+
+.card-agency-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.card-dot {
+  opacity: 0.5;
+}
+
+/* Visual-first ItemDetail KPI grid & stage stepper */
+.detail-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+@container panel (inline-size > 38rem) {
+  .detail-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.detail-kpi-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.detail-kpi-tile--money {
+  background: var(--green-bg);
+  border-color: transparent;
+  color: var(--green-text);
+}
+
+.detail-kpi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.detail-kpi-tile--money .detail-kpi-label {
+  color: var(--green-text);
+  opacity: 0.85;
+}
+
+.detail-kpi-value {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.stage-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.stage-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.stage-step--done {
+  background: var(--green-bg);
+  border-color: transparent;
+  color: var(--green-text);
+}
+
+.stage-step--current {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.stage-step--upcoming {
+  opacity: 0.58;
+}
+
+.stage-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.stage-step-label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+/* Expandable source proof disclosure */
+.citation-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.citation-header-row h3 {
+  margin: 0;
+}
+
+.citation-disclosure {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.citation-disclosure-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.citation-disclosure-body {
+  padding: 0 0.75rem 0.75rem;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Landmark, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { houstonAdapter } from './adapters/houston';
+import { CivicVisualizations } from './components/CivicVisualizations';
 import { EmailDraftPanel } from './components/EmailDraftPanel';
 import { FilterBar } from './components/FilterBar';
 import { ItemCard } from './components/ItemCard';
@@ -20,18 +21,25 @@ import type { Official, PulseItem, PulseSnapshot, RosterFile } from './types/civ
 
 const ACTIVE_ADAPTER = houstonAdapter;
 
+const INITIAL_FILTER: PulseFilterState = {
+  category: 'all',
+  jurisdiction: 'all',
+  stage: 'all',
+  agency: 'all',
+  query: '',
+};
+
 function pickBestOfficialForItem(item: PulseItem, officials: Official[]): Official | null {
   if (officials.length === 0) return null;
   const targetLevel: Official['level'] =
     item.jurisdiction === 'houston'
       ? 'city'
-      : item.jurisdiction === 'harris-county'
+      : item.jurisdiction === 'harris-county' || item.jurisdiction === 'local-agency'
       ? 'county'
       : item.jurisdiction === 'texas'
       ? 'state'
       : 'federal';
 
-  // Prefer district representative over citywide/countywide when matching level
   const exactLevel = officials.filter((o) => o.level === targetLevel);
   const districtSpecific = exactLevel.find(
     (o) => !['citywide', 'countywide'].includes(o.district.toLowerCase())
@@ -55,11 +63,7 @@ export function App() {
   const [roster, setRoster] = useState<RosterFile | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [filter, setFilter] = useState<PulseFilterState>({
-    category: 'all',
-    jurisdiction: 'all',
-    query: '',
-  });
+  const [filter, setFilter] = useState<PulseFilterState>(INITIAL_FILTER);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
 
@@ -71,7 +75,6 @@ export function App() {
     typeof document !== 'undefined' ? getCurrentRenderedScheme() : 'light'
   );
 
-  // Sync theme with system preference changes & cross-tab storage updates
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const syncScheme = () => setRenderedScheme(getCurrentRenderedScheme());
@@ -92,7 +95,6 @@ export function App() {
     };
   }, []);
 
-  // Two-state color-scheme toggle: overrides to opposite of current view, or clears back to system
   const handleToggleColorScheme = () => {
     const current = getCurrentRenderedScheme();
     const target: 'light' | 'dark' = current === 'dark' ? 'light' : 'dark';
@@ -178,7 +180,11 @@ export function App() {
     return sum > 0 ? formatUsd(sum) : '$0';
   }, [filteredItems]);
 
-  // Keep browser Back button synced with mobile drill-down view
+  const uniqueAgencyCount = useMemo(() => {
+    if (!snapshot) return 0;
+    return new Set(snapshot.items.map((i) => i.agency)).size;
+  }, [snapshot]);
+
   useEffect(() => {
     const onHashChange = () => {
       const hashMatch = window.location.hash.match(/^#item=(.+)$/);
@@ -246,14 +252,14 @@ export function App() {
           <div className="brand-block">
             <span className="brand-kicker">
               <Landmark size={15} aria-hidden="true" />
-              {ACTIVE_ADAPTER.displayName} · Public Record Digest
+              {ACTIVE_ADAPTER.displayName} · Auto-Updated Civic Digest
             </span>
             <h1 id="main-heading" tabIndex={-1} className="site-title">
               Houston Civic Pulse
             </h1>
             <p className="site-subtitle">
-              Plain-English local, county, Texas 90R, and federal policy items — every claim
-              anchored to a verbatim official source quote.
+              Visual funding, policy stage, and local public agency tracker — every record anchored
+              to a verified official source quote.
             </p>
           </div>
 
@@ -261,7 +267,7 @@ export function App() {
             {snapshot && (
               <span className="snapshot-pill">
                 <ShieldCheck size={14} aria-hidden="true" />
-                Snapshot: {formatTimestamp(snapshot.asOf)}
+                Synced: {formatTimestamp(snapshot.asOf)}
               </span>
             )}
             <button
@@ -290,22 +296,22 @@ export function App() {
         <div className="trust-strip">
           <div className="container trust-grid">
             <div className="trust-stat">
-              <span className="trust-label">Verified Civic Items</span>
+              <span className="trust-label">Verified Civic Records</span>
               <span className="trust-value">
-                {snapshot ? `${snapshot.items.length} / 100% cited` : 'Loading…'}
+                {snapshot ? `${snapshot.items.length} · 100% source-cited` : 'Loading…'}
               </span>
             </div>
             <div className="trust-stat">
-              <span className="trust-label">Tracked Funding (Visible)</span>
+              <span className="trust-label">Public Agencies Covered</span>
+              <span className="trust-value">{uniqueAgencyCount} agencies &amp; bodies</span>
+            </div>
+            <div className="trust-stat">
+              <span className="trust-label">Visible Funding Tracked</span>
               <span className="trust-value">{totalVisibleDollars}</span>
             </div>
             <div className="trust-stat">
-              <span className="trust-label">Runtime Architecture</span>
-              <span className="trust-value">$0 Static · 0 Runtime LLM</span>
-            </div>
-            <div className="trust-stat">
-              <span className="trust-label">Active CityAdapter</span>
-              <span className="trust-value">{ACTIVE_ADAPTER.id} (Legistar-ready)</span>
+              <span className="trust-label">Refresh &amp; Runtime</span>
+              <span className="trust-value">Daily Auto-Sync · $0 Static</span>
             </div>
           </div>
         </div>
@@ -320,7 +326,17 @@ export function App() {
 
         {snapshot && (
           <>
-            <div className={mobileDetailOpen ? 'filter-bar-wrap filter-bar-wrap--mobile-hidden' : 'filter-bar-wrap'}>
+            <div
+              className={
+                mobileDetailOpen ? 'filter-bar-wrap filter-bar-wrap--mobile-hidden' : 'filter-bar-wrap'
+              }
+            >
+              <CivicVisualizations
+                items={snapshot.items}
+                filter={filter}
+                onChangeFilter={setFilter}
+              />
+
               <FilterBar
                 allItems={snapshot.items}
                 filteredCount={filteredItems.length}
@@ -335,7 +351,7 @@ export function App() {
                   <h2 id="items-list-heading" className="section-heading">
                     Civic Docket ({filteredItems.length})
                   </h2>
-                  <span className="mobile-tap-hint">Tap an item for citations &amp; email draft</span>
+                  <span className="mobile-tap-hint">Tap an item for metrics &amp; email draft</span>
                 </div>
 
                 {filteredItems.length === 0 ? (
@@ -346,9 +362,7 @@ export function App() {
                     <button
                       type="button"
                       className="btn-secondary"
-                      onClick={() =>
-                        setFilter({ category: 'all', jurisdiction: 'all', query: '' })
-                      }
+                      onClick={() => setFilter(INITIAL_FILTER)}
                     >
                       Reset all filters
                     </button>
@@ -380,7 +394,7 @@ export function App() {
                     </button>
                     <div className="mobile-jump-links">
                       <a href="#item-summary-section" className="mobile-jump-link">
-                        Summary
+                        Overview
                       </a>
                       <a href="#rep-lookup-section" className="mobile-jump-link">
                         Reps
@@ -422,22 +436,22 @@ export function App() {
       <footer className="site-footer">
         <div className="container footer-grid">
           <div>
-            <h2 className="footer-heading">Data Provenance &amp; Zero-Hallucination Policy</h2>
+            <h2 className="footer-heading">Data Provenance &amp; Automated Refresh</h2>
             <p className="footer-text">{ACTIVE_ADAPTER.dataSourceNote}</p>
             <p className="footer-text">
-              Every item in <code>public/data/pulse.json</code> passes build-time verbatim{' '}
-              <code>quoteSpan</code> substring verification and official HTTPS domain allowlisting (
-              <code>ingest/validate.py</code> + <code>scripts/verify_snapshot.mjs</code>). No user
-              accounts, analytics pixels, or runtime LLM calls.
+              Includes special-purpose Houston agencies (METRO, Harris County Flood Control
+              District, Port of Houston Authority, Houston ISD, HCTRA, and Harris Health). Refreshed
+              daily via GitHub Actions and gated by verbatim <code>quoteSpan</code> &amp; HTTPS
+              allowlist validation.
             </p>
           </div>
           <div>
             <h2 className="footer-heading">Representative Lookup Architecture</h2>
             <p className="footer-text">
               Following the April 2025 retirement of Google Civic Information API&apos;s
-              Representatives endpoint, Houston Civic Pulse pairs optional Geocodio district
-              appends (free tier) with a verified local static roster for Houston City Council &amp;
-              Harris County Commissioners Court.
+              Representatives endpoint, Houston Civic Pulse pairs optional Geocodio district appends
+              with a verified 2027 local roster covering all Houston City Council districts, Harris
+              County precincts, and Harris County state/federal delegations.
             </p>
           </div>
         </div>

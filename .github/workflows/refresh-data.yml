@@ -1,0 +1,113 @@
+name: Daily Civic Data Refresh & Deploy
+
+on:
+  schedule:
+    # Runs daily at 12:00 UTC (6:00 AM Houston CT)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check_changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Python ingestion dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r ingest/requirements.txt
+
+      - name: Fetch latest civic records & validate verbatim citations
+        run: |
+          .venv/bin/python ingest/ingest.py --refresh
+          node scripts/verify_snapshot.mjs
+
+      - name: Detect meaningful item changes (ignoring timestamp-only diffs)
+        id: check_changes
+        run: |
+          node -e '
+            const { execSync } = require("node:child_process");
+            const fs = require("node:fs");
+            const nextSnap = JSON.parse(fs.readFileSync("public/data/pulse.json", "utf8"));
+            let prevSnap = { items: [] };
+            try {
+              prevSnap = JSON.parse(execSync("git show HEAD:public/data/pulse.json", { encoding: "utf8" }));
+            } catch {}
+            const stripTs = (items) =>
+              items.map(({ citations, ...rest }) => ({
+                ...rest,
+                citations: citations.map(({ fetchedAt, ...c }) => c),
+              }));
+            const changed = JSON.stringify(stripTs(nextSnap.items)) !== JSON.stringify(stripTs(prevSnap.items));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+            console.log(`Civic items changed: ${changed} (${nextSnap.items.length} items)`);
+          '
+
+      - name: Commit updated snapshot if items changed
+        if: steps.check_changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/pulse.json
+          git commit -m "chore(data): daily civic snapshot refresh"
+          git push origin main
+
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify snapshot, typecheck, test, and build
+        env:
+          VITE_GEOCODIO_API_KEY: ${{ secrets.VITE_GEOCODIO_API_KEY }}
+        run: npm run typecheck && npm test && npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static dist artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy updated snapshot to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

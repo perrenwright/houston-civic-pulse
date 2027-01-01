@@ -13,8 +13,10 @@ const SAMPLE_ITEMS: PulseItem[] = [
     officialRef: 'Council Agenda Item 17',
     title: 'Houston Fire Department Equipment & Construction Appropriation',
     jurisdiction: 'houston',
+    agency: 'City of Houston',
     category: 'budget',
     status: 'On Council Agenda',
+    stage: 'agenda',
     actionDate: '2026-12-09',
     dollarAmount: 1046000,
     summary: 'Appropriates $1,046,000.00 out of Equipment Acquisition Consolidated Fund for HFD projects.',
@@ -36,8 +38,10 @@ const SAMPLE_ITEMS: PulseItem[] = [
     officialRef: 'HB 108 (90R)',
     title: 'Relating to a study by the Public Utility Commission of Texas on electric utility monopolies',
     jurisdiction: 'texas',
+    agency: 'Texas Legislature (90R)',
     category: 'bill',
     status: 'Filed',
+    stage: 'filed',
     actionDate: '2026-11-09',
     dollarAmount: null,
     summary: 'Proposes a PUC study examining effects of electric utility monopolies in Texas.',
@@ -99,6 +103,8 @@ describe('filterPulseItems', () => {
     const houstonOnly = filterPulseItems(SAMPLE_ITEMS, {
       jurisdiction: 'houston',
       category: 'all',
+      stage: 'all',
+      agency: 'all',
       query: '',
     });
     expect(houstonOnly).toHaveLength(1);
@@ -107,6 +113,8 @@ describe('filterPulseItems', () => {
     const billsOnly = filterPulseItems(SAMPLE_ITEMS, {
       jurisdiction: 'all',
       category: 'bill',
+      stage: 'all',
+      agency: 'all',
       query: '',
     });
     expect(billsOnly).toHaveLength(1);
@@ -117,6 +125,8 @@ describe('filterPulseItems', () => {
     const matches = filterPulseItems(SAMPLE_ITEMS, {
       jurisdiction: 'all',
       category: 'all',
+      stage: 'all',
+      agency: 'all',
       query: 'Equipment Acquisition',
     });
     expect(matches).toHaveLength(1);

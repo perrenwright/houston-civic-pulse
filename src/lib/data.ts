@@ -1,11 +1,14 @@
-import type { ItemCategory, Jurisdiction, ParseStatus, PulseItem } from '../types/civic';
+import type { CivicStage, ItemCategory, Jurisdiction, ParseStatus, PulseItem } from '../types/civic';
 
 export type CategoryFilter = 'all' | ItemCategory;
 export type JurisdictionFilter = 'all' | Jurisdiction;
+export type StageFilter = 'all' | CivicStage;
 
 export interface PulseFilterState {
   category: CategoryFilter;
   jurisdiction: JurisdictionFilter;
+  stage: StageFilter;
+  agency: string;
   query: string;
 }
 
@@ -14,16 +17,29 @@ export const CATEGORY_OPTIONS: { value: CategoryFilter; label: string }[] = [
   { value: 'ordinance', label: 'Ordinances' },
   { value: 'bill', label: 'State Bills' },
   { value: 'budget', label: 'Budgets' },
-  { value: 'grant', label: 'Federal Grants' },
+  { value: 'grant', label: 'Grants' },
   { value: 'regulation', label: 'Regulations' },
 ];
 
-export const JURISDICTION_OPTIONS: { value: JurisdictionFilter; label: string; shortLabel: string }[] = [
-  { value: 'all', label: 'All jurisdictions', shortLabel: 'All' },
-  { value: 'houston', label: 'City of Houston', shortLabel: 'Houston' },
-  { value: 'harris-county', label: 'Harris County', shortLabel: 'Harris County' },
-  { value: 'texas', label: 'Texas State (90R)', shortLabel: 'Texas 90R' },
-  { value: 'federal', label: 'Federal', shortLabel: 'Federal' },
+export const JURISDICTION_OPTIONS: {
+  value: JurisdictionFilter;
+  label: string;
+  shortLabel: string;
+  colorVar: string;
+}[] = [
+  { value: 'all', label: 'All jurisdictions', shortLabel: 'All', colorVar: 'var(--brand)' },
+  { value: 'houston', label: 'City of Houston', shortLabel: 'Houston', colorVar: 'var(--viz-houston)' },
+  { value: 'harris-county', label: 'Harris County', shortLabel: 'Harris County', colorVar: 'var(--viz-county)' },
+  { value: 'local-agency', label: 'Local Agencies (METRO · HCFCD · Port · HISD)', shortLabel: 'Local Agencies', colorVar: 'var(--viz-agency)' },
+  { value: 'texas', label: 'Texas State (90R)', shortLabel: 'Texas 90R', colorVar: 'var(--viz-texas)' },
+  { value: 'federal', label: 'Federal', shortLabel: 'Federal', colorVar: 'var(--viz-federal)' },
+];
+
+export const STAGE_OPTIONS: { value: CivicStage; label: string; shortLabel: string; step: number }[] = [
+  { value: 'filed', label: 'Filed / Proposed', shortLabel: 'Filed', step: 1 },
+  { value: 'agenda', label: 'On Agenda', shortLabel: 'On Agenda', step: 2 },
+  { value: 'comment', label: 'Open Comment', shortLabel: 'Comment', step: 3 },
+  { value: 'funded', label: 'Funded / Final', shortLabel: 'Funded / Final', step: 4 },
 ];
 
 export const PARSE_STATUS_LABELS: Record<ParseStatus, { label: string; detail: string }> = {
@@ -55,10 +71,17 @@ export function filterPulseItems(items: PulseItem[], filter: PulseFilterState): 
     if (filter.jurisdiction !== 'all' && item.jurisdiction !== filter.jurisdiction) {
       return false;
     }
+    if (filter.stage !== 'all' && item.stage !== filter.stage) {
+      return false;
+    }
+    if (filter.agency && filter.agency !== 'all' && item.agency !== filter.agency) {
+      return false;
+    }
     if (q) {
       const haystack = [
         item.title,
         item.officialRef,
+        item.agency,
         item.summary,
         item.status,
         ...item.impactBullets,
@@ -74,6 +97,57 @@ export function filterPulseItems(items: PulseItem[], filter: PulseFilterState): 
   });
 }
 
+export interface JurisdictionMetric {
+  jurisdiction: Jurisdiction;
+  label: string;
+  count: number;
+  dollars: number;
+  colorVar: string;
+}
+
+export function aggregateByJurisdiction(items: PulseItem[]): JurisdictionMetric[] {
+  return JURISDICTION_OPTIONS.filter((opt): opt is typeof opt & { value: Jurisdiction } => opt.value !== 'all').map(
+    (opt) => {
+      const matching = items.filter((i) => i.jurisdiction === opt.value);
+      const dollars = matching.reduce((sum, i) => sum + (i.dollarAmount ?? 0), 0);
+      return {
+        jurisdiction: opt.value,
+        label: opt.shortLabel,
+        count: matching.length,
+        dollars,
+        colorVar: opt.colorVar,
+      };
+    }
+  );
+}
+
+export interface AgencyMetric {
+  agency: string;
+  jurisdiction: Jurisdiction;
+  count: number;
+  dollars: number;
+}
+
+export function aggregateLocalAgencies(items: PulseItem[]): AgencyMetric[] {
+  const map = new Map<string, AgencyMetric>();
+  for (const item of items) {
+    if (item.jurisdiction !== 'local-agency') continue;
+    const prev = map.get(item.agency);
+    if (prev) {
+      prev.count += 1;
+      prev.dollars += item.dollarAmount ?? 0;
+    } else {
+      map.set(item.agency, {
+        agency: item.agency,
+        jurisdiction: item.jurisdiction,
+        count: 1,
+        dollars: item.dollarAmount ?? 0,
+      });
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => b.dollars - a.dollars || b.count - a.count);
+}
+
 export function formatUsd(amount: number | null): string | null {
   if (amount === null || !Number.isFinite(amount)) {
     return null;
@@ -83,6 +157,9 @@ export function formatUsd(amount: number | null): string | null {
   }
   if (amount >= 1_000_000) {
     return `$${(amount / 1_000_000).toFixed(1)}M`;
+  }
+  if (amount >= 1_000) {
+    return `$${Math.round(amount / 1_000)}K`;
   }
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -136,8 +213,12 @@ export function getCategoryLabel(cat: ItemCategory): string {
     bill: 'State Bill',
     ordinance: 'Ordinance',
     budget: 'Budget',
-    grant: 'Federal Grant',
+    grant: 'Grant',
     regulation: 'Regulation',
   };
   return map[cat];
+}
+
+export function getStageLabel(stage: CivicStage): string {
+  return STAGE_OPTIONS.find((s) => s.value === stage)?.label ?? stage;
 }

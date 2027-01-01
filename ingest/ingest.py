@@ -31,10 +31,12 @@ from cache_db import CivicCache
 from sources.federal_register import fetch_federal_register_rules
 from sources.harris_legistar import fetch_harris_county_matters
 from sources.houston_pdfs import fetch_houston_council_agenda_items
+from sources.local_agencies import fetch_houston_local_agencies
 from sources.texas_tlc_ftp import fetch_texas_bills_ftp
 from sources.usaspending import fetch_houston_federal_grants
 from validate import (
     CitationModel,
+    CivicStage,
     PulseItemModel,
     PulseSnapshotModel,
     SourceChunk,
@@ -90,6 +92,37 @@ def _clean_sentence_case(text: str) -> str:
     return norm
 
 
+def _infer_stage(status: str, category: str) -> CivicStage:
+    s = status.lower()
+    if any(k in s for k in ("funded", "final", "adopted", "enacted", "approved", "passed")):
+        return "funded"
+    if any(k in s for k in ("comment", "proposed")):
+        return "comment"
+    if any(k in s for k in ("agenda", "hearing", "committee", "scheduled")):
+        return "agenda"
+    if category == "grant":
+        return "funded"
+    return "filed"
+
+
+def _infer_agency(raw: dict[str, Any]) -> str:
+    if raw.get("agency"):
+        return str(raw["agency"])
+    jur = raw["jurisdiction"]
+    if jur == "houston":
+        return "City of Houston"
+    if jur == "harris-county":
+        return "Harris County Commissioners Court"
+    if jur == "texas":
+        return "Texas Legislature (90R)"
+    if jur == "federal":
+        if raw.get("agencies"):
+            first = str(raw["agencies"]).split(",")[0].strip()
+            return first or "Federal Agency"
+        return "Federal Agency"
+    return "Houston Local Agency"
+
+
 def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> PulseItemModel:
     """
     Build a strictly grounded PulseItem from a fetched SourceChunk without inventing facts.
@@ -97,6 +130,8 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
     """
     chunk: SourceChunk = raw["chunk"]
     quote_span = _word_slice(chunk.chunk_text, 280)
+    agency_name = _infer_agency(raw)
+    stage = _infer_stage(raw["status"], raw["category"])
 
     if raw.get("forceExcerptFallback") or (
         raw["parseStatus"] == "pdf-excerpt" and alphanumeric_ratio(chunk.chunk_text) < 0.70
@@ -107,8 +142,10 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
             official_ref=raw["officialRef"],
             title=_clean_title(raw["rawTitle"]),
             jurisdiction=raw["jurisdiction"],
+            agency=agency_name,
             category=raw["category"],
             status=raw["status"],
+            stage=stage,
             action_date=raw.get("actionDate"),
             dollar_amount=raw.get("dollarAmount"),
             chunk=chunk,
@@ -119,7 +156,27 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
     raw_title = normalize_whitespace(raw["rawTitle"])
     dollar = raw.get("dollarAmount")
 
-    if jur == "harris-county":
+    if jur == "local-agency" and raw["category"] == "grant":
+        fed_agency = raw.get("federalAgency") or "A federal agency"
+        desc = _clean_sentence_case(_sentence_slice(raw.get("rawDescription") or raw_title, 240))
+        summary = (
+            f"{fed_agency} awarded ${dollar:,.2f} to {agency_name} under {ref}. {desc}"
+        )
+        bullets = [
+            f"Verified federal grant to {agency_name}: ${dollar:,.2f}.",
+            f"Awarding agency: {fed_agency}.",
+            f"Recorded on USAspending.gov ({ref}).",
+        ]
+    elif jur == "local-agency":
+        clean_desc = _sentence_slice(raw_title, 280)
+        summary = f"{agency_name} item ({ref}, status '{raw['status']}'): {clean_desc}"
+        bullets = [
+            f"Governing agency: {agency_name}.",
+            f"Current recorded status: {raw['status']}.",
+        ]
+        if dollar is not None:
+            bullets.append(f"Explicitly cited funding figure in source text: ${dollar:,.2f}.")
+    elif jur == "harris-county":
         clean_desc = _sentence_slice(raw_title, 280)
         summary = (
             f"Harris County Commissioners Court item {ref} is listed with status '{raw['status']}'. "
@@ -167,8 +224,10 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
         officialRef=ref,
         title=_clean_title(raw_title),
         jurisdiction=jur,
+        agency=agency_name,
         category=raw["category"],
         status=raw["status"],
+        stage=stage,
         actionDate=raw.get("actionDate"),
         dollarAmount=dollar,
         summary=summary,
@@ -195,8 +254,10 @@ def _deterministic_normalize(raw: dict[str, Any], city_id: str = "houston") -> P
                 official_ref=ref,
                 title=_clean_title(raw_title),
                 jurisdiction=jur,
+                agency=agency_name,
                 category=raw["category"],
                 status=raw["status"],
+                stage=stage,
                 action_date=raw.get("actionDate"),
                 dollar_amount=dollar,
                 chunk=chunk,
@@ -219,6 +280,7 @@ def run_ingestion(
     fetchers = [
         ("houston_council_pdf", lambda: fetch_houston_council_agenda_items(cache, limit=3, refresh=refresh, offline=offline)),
         ("harris_legistar", lambda: fetch_harris_county_matters(cache, limit=4, refresh=refresh, offline=offline)),
+        ("local_agencies", lambda: fetch_houston_local_agencies(cache, refresh=refresh, offline=offline)),
         ("texas_tlc_ftp", lambda: fetch_texas_bills_ftp(cache, limit=3, refresh=refresh, offline=offline)),
         ("federal_register", lambda: fetch_federal_register_rules(cache, limit=2, refresh=refresh, offline=offline)),
         ("usaspending", lambda: fetch_houston_federal_grants(cache, limit=2, refresh=refresh, offline=offline)),

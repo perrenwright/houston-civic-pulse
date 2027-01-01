@@ -1,7 +1,8 @@
 import { useId } from 'react';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import {
   CATEGORY_OPTIONS,
+  getStageLabel,
   JURISDICTION_OPTIONS,
   type CategoryFilter,
   type JurisdictionFilter,
@@ -30,7 +31,7 @@ export function FilterBar({ allItems, filteredCount, filter, onChange }: FilterB
       <div className="filter-top-row">
         <div className="search-field">
           <label htmlFor={searchId} className="field-label">
-            Search bills, ordinances, grants, or verbatim citations
+            Search agencies, bills, ordinances, grants, or citations
           </label>
           <div className="search-input-wrap">
             <Search size={16} className="search-icon" aria-hidden="true" />
@@ -40,7 +41,7 @@ export function FilterBar({ allItems, filteredCount, filter, onChange }: FilterB
               className="text-input text-input--search"
               value={filter.query}
               onChange={(e) => onChange({ ...filter, query: e.target.value })}
-              placeholder="e.g. parks, housing, HB 108, fire department, disaster..."
+              placeholder="e.g. METRO, flood control, Port Houston, parks, HB 108..."
             />
             {filter.query && (
               <button
@@ -59,6 +60,31 @@ export function FilterBar({ allItems, filteredCount, filter, onChange }: FilterB
         </div>
       </div>
 
+      {(filter.stage !== 'all' || filter.agency !== 'all') && (
+        <div className="active-chip-row">
+          {filter.agency !== 'all' && (
+            <button
+              type="button"
+              className="active-filter-chip"
+              onClick={() => onChange({ ...filter, agency: 'all' })}
+            >
+              <span>Agency: {filter.agency}</span>
+              <X size={13} aria-hidden="true" />
+            </button>
+          )}
+          {filter.stage !== 'all' && (
+            <button
+              type="button"
+              className="active-filter-chip"
+              onClick={() => onChange({ ...filter, stage: 'all' })}
+            >
+              <span>Stage: {getStageLabel(filter.stage)}</span>
+              <X size={13} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="pill-groups">
         <div className="pill-row">
           <span className="pill-row-label">Jurisdiction</span>
@@ -69,7 +95,7 @@ export function FilterBar({ allItems, filteredCount, filter, onChange }: FilterB
                 type="button"
                 className="pill-btn"
                 aria-pressed={filter.jurisdiction === opt.value}
-                onClick={() => onChange({ ...filter, jurisdiction: opt.value })}
+                onClick={() => onChange({ ...filter, jurisdiction: opt.value, agency: 'all' })}
               >
                 <span>{opt.shortLabel}</span>
                 <span className="pill-count">{countByJurisdiction(opt.value)}</span>

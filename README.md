@@ -14,13 +14,15 @@
 
 Civic records for a single Houston resident are scattered across incompatible government portals: Granicus PDF agendas for City Council, Legistar OData JSON for Harris County Commissioners Court, anonymous FTP XML archives for the Texas Legislature, and separate federal REST APIs.
 
-**Houston Civic Pulse** unifies these into one fast, zero-login web application with three core engineering guarantees:
+**Houston Civic Pulse** unifies these into one fast, zero-login web application with four core engineering guarantees:
 
-1. **Zero-Hallucination Build Gate (`ingest/validate.py` + `scripts/verify_snapshot.mjs`)**  
+1. **Interactive Visual-First Civic Dashboard (`CivicVisualizations.tsx`)**  
+   Leads with click-to-filter SVG charts — Tracked Funding Flow bars, Jurisdiction & Agency Mix donut chart, 4-stage Policy Actionability Pipeline, and per-item KPI tiles + stage stepper — while keeping verbatim official quotes one tap away.
+2. **Zero-Hallucination Build Gate (`ingest/validate.py` + `scripts/verify_snapshot.mjs`)**  
    Every civic item committed to `public/data/pulse.json` must pass Pydantic schema validation, official HTTPS domain allowlisting, verbatim `quoteSpan` substring matching against the raw fetched source chunk, and numeric grounding for any cited `dollarAmount`. Noisy City of Houston PDF agendas automatically fall back to verbatim `pdf-excerpt` mode with a visible warning badge rather than fabricating prose.
-2. **$0 Static-First Architecture (Zero Runtime LLM Calls)**  
-   All external API/FTP/PDF fetching, SQLite caching, normalization, and validation happen at build time. The React frontend hydrates from a single static JSON snapshot (`public/data/pulse.json`) and generates constituent `mailto:` drafts deterministically in the browser — zero cold starts, zero user tracking, and zero server bills.
-3. **Pluggable `CityAdapter` Boundary (`src/adapters/`)**  
+3. **Daily Auto-Refreshing $0 Static Architecture (Zero Runtime LLM Calls)**  
+   A scheduled GitHub Actions workflow (`.github/workflows/refresh-data.yml`) refreshes live data daily at 6:00 AM CT across City of Houston, Harris County, special-purpose local agencies (**METRO, HCFCD, Port of Houston Authority, Houston ISD, HCTRA**), Texas `90R`, and Federal APIs, committing and redeploying GitHub Pages only when verified items change.
+4. **Pluggable `CityAdapter` Boundary (`src/adapters/`)**  
    UI components never hardcode Houston URLs or district conventions. Adding a second Legistar-native city (see `src/adapters/legistar-template.ts` for an Austin example) requires only an adapter config and compiled JSON snapshot — zero UI refactoring.
 
 ---

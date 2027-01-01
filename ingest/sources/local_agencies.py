@@ -1,0 +1,322 @@
+from __future__ import annotations
+
+import re
+from datetime import datetime, timezone
+from typing import Any, Optional
+
+import httpx
+
+from cache_db import CivicCache
+from validate import SourceChunk, normalize_whitespace
+
+LEGISTAR_BASE = "https://webapi.legistar.com/v1/harriscountytx"
+LEGISTAR_PORTAL = "https://harriscountytx.legistar.com/LegislationDetail.aspx"
+USASPENDING_SEARCH_URL = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+
+BROWSER_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def _parse_dollar(text: str) -> Optional[float]:
+    match = re.search(r"\$\s*([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?)", text)
+    if not match:
+        return None
+    try:
+        return float(match.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def _detect_legistar_agency(title: str, body_name: str) -> Optional[tuple[str, str]]:
+    """Return (slug, canonical agency name) when a Legistar item belongs to a special-purpose local agency."""
+    combined = f"{body_name} {title}".lower()
+    if "flood control" in combined or "hcfcd" in combined:
+        return ("hcfcd", "Harris County Flood Control District (HCFCD)")
+    if "toll road" in combined or "hctra" in combined:
+        return ("hctra", "Harris County Toll Road Authority (HCTRA)")
+    if "harris health" in combined or "hospital district" in combined:
+        return ("harris-health", "Harris Health System")
+    return None
+
+
+def fetch_local_agency_legistar_items(
+    cache: CivicCache,
+    *,
+    limit: int = 3,
+    refresh: bool = False,
+    offline: bool = False,
+) -> list[dict[str, Any]]:
+    """
+    Pull recent Flood Control District (HCFCD), Toll Road Authority (HCTRA), and Harris Health
+    items from the official Harris County Legistar OData endpoint.
+    """
+    url = f"{LEGISTAR_BASE}/matters?$top=100&$orderby=MatterId%20desc"
+    cached = None if refresh else cache.get("local_agencies_legistar", url)
+
+    if cached is not None:
+        raw_items = cached["payload"]
+        fetched_at = cached["fetched_at"]
+    elif offline:
+        return []
+    else:
+        with httpx.Client(
+            timeout=25.0,
+            follow_redirects=True,
+            transport=httpx.HTTPTransport(local_address="0.0.0.0"),
+            headers={"Accept": "application/json", "User-Agent": BROWSER_UA},
+        ) as client:
+            resp = client.get(url)
+            resp.raise_for_status()
+            raw_items = resp.json()
+        fetched_at = cache.set("local_agencies_legistar", url, raw_items)
+
+    by_agency: dict[str, list[dict[str, Any]]] = {}
+    for matter in raw_items:
+        title = normalize_whitespace(matter.get("MatterTitle") or matter.get("MatterName") or "")
+        file_num = normalize_whitespace(matter.get("MatterFile") or "")
+        body_name = normalize_whitespace(matter.get("MatterBodyName") or "Commissioners Court")
+        if not title or len(title) < 45 or not file_num:
+            continue
+        if any(s in title.lower() for s in ("minutes of", "executive session", "notice of a public meeting")):
+            continue
+
+        agency_hit = _detect_legistar_agency(title, body_name)
+        if not agency_hit:
+            continue
+        slug, agency_name = agency_hit
+
+        matter_id = matter.get("MatterId")
+        guid = matter.get("MatterGuid") or ""
+        source_url = (
+            f"{LEGISTAR_PORTAL}?ID={matter_id}&GUID={guid}"
+            if matter_id and guid
+            else "https://harriscountytx.legistar.com/Legislation.aspx"
+        )
+        intro_date = (matter.get("MatterIntroDate") or "")[:10] or None
+        status_name = normalize_whitespace(matter.get("MatterStatusName") or "On Agenda")
+        matter_type = normalize_whitespace(matter.get("MatterTypeName") or "Agency Item")
+        dollar_val = _parse_dollar(title)
+
+        lower = title.lower()
+        category = (
+            "grant"
+            if "grant" in lower
+            else ("budget" if (dollar_val is not None or "budget" in lower or "fund" in lower or "contract" in lower) else "ordinance")
+        )
+
+        chunk_text = f"{agency_name} — File #{file_num} ({matter_type}, Status: {status_name}): {title}"
+        chunk = SourceChunk(
+            chunk_text=chunk_text,
+            section_ref=f"{agency_name} · File #{file_num}",
+            source_url=source_url,
+            fetched_at=fetched_at or _utc_now(),
+        )
+        record = {
+            "id": f"agency-{slug}-{re.sub(r'[^a-z0-9]+', '-', file_num.lower()).strip('-')}",
+            "officialRef": f"{slug.upper()} #{file_num}",
+            "rawTitle": title,
+            "jurisdiction": "local-agency",
+            "agency": agency_name,
+            "category": category,
+            "status": status_name,
+            "actionDate": intro_date,
+            "dollarAmount": dollar_val,
+            "parseStatus": "verified-api",
+            "chunk": chunk,
+        }
+        by_agency.setdefault(slug, []).append(record)
+
+    # Pick diverse representation across HCFCD, HCTRA, and Harris Health (preferring dollar-cited items)
+    selected: list[dict[str, Any]] = []
+    for slug in ("hcfcd", "hctra", "harris-health"):
+        candidates = by_agency.get(slug, [])
+        if not candidates:
+            continue
+        candidates.sort(key=lambda r: (r["dollarAmount"] is not None, r["dollarAmount"] or 0), reverse=True)
+        selected.append(candidates[0])
+
+    # Fill up to limit if one agency had no recent items
+    if len(selected) < limit:
+        for slug in ("hcfcd", "hctra", "harris-health"):
+            for rec in by_agency.get(slug, [])[1:]:
+                selected.append(rec)
+                if len(selected) >= limit:
+                    break
+            if len(selected) >= limit:
+                break
+
+    return selected[:limit]
+
+
+def _classify_grant_agency(recipient: str) -> Optional[tuple[str, str]]:
+    r = recipient.upper()
+    if "METROPOLITAN TRANSIT" in r or "METRO" in r:
+        return ("metro", "METRO (Harris County Transit)")
+    if "PORT OF HOUSTON" in r:
+        return ("port-houston", "Port of Houston Authority")
+    if "HOUSTON INDEPENDENT SCHOOL" in r or "HOUSTON ISD" in r:
+        return ("hisd", "Houston ISD (HISD)")
+    if "FLOOD CONTROL" in r:
+        return ("hcfcd", "Harris County Flood Control District (HCFCD)")
+    if "HARRIS COUNTY HOSPITAL" in r or "HARRIS HEALTH" in r:
+        return ("harris-health", "Harris Health System")
+    return None
+
+
+def fetch_local_agency_grants(
+    cache: CivicCache,
+    *,
+    limit: int = 3,
+    refresh: bool = False,
+    offline: bool = False,
+) -> list[dict[str, Any]]:
+    """
+    Query USAspending.gov API v2 for active federal grants awarded to Houston special-purpose
+    public agencies: METRO, Port of Houston Authority, and Houston ISD (HISD).
+    """
+    cache_key_url = f"{USASPENDING_SEARCH_URL}?local_agencies=metro,port,hisd&fy=2025-2027"
+    cached = None if refresh else cache.get("local_agencies_usaspending", cache_key_url)
+
+    body = {
+        "fields": [
+            "Award ID",
+            "Recipient Name",
+            "Start Date",
+            "End Date",
+            "Award Amount",
+            "Awarding Agency",
+            "Awarding Sub Agency",
+            "Description",
+            "generated_internal_id",
+        ],
+        "filters": {
+            "award_type_codes": ["02", "03", "04", "05"],
+            "place_of_performance_locations": [
+                {"country": "USA", "state": "TX", "city": "HOUSTON"}
+            ],
+            "time_period": [
+                {"start_date": "2024-10-01", "end_date": "2027-12-31"}
+            ],
+            "recipient_search_text": [
+                "METROPOLITAN TRANSIT AUTHORITY",
+                "PORT OF HOUSTON",
+                "HOUSTON INDEPENDENT SCHOOL DISTRICT",
+            ],
+        },
+        "limit": 30,
+        "page": 1,
+        "sort": "Award Amount",
+        "order": "desc",
+    }
+
+    if cached is not None:
+        payload = cached["payload"]
+        fetched_at = cached["fetched_at"]
+    elif offline:
+        return []
+    else:
+        with httpx.Client(
+            timeout=25.0,
+            follow_redirects=True,
+            transport=httpx.HTTPTransport(local_address="0.0.0.0"),
+        ) as client:
+            resp = client.post(
+                USASPENDING_SEARCH_URL,
+                json=body,
+                headers={"Content-Type": "application/json", "Accept": "application/json"},
+            )
+            resp.raise_for_status()
+            payload = resp.json()
+        fetched_at = cache.set("local_agencies_usaspending", cache_key_url, payload)
+
+    by_agency: dict[str, list[dict[str, Any]]] = {}
+    for row in payload.get("results", []):
+        award_id = normalize_whitespace(str(row.get("Award ID") or ""))
+        recipient = normalize_whitespace(str(row.get("Recipient Name") or ""))
+        description = normalize_whitespace(str(row.get("Description") or ""))
+        federal_agency = normalize_whitespace(
+            str(row.get("Awarding Sub Agency") or row.get("Awarding Agency") or "Federal Agency")
+        )
+        amount = row.get("Award Amount")
+        start_date = row.get("Start Date")
+        internal_id = row.get("generated_internal_id")
+
+        agency_hit = _classify_grant_agency(recipient)
+        if not agency_hit or not award_id or not description or len(description) < 15 or not amount or float(amount) <= 0:
+            continue
+        slug, agency_name = agency_hit
+
+        amount_num = round(float(amount), 2)
+        source_url = (
+            f"https://www.usaspending.gov/award/{internal_id}"
+            if internal_id
+            else "https://www.usaspending.gov/search"
+        )
+        chunk_text = (
+            f"Federal Grant Award {award_id} from {federal_agency} to {recipient} "
+            f"in the amount of ${amount_num:,.2f}: {description}"
+        )
+        chunk = SourceChunk(
+            chunk_text=chunk_text,
+            section_ref=f"{agency_name} · USAspending {award_id}",
+            source_url=source_url,
+            fetched_at=fetched_at or _utc_now(),
+        )
+        rec = {
+            "id": f"agency-{slug}-{re.sub(r'[^a-z0-9]+', '-', award_id.lower()).strip('-')}",
+            "officialRef": f"{slug.upper()} Grant {award_id}",
+            "rawTitle": f"{agency_name}: {federal_agency} Grant",
+            "rawDescription": description,
+            "recipient": recipient,
+            "federalAgency": federal_agency,
+            "jurisdiction": "local-agency",
+            "agency": agency_name,
+            "category": "grant",
+            "status": "Funded Federal Award",
+            "actionDate": start_date,
+            "dollarAmount": amount_num,
+            "parseStatus": "verified-api",
+            "chunk": chunk,
+        }
+        by_agency.setdefault(slug, []).append(rec)
+
+    selected: list[dict[str, Any]] = []
+    for slug in ("metro", "port-houston", "hisd"):
+        if by_agency.get(slug):
+            selected.append(by_agency[slug][0])
+
+    if len(selected) < limit:
+        for slug in ("metro", "port-houston", "hisd"):
+            for rec in by_agency.get(slug, [])[1:]:
+                selected.append(rec)
+                if len(selected) >= limit:
+                    break
+            if len(selected) >= limit:
+                break
+
+    return selected[:limit]
+
+
+def fetch_houston_local_agencies(
+    cache: CivicCache,
+    *,
+    refresh: bool = False,
+    offline: bool = False,
+) -> list[dict[str, Any]]:
+    """Aggregate live items across METRO, HCFCD, HCTRA, Harris Health, Port Houston, and HISD."""
+    items: list[dict[str, Any]] = []
+    for sub_fn in (
+        lambda: fetch_local_agency_legistar_items(cache, limit=3, refresh=refresh, offline=offline),
+        lambda: fetch_local_agency_grants(cache, limit=3, refresh=refresh, offline=offline),
+    ):
+        try:
+            items.extend(sub_fn())
+        except Exception:
+            continue
+    return items
